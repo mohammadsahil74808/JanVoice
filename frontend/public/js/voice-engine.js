@@ -37,16 +37,32 @@ class JanVoiceEngine {
   }
 
   getLocale() {
-    switch (this.langMode) {
-      case 'hindi':
-        return 'hi-IN';
-      case 'english':
-        return 'en-IN';
-      case 'hinglish':
-      case 'auto':
-      default:
-        return 'en-IN';
-    }
+    const localeMap = {
+      hindi: 'hi-IN',
+      hinglish: 'hi-IN',
+      english: 'en-IN',
+      bengali: 'bn-IN',
+      marathi: 'mr-IN',
+      telugu: 'te-IN',
+      tamil: 'ta-IN',
+      gujarati: 'gu-IN',
+      urdu: 'ur-IN',
+      kannada: 'kn-IN',
+      odia: 'or-IN',
+      malayalam: 'ml-IN',
+      punjabi: 'pa-IN',
+      assamese: 'as-IN',
+      maithili: 'hi-IN',
+      santali: 'hi-IN',
+      kashmiri: 'ks-IN',
+      nepali: 'ne-NP',
+      konkani: 'kok-IN',
+      sindhi: 'sd-IN',
+      dogri: 'doi-IN',
+      bodo: 'hi-IN',
+      sanskrit: 'sa-IN'
+    };
+    return localeMap[this.langMode] || 'hi-IN';
   }
 
   initRecognition() {

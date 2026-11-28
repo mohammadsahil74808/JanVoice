@@ -40,12 +40,32 @@
 
       <div class="nav-act">
         <select id="homeLangSelect" class="lang-pill-select" style="height: 32px; padding: 0 8px; font-size: 12px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; font-weight: 700;" aria-label="Select Language">
-          <option value="hinglish">Hinglish</option>
-          <option value="hindi">हिन्दी</option>
-          <option value="english">English</option>
+          <option value="hinglish" selected>Hinglish (Code-Mixed)</option>
+          <option value="hindi">हिन्दी (Hindi)</option>
+          <option value="english">Indian English</option>
+          <option value="bengali">বাংলা (Bengali)</option>
+          <option value="marathi">मराठी (Marathi)</option>
+          <option value="telugu">తెలుగు (Telugu)</option>
+          <option value="tamil">தமிழ் (Tamil)</option>
+          <option value="gujarati">ગુજરાતી (Gujarati)</option>
+          <option value="urdu">اردو (Urdu)</option>
+          <option value="kannada">ಕನ್ನಡ (Kannada)</option>
+          <option value="odia">ଓଡ଼ିଆ (Odia)</option>
+          <option value="malayalam">മലയാളം (Malayalam)</option>
+          <option value="punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="assamese">অসমীয়া (Assamese)</option>
+          <option value="maithili">मैथिली (Maithili)</option>
+          <option value="santali">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+          <option value="kashmiri">कॉशुर / کٲशُر (Kashmiri)</option>
+          <option value="nepali">नेपाली (Nepali)</option>
+          <option value="konkani">कोंकणी (Konkani)</option>
+          <option value="sindhi">سنڌي (Sindhi)</option>
+          <option value="dogri">डोगरी (Dogri)</option>
+          <option value="bodo">बड़ो (Bodo)</option>
+          <option value="sanskrit">संस्कृतम् (Sanskrit)</option>
         </select>
         <button id="themeToggle" class="btn btn-line xs" title="Toggle theme">🌓 <span class="hide-mobile">Theme</span></button>
-        <a href="app.html" class="btn btn-blue sm"><span class="hide-mobile">Open Voice </span>Studio <span class="arr">&rarr;</span></a>
+        <a href="app.html" class="btn btn-blue sm"><span class="hide-mobile">Launch </span>JanVoice <span class="arr">&rarr;</span></a>
       </div>
     </div>
   </header>
@@ -70,7 +90,7 @@
         </p>
 
         <div class="ctas">
-          <a href="app.html" class="btn btn-blue hover-lift" data-i18n="hero_launch_btn">Launch Voice Assistant Studio <span class="arr">&rarr;</span></a>
+          <a href="app.html" class="btn btn-blue hover-lift" data-i18n="hero_launch_btn">Launch JanVoice App <span class="arr">&rarr;</span></a>
           <button id="heroMicBtn" class="btn btn-lav hover-lift">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
             <span data-i18n="hero_try_btn">Try Instant Voice In-Browser</span>
@@ -302,7 +322,7 @@
             </div>
 
             <div class="trk-actions">
-              <a href="app.html" class="btn btn-blue sm" id="modCta">Try in Voice Studio &rarr;</a>
+              <a href="app.html" class="btn btn-blue sm" id="modCta">Try in JanVoice App &rarr;</a>
             </div>
           </div>
         </div>
@@ -412,7 +432,7 @@
         <div class="footer-links">
           <div class="footer-col">
             <h4>Product</h4>
-            <a href="app.html">Voice Studio</a>
+            <a href="app.html">JanVoice App</a>
             <a href="#modules">8 Modules</a>
             <a href="#duel">Voice Duel</a>
           </div>
@@ -615,7 +635,7 @@
         voiceEngine.speak(res.speechText);
       },
       onError: (err) => {
-        heroOutput.textContent = `Voice status: ${err}. Try clicking the pill or opening Voice Studio!`;
+        heroOutput.textContent = `Voice status: ${err}. Try clicking the pill or opening JanVoice App!`;
         heroOutput.style.color = 'var(--sindoor)';
       }
     });

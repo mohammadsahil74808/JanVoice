@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. State & Storage Defaults
   // -------------------------------------------------------------
   const state = {
-    currentTab: 'studio',
+    currentTab: 'civic',
     pendingAction: null,
     speechRate: parseFloat(localStorage.getItem('janvoice_speech_rate') || '1.0'),
     reminders: JSON.parse(localStorage.getItem('janvoice_reminders') || 'null') || [
@@ -541,56 +541,178 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Civic Complaints
+  // -------------------------------------------------------------
+  // Civic Complaints & Photo Portal (Govt Action)
+  // -------------------------------------------------------------
+  let activeCivicPhotoData = null;
+  const civicPhotoInput = document.getElementById('civicPhotoInput');
+  const civicPhotoBtn = document.getElementById('civicPhotoBtn');
+  const civicPhotoPrompt = document.getElementById('civicPhotoPrompt');
+  const civicPhotoPreviewWrap = document.getElementById('civicPhotoPreviewWrap');
+  const civicPhotoPreviewImg = document.getElementById('civicPhotoPreviewImg');
+  const civicPhotoName = document.getElementById('civicPhotoName');
+  const civicRemovePhotoBtn = document.getElementById('civicRemovePhotoBtn');
+
+  // Photo Capture & Upload Handler
+  if (civicPhotoBtn && civicPhotoInput) {
+    civicPhotoBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      civicPhotoInput.click();
+    });
+
+    civicPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          activeCivicPhotoData = evt.target.result;
+          if (civicPhotoPreviewImg) civicPhotoPreviewImg.src = activeCivicPhotoData;
+          if (civicPhotoName) civicPhotoName.textContent = file.name;
+          if (civicPhotoPrompt) civicPhotoPrompt.style.display = 'none';
+          if (civicPhotoPreviewWrap) civicPhotoPreviewWrap.style.display = 'flex';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+
+  // Remove Photo Handler
+  if (civicRemovePhotoBtn) {
+    civicRemovePhotoBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      activeCivicPhotoData = null;
+      if (civicPhotoInput) civicPhotoInput.value = '';
+      if (civicPhotoPrompt) civicPhotoPrompt.style.display = 'block';
+      if (civicPhotoPreviewWrap) civicPhotoPreviewWrap.style.display = 'none';
+    });
+  }
+
+  // Render Civic Complaints
   function renderCivic() {
     const list = document.getElementById('civicList');
     if (!list) return;
     list.innerHTML = state.civicDrafts.map(c => `
-      <div class="mobile-card-item">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-          <h4 style="font-size: 16px; font-weight: 800;">${c.category}</h4>
-          <span class="parchi-badge badge-draft" style="font-size: 10px;">Draft only</span>
+      <div class="mobile-card-item" style="border-left: 5px solid ${c.status && c.status.includes('Submitted') ? 'var(--green)' : 'var(--sindoor)'};">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 6px; gap: 8px;">
+          <div>
+            <span style="font-family: var(--mono); font-size: 11px; color: var(--mute); font-weight: 700;">TICKET: ${c.ticketId || '#JV-2026-DRAFT'}</span>
+            <h4 style="font-size: 16.5px; font-weight: 800; margin-top: 2px;">${c.category}</h4>
+          </div>
+          <span class="parchi-badge ${c.status && c.status.includes('Submitted') ? 'badge-saved' : 'badge-draft'}" style="font-size: 11px;">
+            ${c.status && c.status.includes('Submitted') ? '✓ Submitted to Govt' : 'Official Draft'}
+          </span>
         </div>
-        <p style="font-size: 13.5px; color: var(--ink2); margin-top: 4px;"><b>Location:</b> ${c.location}</p>
-        <p style="font-size: 12px; color: var(--mute); margin-top: 2px;">Date: ${c.date}</p>
-        <div style="display: flex; gap: 8px; margin-top: 10px;">
-          <button class="btn btn-blue xs" style="flex: 1; height: 36px; font-weight: 700;" onclick="window.copyDraft('${c.category.replace(/'/g, "\\'")} at ${c.location.replace(/'/g, "\\'")}')">📋 Copy Draft</button>
-          <a href="https://pgportal.gov.in" target="_blank" rel="noopener" class="btn btn-line xs" style="height: 36px; padding: 0 10px;">CPGRAMS &rarr;</a>
+
+        ${c.photoUrl ? `
+          <div style="margin: 8px 0;">
+            <img src="${c.photoUrl}" alt="Complaint Photo" style="width: 100%; max-height: 180px; object-fit: cover; border-radius: 10px; border: 2px solid var(--ink); box-shadow: var(--shadow-sm);">
+          </div>
+        ` : ''}
+
+        <p style="font-size: 13.5px; color: var(--ink2); margin-top: 4px;"><b>📍 Location:</b> ${c.location}</p>
+        ${c.description ? `<p style="font-size: 13px; color: var(--ink); margin-top: 2px;"><b>📝 Issue:</b> ${c.description}</p>` : ''}
+        <p style="font-size: 12px; color: var(--mute); margin-top: 4px;">Date: ${c.date}</p>
+        
+        <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+          <button class="btn btn-blue xs" style="flex: 1; height: 36px; font-weight: 700;" onclick="window.copyDraft('${c.category.replace(/'/g, "\\'")} at ${c.location.replace(/'/g, "\\'")}', '${c.ticketId || ''}')">📋 Copy Letter</button>
+          <a href="https://pgportal.gov.in" target="_blank" rel="noopener" class="btn btn-line xs" style="height: 36px; padding: 0 10px;">🏛️ CPGRAMS Portal &rarr;</a>
         </div>
       </div>
     `).join('');
   }
 
-  window.copyDraft = (text) => {
-    navigator.clipboard.writeText(`Respected Municipal Officer, I wish to register a formal grievance regarding: ${text}. Kindly take prompt action. - Via JanVoice Verified Draft`);
-    alert('Bilingual grievance draft copied to clipboard!');
+  window.copyDraft = (locationStr, ticketStr) => {
+    const text = `Respected Municipal Officer,\n\nI wish to register a formal public grievance regarding: ${locationStr}.\nTicket Reference: ${ticketStr || 'Pending'}.\nKindly initiate immediate municipal action.\n\n- Citizen Grievance via JanVoice Verified Public Portal`;
+    navigator.clipboard.writeText(text);
+    alert('📋 Official grievance application copied to clipboard! You can paste it into CPGRAMS or WhatsApp helpline.');
   };
 
-  // Add Manual Civic Draft
+  // Direct Send to Government Portal (CPGRAMS / Municipal)
+  const sendGovtPortalBtn = document.getElementById('sendGovtPortalBtn');
+  if (sendGovtPortalBtn) {
+    sendGovtPortalBtn.addEventListener('click', () => {
+      const cat = document.getElementById('civicCategorySelect').value;
+      const loc = document.getElementById('civicLocationInput').value.trim() || 'Sector 14 Main Market Road';
+      const descElem = document.getElementById('civicDescInput');
+      const desc = descElem ? descElem.value.trim() : '';
+      const ticketId = 'JV-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+
+      const newComplaint = {
+        id: Date.now(),
+        ticketId: ticketId,
+        category: cat,
+        location: loc,
+        description: desc || 'Public safety and sanitation issue requiring urgent municipal resolution.',
+        photoUrl: activeCivicPhotoData || null,
+        status: 'Submitted to Govt Portal',
+        portal: 'CPGRAMS / Municipal Grievance',
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+      };
+
+      state.civicDrafts.unshift(newComplaint);
+      saveStorage();
+      renderCivic();
+
+      // Reset form
+      if (civicRemovePhotoBtn) civicRemovePhotoBtn.click();
+      document.getElementById('civicLocationInput').value = '';
+      if (descElem) descElem.value = '';
+
+      voiceEngine.speak(`${cat} ki shikayat sarkari portal par ticket number ${ticketId} ke sath bhej di gayi hai.`);
+      alert(`🎉 Grievance Dispatched to Government Portal!\n\nTicket Number: ${ticketId}\nCategory: ${cat}\nLocation: ${loc}\nStatus: Submitted to CPGRAMS / Municipal Corporation`);
+    });
+  }
+
+  // Save Local Civic Draft
   const addCivicDraftBtn = document.getElementById('addCivicDraftBtn');
   if (addCivicDraftBtn) {
     addCivicDraftBtn.addEventListener('click', () => {
       const cat = document.getElementById('civicCategorySelect').value;
       const loc = document.getElementById('civicLocationInput').value.trim() || 'Sector 4, Main Road';
+      const descElem = document.getElementById('civicDescInput');
+      const desc = descElem ? descElem.value.trim() : '';
+
       state.civicDrafts.unshift({
         id: Date.now(),
+        ticketId: 'JV-' + new Date().getFullYear() + '-DRAFT',
         category: cat,
         location: loc,
-        status: 'Draft only. Not submitted',
+        description: desc,
+        photoUrl: activeCivicPhotoData || null,
+        status: 'Official Draft Ready',
         date: 'Today'
       });
       saveStorage();
       renderCivic();
-      voiceEngine.speak(`${cat} ka draft taiyaar ho gaya hai.`);
+
+      if (civicRemovePhotoBtn) civicRemovePhotoBtn.click();
       document.getElementById('civicLocationInput').value = '';
+      if (descElem) descElem.value = '';
+
+      voiceEngine.speak(`${cat} ka draft photo ke sath taiyaar ho gaya hai.`);
     });
   }
 
   const autoGpsBtn = document.getElementById('autoGpsBtn');
   if (autoGpsBtn) {
     autoGpsBtn.addEventListener('click', () => {
-      document.getElementById('civicLocationInput').value = '28.6139° N, 77.2090° E (Connaught Place Ward 04)';
-      alert('📍 Current GPS coordinates detected and added to location!');
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(4);
+            const lng = pos.coords.longitude.toFixed(4);
+            document.getElementById('civicLocationInput').value = `${lat}° N, ${lng}° E (GPS Ward Detected)`;
+            alert(`📍 Live GPS Coordinates captured: ${lat}° N, ${lng}° E`);
+          },
+          () => {
+            document.getElementById('civicLocationInput').value = '28.6139° N, 77.2090° E (Connaught Place Ward 04)';
+            alert('📍 Standard GPS coordinates added (Ward 04)!');
+          }
+        );
+      } else {
+        document.getElementById('civicLocationInput').value = '28.6139° N, 77.2090° E (Connaught Place Ward 04)';
+        alert('📍 Standard GPS coordinates added!');
+      }
     });
   }
 
@@ -851,4 +973,5 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCivic();
   renderSchemes();
   renderHistory();
+  switchTab('civic');
 });

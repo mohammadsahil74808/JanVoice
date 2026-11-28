@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JanVoice Studio | Voice-First Everyday Assistant for Bharat</title>
+  <title>JanVoice | Voice-First Everyday Assistant for Bharat</title>
   
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230041CA'/%3E%3Cpath d='M26 20h12v14H26zM22 34h20v4H22zM30 38h4v8h-4z' fill='%23FFFFEB'/%3E%3C/svg%3E">
@@ -511,16 +511,36 @@
           </svg>
           <span>JanVoice</span>
         </a>
-        <span class="badge-tag" style="background: var(--lav); color: var(--ink);">Studio</span>
+        <span class="badge-tag" style="background: var(--lav); color: var(--ink);" data-i18n="nav_app_name">JanVoice Bharat</span>
         <a href="/" class="btn btn-line xs" data-i18n="nav_website" style="height: 32px; padding: 0 10px; font-size: 12.5px;">&larr; Website</a>
       </div>
 
-      <!-- Right: Language Switcher, Video Demo & Reset -->
+      <!-- Right: Language Switcher (All 22 Indian Languages + Hinglish + English), Video Demo & Reset -->
       <div class="studio-controls">
         <select id="languageSelect" class="lang-pill-select" aria-label="Select Voice Language">
           <option value="hinglish" selected>Hinglish (Code-Mixed)</option>
           <option value="hindi">हिन्दी (Hindi)</option>
           <option value="english">Indian English</option>
+          <option value="bengali">বাংলা (Bengali)</option>
+          <option value="marathi">मराठी (Marathi)</option>
+          <option value="telugu">తెలుగు (Telugu)</option>
+          <option value="tamil">தமிழ் (Tamil)</option>
+          <option value="gujarati">ગુજરાતી (Gujarati)</option>
+          <option value="urdu">اردو (Urdu)</option>
+          <option value="kannada">ಕನ್ನಡ (Kannada)</option>
+          <option value="odia">ଓଡ଼ିଆ (Odia)</option>
+          <option value="malayalam">മലയാളം (Malayalam)</option>
+          <option value="punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="assamese">অসমীয়া (Assamese)</option>
+          <option value="maithili">मैथिली (Maithili)</option>
+          <option value="santali">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+          <option value="kashmiri">कॉशुर / کٲشُر (Kashmiri)</option>
+          <option value="nepali">नेपाली (Nepali)</option>
+          <option value="konkani">कोंकणी (Konkani)</option>
+          <option value="sindhi">سنڌي (Sindhi)</option>
+          <option value="dogri">डोगरी (Dogri)</option>
+          <option value="bodo">बड़ो (Bodo)</option>
+          <option value="sanskrit">संस्कृतम् (Sanskrit)</option>
         </select>
 
         <button id="videoTourBtn" class="btn btn-blue xs" data-i18n="nav_tour" style="background: var(--sindoor); border-color: var(--ink); color: #fff; height: 34px; font-weight: 800;" title="Run automated 2-min demo tour for video recording">
@@ -598,16 +618,16 @@
            ==================================================== -->
       <section class="service-center-panel">
         
-        <!-- Clean Tab Nav Strip -->
+        <!-- Clean Tab Nav Strip: Civic Govt Complaint & Personal Reminders Clearly Separated -->
         <nav class="service-tab-nav" aria-label="Service Switcher">
-          <button class="tab-pill-btn active ribbon-btn" data-tab="business">
+          <button class="tab-pill-btn active ribbon-btn" data-tab="civic" style="border-color: var(--sindoor);">
+            <span>🏛️</span> <span>Nagrik Shikayat (Photo Portal)</span>
+          </button>
+          <button class="tab-pill-btn ribbon-btn" data-tab="tasks" style="border-color: var(--orange);">
+            <span>⏰</span> <span>Personal Reminders (Dainik Seva)</span>
+          </button>
+          <button class="tab-pill-btn ribbon-btn" data-tab="business">
             <span>💰</span> <span>Business Khata</span>
-          </button>
-          <button class="tab-pill-btn ribbon-btn" data-tab="tasks">
-            <span>⏰</span> <span>Tasks &amp; Alarms</span>
-          </button>
-          <button class="tab-pill-btn ribbon-btn" data-tab="civic">
-            <span>🏛️</span> <span>Civic Services</span>
           </button>
           <button class="tab-pill-btn ribbon-btn" data-tab="schemes">
             <span>📜</span> <span>Govt Schemes</span>
@@ -633,13 +653,116 @@
         </nav>
 
         <!-- --------------------------------------------------
-             MODULE 1: SMALL BUSINESS KHATA
+             MODULE 1: CIVIC GRIEVANCES & PHOTO PORTAL (GOVT COMPLAINT)
              -------------------------------------------------- -->
-        <div class="view-panel" id="view-business">
+        <div class="view-panel" id="view-civic">
           <div class="service-card">
             <div class="service-card-header">
               <div>
-                <span class="mono" data-i18n="mod1_tag" style="color: var(--blue);">Module 01 &bull; Kirana Ledger</span>
+                <span class="mono" data-i18n="mod3_tag" style="color: var(--sindoor);">Public Service 01 • Municipal & CPGRAMS Portal</span>
+                <h2 data-i18n="mod3_title">Nagrik Shikayat & Photo Portal</h2>
+                <p data-i18n="mod3_subtitle" style="color: var(--ink2); font-size: 14px; margin-top: 2px;">Photo click karein ya upload karein, category chunein, live GPS lein aur sidhe Government CPGRAMS portal ko shikayat bhejein.</p>
+              </div>
+              <span class="ph" data-i18n="mod3_badge" style="background: var(--sindoor); color: #fff; font-weight: 800;">CPGRAMS & Govt Ready</span>
+            </div>
+
+            <!-- Photo Capture & Complaint Form -->
+            <div class="item-card" style="background: var(--cream2); margin-bottom: 20px; border: 2.5px solid var(--ink);">
+              <h4 data-i18n="mod3_form_title" style="font-family: var(--serif); font-size: 17px; font-weight: 800;">+ Register Public Civic Complaint (with Photo & GPS)</h4>
+              
+              <!-- Photo Upload Zone -->
+              <div style="margin: 14px 0; padding: 18px; border: 2px dashed var(--ink); border-radius: 14px; background: #fff; text-align: center;">
+                <input type="file" id="civicPhotoInput" accept="image/*" capture="environment" style="display: none;">
+                <div id="civicPhotoPrompt">
+                  <span style="font-size: 32px; display: block; margin-bottom: 4px;">📸</span>
+                  <button type="button" id="civicPhotoBtn" class="btn btn-blue sm" style="font-weight: 800;" data-i18n="mod3_photo_btn">📸 Click Photo or Upload Image</button>
+                  <p data-i18n="mod3_photo_hint" style="font-size: 12.5px; color: var(--mute); margin-top: 6px;">
+                    Take a clear picture of the pothole, garbage dump, streetlight, or water leakage.
+                  </p>
+                </div>
+                <!-- Photo Preview Box -->
+                <div id="civicPhotoPreviewWrap" style="display: none; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;">
+                  <img id="civicPhotoPreviewImg" src="" alt="Complaint Photo Preview" style="width: 140px; height: 100px; object-fit: cover; border-radius: 10px; border: 2px solid var(--ink); box-shadow: var(--shadow-sm);">
+                  <div style="text-align: left;">
+                    <span id="civicPhotoName" style="font-family: var(--mono); font-size: 12px; font-weight: 700; display: block;">photo.jpg</span>
+                    <span style="font-size: 11px; color: var(--green); font-weight: 700;">✓ Photo Ready for Govt Dispatch</span>
+                    <button type="button" id="civicRemovePhotoBtn" class="btn btn-line xs" style="margin-top: 6px; color: var(--sindoor); display: block;" data-i18n="mod3_photo_remove">✕ Remove Photo</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Category & Location Grid -->
+              <div class="civic-form-grid">
+                <select id="civicCategorySelect" class="form-input" style="font-weight: 700;">
+                  <option value="Road Pothole">🕳️ Road Pothole / Sadak ka Gaddha</option>
+                  <option value="Garbage Waste">🗑️ Garbage Waste / Kachra Dumping</option>
+                  <option value="Broken Streetlight">💡 Broken Streetlight / Streetlight Kharab</option>
+                  <option value="Water Leakage">🚰 Water Pipeline Leakage / Paani Leak</option>
+                  <option value="Drainage Overflow">🌊 Open Drain / Naali Overflow</option>
+                  <option value="Encroachment">🚧 Encroachment / Sadak Par Kabza</option>
+                </select>
+                <input type="text" id="civicLocationInput" data-i18n-ph="mod3_ph_location" placeholder="Location / Ward / Landmark (e.g. Ward 12 Main Market Road)" class="form-input">
+              </div>
+
+              <!-- Problem Details Textarea -->
+              <div style="margin-top: 10px;">
+                <input type="text" id="civicDescInput" data-i18n-ph="mod3_ph_desc" placeholder="Describe problem (e.g. 'Gaddha 2 foot gehra hai, raat ko accident ho sakta hai')" class="form-input">
+              </div>
+
+              <!-- Action Buttons -->
+              <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+                <button id="sendGovtPortalBtn" class="btn btn-blue sm" style="background: var(--sindoor); border-color: var(--ink); font-weight: 800;" data-i18n="mod3_btn_gov_send">📤 Send Grievance to Govt Portal (CPGRAMS)</button>
+                <button id="addCivicDraftBtn" class="btn btn-lav sm" style="font-weight: 700;" data-i18n="mod3_btn_save">💾 Save Draft</button>
+                <button id="autoGpsBtn" class="btn btn-line sm" data-i18n="mod3_btn_gps">📍 Auto-Detect Live GPS</button>
+              </div>
+            </div>
+
+            <!-- Complaint Drafts / Submissions List -->
+            <div id="civicList" class="module-cards-grid">
+              <!-- Dynamically populated with photo thumbnails and ticket receipts -->
+            </div>
+          </div>
+        </div>
+
+        <!-- --------------------------------------------------
+             MODULE 2: PERSONAL REMINDERS & SCHEDULE (DAINIK SEVA)
+             -------------------------------------------------- -->
+        <div class="view-panel" id="view-tasks" style="display: none;">
+          <div class="service-card">
+            <div class="service-card-header">
+              <div>
+                <span class="mono" data-i18n="mod2_tag" style="color: var(--orange);">Personal Assistant 02 • Dainik Seva & Routine</span>
+                <h2 data-i18n="mod2_title">Personal Reminders & Schedule</h2>
+                <p data-i18n="mod2_subtitle" style="color: var(--ink2); font-size: 14px; margin-top: 2px;">Your private daily tasks, electricity/water bill alerts, medicine schedules, and spoken daily briefing.</p>
+              </div>
+              <button id="speakScheduleBtn" data-i18n="mod2_btn_read" class="btn btn-blue sm">🗣️ Read Today's Schedule Aloud</button>
+            </div>
+
+            <!-- Add Task Form -->
+            <div class="item-card" style="background: var(--cream2); margin-bottom: 20px;">
+              <h4 data-i18n="mod2_form_title" style="font-family: var(--serif); font-size: 16px;">+ Set New Personal Reminder</h4>
+              <div class="tasks-form-grid">
+                <input type="text" id="manualTaskName" data-i18n-ph="mod2_ph_task" placeholder="Personal Task / Bill / Medicine (e.g. Bijli ka bill bharna)" class="form-input">
+                <input type="text" id="manualTaskTime" data-i18n-ph="mod2_ph_time" placeholder="When? (e.g. Kal subah 9 baje)" class="form-input">
+                <button id="addManualTaskBtn" data-i18n="mod2_btn_set" class="btn btn-blue sm" style="height: 42px;">+ Set Reminder</button>
+              </div>
+            </div>
+
+            <!-- Reminders List -->
+            <div id="remindersList" class="module-cards-grid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- --------------------------------------------------
+             MODULE 3: SMALL BUSINESS KHATA
+             -------------------------------------------------- -->
+        <div class="view-panel" id="view-business" style="display: none;">
+          <div class="service-card">
+            <div class="service-card-header">
+              <div>
+                <span class="mono" data-i18n="mod1_tag" style="color: var(--blue);">Business 03 &bull; Kirana Ledger</span>
                 <h2 data-i18n="mod1_title">Small Business Khata</h2>
                 <p data-i18n="mod1_subtitle" style="color: var(--ink2); font-size: 14px; margin-top: 2px;">Voice-recorded credit (udhaar) &amp; daily counter sales ledger.</p>
               </div>
@@ -684,76 +807,6 @@
 
             <!-- Customers Ledger Cards -->
             <div id="customersMobileList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px;">
-              <!-- Dynamically populated -->
-            </div>
-          </div>
-        </div>
-
-        <!-- --------------------------------------------------
-             MODULE 2: TASKS & REMINDERS
-             -------------------------------------------------- -->
-        <div class="view-panel" id="view-tasks" style="display: none;">
-          <div class="service-card">
-            <div class="service-card-header">
-              <div>
-                <span class="mono" data-i18n="mod2_tag" style="color: var(--orange);">Module 02 &bull; Everyday Life</span>
-                <h2 data-i18n="mod2_title">Tasks &amp; Spoken Reminders</h2>
-                <p data-i18n="mod2_subtitle" style="color: var(--ink2); font-size: 14px; margin-top: 2px;">Never miss utility bills, medicines, or appointments.</p>
-              </div>
-              <button id="speakScheduleBtn" data-i18n="mod2_btn_read" class="btn btn-blue sm">🗣️ Read Schedule Aloud</button>
-            </div>
-
-            <!-- Add Task Form -->
-            <div class="item-card" style="background: var(--cream2); margin-bottom: 20px;">
-              <h4 data-i18n="mod2_form_title" style="font-family: var(--serif); font-size: 16px;">+ Set New Reminder</h4>
-              <div class="tasks-form-grid">
-                <input type="text" id="manualTaskName" data-i18n-ph="mod2_ph_task" placeholder="Task (e.g. Bijli ka bill bharna)" class="form-input">
-                <input type="text" id="manualTaskTime" data-i18n-ph="mod2_ph_time" placeholder="When? (e.g. Kal subah 9 baje)" class="form-input">
-                <button id="addManualTaskBtn" data-i18n="mod2_btn_set" class="btn btn-blue sm" style="height: 42px;">+ Set</button>
-              </div>
-            </div>
-
-            <!-- Reminders List -->
-            <div id="remindersList" class="module-cards-grid">
-              <!-- Dynamically populated -->
-            </div>
-          </div>
-        </div>
-
-        <!-- --------------------------------------------------
-             MODULE 3: CIVIC GRIEVANCES
-             -------------------------------------------------- -->
-        <div class="view-panel" id="view-civic" style="display: none;">
-          <div class="service-card">
-            <div class="service-card-header">
-              <div>
-                <span class="mono" data-i18n="mod3_tag" style="color: var(--sindoor);">Module 03 &bull; Municipal Grievances</span>
-                <h2 data-i18n="mod3_title">Civic Grievance Drafts</h2>
-                <p data-i18n="mod3_subtitle" style="color: var(--ink2); font-size: 14px; margin-top: 2px;">Bilingual CPGRAMS-compliant complaint drafts with GPS coordinates.</p>
-              </div>
-              <span class="ph" data-i18n="mod3_badge">CPGRAMS Ready</span>
-            </div>
-
-            <!-- Draft Form -->
-            <div class="item-card" style="background: var(--cream2); margin-bottom: 20px;">
-              <h4 data-i18n="mod3_form_title" style="font-family: var(--serif); font-size: 16px;">+ Create Municipal Grievance</h4>
-              <div class="civic-form-grid">
-                <select id="civicCategorySelect" class="form-input" style="font-weight: 700;">
-                  <option value="Road Pothole">Road Pothole / Khadda</option>
-                  <option value="Garbage Waste">Garbage / Kachra Dumping</option>
-                  <option value="Broken Streetlight">Streetlight Kharab</option>
-                  <option value="Water Leakage">Water Pipeline Leakage</option>
-                </select>
-                <input type="text" id="civicLocationInput" data-i18n-ph="mod3_ph_location" placeholder="Location (e.g. Ward 12 Main Road)" class="form-input">
-              </div>
-              <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
-                <button id="addCivicDraftBtn" data-i18n="mod3_btn_save" class="btn btn-blue sm">+ Save Grievance Draft</button>
-                <button id="autoGpsBtn" data-i18n="mod3_btn_gps" class="btn btn-line sm">📍 Detect Current GPS</button>
-              </div>
-            </div>
-
-            <!-- Drafts List -->
-            <div id="civicList" class="module-cards-grid">
               <!-- Dynamically populated -->
             </div>
           </div>
