@@ -1224,3 +1224,183 @@ svg {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Mobile-First Polish for Landing Page (Index) & All Smaller Screens
+   Targeting iPhone (375-430px), Android (360-412px), & Tablets
+   ========================================================================== */
+@media (max-width: 680px) {
+  :root {
+    --pad: 14px;
+  }
+
+  .wrap {
+    padding: 0 14px !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+
+  .hide-mobile {
+    display: none !important;
+  }
+
+  /* Header on Mobile */
+  .nav {
+    height: 60px;
+  }
+  .nav-in {
+    height: 60px;
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .lockup {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .lockup .badge-tag {
+    display: none;
+  }
+  .nav-act {
+    gap: 6px;
+  }
+  .nav-act .btn {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  /* Hero Section on Mobile */
+  .hero {
+    padding-top: calc(60px + 18px);
+    padding-bottom: 32px;
+  }
+  .wf-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border-radius: 12px;
+    padding: 8px 12px;
+    max-width: 100%;
+    margin-bottom: 14px;
+    font-size: 11px;
+    white-space: normal;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .wf-badge span {
+    word-break: break-word;
+  }
+  .h-copy h1 {
+    font-size: clamp(28px, 8.2vw, 38px);
+    line-height: 1.1;
+    margin-bottom: 14px;
+    max-width: 100%;
+    word-break: break-word;
+  }
+  .h-copy .lede {
+    font-size: 14.5px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+    padding: 0 2px;
+  }
+  .h-copy .ctas {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .h-copy .ctas .btn {
+    width: 100%;
+    height: 48px;
+    font-size: 14.5px;
+    padding: 0 14px;
+    white-space: normal;
+    justify-content: center;
+  }
+
+  /* Voice Pill on Mobile */
+  .h-pill {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    padding: 12px 14px;
+    border-radius: 16px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+  .h-pill .hp-meta {
+    text-align: center;
+  }
+  .h-pill .go {
+    width: 100%;
+    height: 38px;
+    justify-content: center;
+  }
+
+  /* Facts Strip on Mobile */
+  .facts {
+    padding: 24px 0;
+  }
+  .facts-in {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+  .facts-in > div {
+    border-left: none !important;
+    padding-left: 0 !important;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+  }
+  .facts-in > div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  /* Sections & Headlines */
+  .sec {
+    padding: 44px 0;
+  }
+  .sec-head {
+    margin-bottom: 24px;
+  }
+  .sec-head h2 {
+    font-size: clamp(24px, 7vw, 34px);
+    line-height: 1.15;
+  }
+  .sec-head p {
+    font-size: 15px;
+  }
+
+  /* Duel & Modules Grids */
+  .dl-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px;
+  }
+  .dl-win {
+    min-height: auto;
+    padding: 20px 16px;
+  }
+  .card-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+  }
+
+  /* Footer on Mobile */
+  .footer {
+    padding: 40px 0 24px;
+  }
+  .footer-links {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
