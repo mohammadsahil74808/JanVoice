@@ -16,9 +16,6 @@
   <link rel="stylesheet" href="public/css/theme.css">
   
   <style>
-    /* ========================================================
-       Dual-Mode Responsive Architecture (Laptop + Mobile)
-       ======================================================== */
     html, body {
       overflow-x: hidden !important;
       max-width: 100vw !important;
@@ -26,21 +23,22 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      height: 100%;
     }
 
     body {
       background: var(--cream);
       color: var(--ink);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Single Clean Header (Matching index.html) */
     .studio-nav {
       background: var(--cream);
       border-bottom: 2px solid var(--ink);
-      padding: 14px 0;
+      padding: 10px 0;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -51,446 +49,111 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       width: 100%;
       box-sizing: border-box;
     }
     .studio-logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-family: var(--serif);
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--ink);
     }
     .studio-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .lang-pill-select {
       background: #fff;
       border: 2px solid var(--ink);
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 13px;
+      padding: 5px 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 2px 2px 0 var(--ink);
       outline: none;
     }
 
-    /* Main Grid Layout: 2 Columns on Laptop, 1 Column on Mobile */
-    .workspace-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 24px 20px 60px 20px;
-      width: 100%;
-      flex: 1;
-      box-sizing: border-box;
-      overflow-x: hidden;
-    }
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
-      gap: 28px;
-      align-items: start;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-    }
-    .workspace-grid > * {
-      min-width: 0 !important;
-      max-width: 100% !important;
-      width: 100% !important;
-      box-sizing: border-box;
-    }
-    @media (max-width: 1024px) {
-      .workspace-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-    }
-
-    /* Left Console: Voice Station */
-    .voice-station-panel {
-      position: sticky;
-      top: 85px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      min-width: 0 !important;
-      max-width: 100% !important;
-      width: 100% !important;
-    }
-    @media (max-width: 1024px) {
-      .voice-station-panel {
-        position: static;
-      }
-    }
-
-    .mic-console-card {
-      background: #fff;
-      border: 2.5px solid var(--ink);
-      border-radius: 20px;
-      box-shadow: 6px 6px 0 var(--ink);
-      padding: 26px 20px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .mic-console-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 6px;
-      background: linear-gradient(90deg, var(--sindoor), var(--orange), var(--mint), var(--blue));
-    }
-
-    /* Big Tactile Mic Orb */
-    .hero-mic-orb {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 3px solid var(--ink);
-      background: var(--orange);
-      color: var(--ink);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-shadow: 5px 5px 0 var(--ink);
-      cursor: pointer;
-      margin: 14px auto;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .hero-mic-orb:hover {
-      transform: scale(1.05) translate(-2px, -2px);
-      box-shadow: 7px 7px 0 var(--ink);
-    }
-    .hero-mic-orb:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 var(--ink);
-    }
-    .hero-mic-orb.listening {
-      background: var(--sindoor);
-      color: #fff;
-      animation: pulse-ring 1.4s infinite;
-    }
-    .hero-mic-orb.processing {
-      background: var(--blue);
-      color: #fff;
-    }
-    .hero-mic-orb.speaking {
-      background: var(--mint);
-      color: #034f46;
-    }
-
-    /* Input Bar */
-    .station-input-bar {
-      display: flex;
-      align-items: center;
-      background: var(--cream);
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: 3px 3px 0 var(--ink);
-      overflow: hidden;
-      margin-top: 14px;
-    }
-    .station-input-bar input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ink);
-      outline: none;
-      min-width: 0;
-    }
-    .station-input-bar button {
-      background: var(--blue);
-      color: #fff;
-      border: none;
-      border-left: 2px solid var(--ink);
-      padding: 12px 18px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .station-input-bar button:hover {
-      background: var(--blue2);
-    }
-
-    /* Prompt Chips */
-    .prompt-chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-top: 14px;
-    }
-    .prompt-chip {
-      background: var(--cream2);
-      border: 1.5px solid var(--ink);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-      cursor: pointer;
-      box-shadow: 2px 2px 0 var(--ink);
-      transition: all 0.15s;
-    }
-    .prompt-chip:hover {
-      background: #ffe2c8;
-      transform: translate(-1px, -1px);
-    }
-    .prompt-chip:active {
-      transform: translate(1px, 1px);
-      box-shadow: none;
-    }
-
-    /* Live Parchi Slip */
-    .parchi-station-card, .mobile-parchi {
-      background: #fff;
-      border: 2.5px solid var(--ink);
-      border-radius: 16px;
-      box-shadow: 5px 5px 0 var(--ink);
-      padding: 20px 18px;
-      animation: fadeIn 0.25s ease-in-out;
-    }
-    .parchi-station-card h3, .mobile-parchi h3 {
-      font-family: var(--serif);
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .parchi-data-row, .parchi-row {
-      margin-top: 10px;
-    }
-    .parchi-data-row label, .parchi-row label {
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      color: var(--mute);
-      display: block;
-      margin-bottom: 2px;
-    }
-    .parchi-btn-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    /* Right Service Center: Tabs & Content */
-    .service-center-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      min-width: 0 !important;
-      max-width: 100% !important;
-      width: 100% !important;
-      box-sizing: border-box;
-    }
-
-    /* Clean Horizontal Tab Selector */
-    .service-tab-nav {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      white-space: nowrap;
-      padding: 2px 2px 8px 2px;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      box-sizing: border-box;
-    }
-    .service-tab-nav::-webkit-scrollbar {
-      display: none;
-    }
-    .tab-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 2px solid var(--ink);
-      background: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-      cursor: pointer;
-      box-shadow: 2.5px 2.5px 0 var(--ink);
-      transition: all 0.15s ease;
-      flex-shrink: 0;
-    }
-    .tab-pill-btn:hover {
-      background: var(--cream2);
-      transform: translate(-1px, -1px);
-    }
-    .tab-pill-btn.active {
-      background: var(--ink);
-      color: var(--cream);
-      box-shadow: 3px 3px 0 var(--blue);
-    }
-
-    /* Service Cards & Grids */
+    /* Service Cards & Grids inside Drawer */
     .service-card {
       background: #fff;
-      border: 2.5px solid var(--ink);
-      border-radius: 18px;
-      box-shadow: 5px 5px 0 var(--ink);
-      padding: 24px;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 18px 16px;
+      margin-bottom: 14px;
     }
     .service-card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 1.5px solid var(--line);
     }
     .service-card-header h2 {
       font-family: var(--serif);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
     }
 
-    /* Grid Layouts inside modules */
     .module-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
     .item-card {
       background: #fff;
       border: 2px solid var(--ink);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
       box-shadow: 3px 3px 0 var(--ink);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
-    /* Form Inputs */
     .form-input {
       width: 100%;
       background: #fff;
       border: 2px solid var(--ink);
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 14.5px;
+      padding: 9px 12px;
+      font-size: 14px;
       color: var(--ink);
       outline: none;
+      box-sizing: border-box;
     }
     .form-input:focus {
       border-color: var(--blue);
     }
 
-    /* Grid classes for responsive forms */
-    .khata-form-grid {
+    .khata-form-grid, .tasks-form-grid, .civic-form-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 110px;
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .tasks-form-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 120px;
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .civic-form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr;
+      gap: 8px;
       margin-top: 8px;
     }
 
-    /* Mobile Responsive Optimizations (< 768px) */
-    @media (max-width: 768px) {
-      .workspace-wrap {
-        padding: 12px 14px 60px 14px;
+    @media (max-width: 600px) {
+      .hide-mobile {
+        display: none !important;
       }
       .studio-nav {
-        padding: 8px 12px;
-      }
-      .studio-nav-in {
-        gap: 8px;
-      }
-      .studio-logo span {
-        font-size: 18px;
-      }
-      .badge-tag {
-        display: none;
+        padding: 8px 0;
       }
       .lang-pill-select {
+        font-size: 11px;
         padding: 4px 8px;
-        font-size: 11px;
       }
-      .btn.xs {
-        height: 30px;
-        padding: 0 8px;
-        font-size: 11px;
-      }
-      .mic-console-card {
-        padding: 18px 14px;
-        border-radius: 16px;
-      }
-      .hero-mic-orb {
-        width: 80px;
-        height: 80px;
-        margin: 10px auto;
-      }
-      .hero-mic-orb svg {
-        width: 36px;
-        height: 36px;
-      }
-      .station-input-bar input {
-        font-size: 13.5px;
-        padding: 10px 12px;
-      }
-      .station-input-bar button {
-        padding: 10px 14px;
-        font-size: 13px;
-      }
-      .prompt-chip {
-        font-size: 11px;
-        padding: 5px 10px;
-      }
-      .service-card {
-        padding: 16px 14px;
-        border-radius: 16px;
-      }
-      .service-card-header {
-        margin-bottom: 14px;
-        padding-bottom: 10px;
-      }
-      .service-card-header h2 {
-        font-size: 18px;
-      }
-      .tab-pill-btn {
-        padding: 6px 12px;
-        font-size: 12.5px;
-      }
-      .khata-form-grid,
-      .tasks-form-grid,
-      .civic-form-grid {
-        grid-template-columns: 1fr !important;
-      }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
@@ -503,7 +166,7 @@
   <header class="studio-nav">
     <div class="wrap studio-nav-in">
       <!-- Left: Logo & Home -->
-      <div style="display: flex; align-items: center; gap: 12px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
         <a href="/" class="studio-logo" title="Back to JanVoice Home">
           <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
             <circle cx="14" cy="14" r="13" fill="#0041CA" stroke="#1A1A1A" stroke-width="2"/>
@@ -511,94 +174,111 @@
           </svg>
           <span>JanVoice</span>
         </a>
-        <span class="badge-tag" style="background: var(--lav); color: var(--ink);">Studio</span>
-        <a href="/" class="btn btn-line xs" style="height: 32px; padding: 0 10px; font-size: 12.5px;">&larr; Website</a>
+        <span class="badge-tag" style="background: var(--lav); color: var(--ink);">Voice Chat</span>
+        <a href="/" class="btn btn-line xs" style="height: 30px; padding: 0 8px; font-size: 11.5px;">&larr; <span class="hide-mobile">Website</span></a>
       </div>
 
-      <!-- Right: Language Switcher, Video Demo & Reset -->
+      <!-- Right: Drawer Toggle, Language & Demo -->
       <div class="studio-controls">
-        <select id="languageSelect" class="lang-pill-select" aria-label="Select Voice Language">
-          <option value="hinglish" selected>Hinglish (Code-Mixed)</option>
-          <option value="hindi">हिन्दी (Hindi)</option>
-          <option value="english">Indian English</option>
-        </select>
-
-        <button id="videoTourBtn" class="btn btn-blue xs" style="background: var(--sindoor); border-color: var(--ink); color: #fff; height: 34px; font-weight: 800;" title="Run automated 2-min demo tour for video recording">
-          🎬 2-Min Demo Tour
+        <button id="videoTourBtn" class="btn btn-blue xs" style="background: var(--sindoor); border-color: var(--ink); color: #fff; height: 32px; font-weight: 800;" title="Run automated 2-min demo tour for video recording">
+          🎬 <span class="hide-mobile">Demo Tour</span>
         </button>
-
-        <button id="loadDemoBtn" class="btn btn-lav xs" style="height: 34px; font-weight: 700;" title="Reset sample records">
-          🔄 Reset Data
+        <button id="navDrawerBtn" class="btn btn-blue xs" style="height: 32px; font-weight: 700;">
+          📁 <span class="hide-mobile">Records &amp; </span>Services
+        </button>
+        <select id="languageSelect" class="lang-pill-select" aria-label="Select Voice Language">
+          <option value="hinglish" selected>Hinglish</option>
+          <option value="hindi">हिन्दी (Hindi)</option>
+          <option value="english">English</option>
+        </select>
+        <button id="loadDemoBtn" class="btn btn-line xs" style="height: 32px; font-weight: 700;" title="Reset sample records">
+          🔄 <span class="hide-mobile">Reset</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- ========================================================
-       2. Main Responsive Workspace Wrap
+       2. WhatsApp-Style Conversational AI Console
        ======================================================== -->
-  <main class="workspace-wrap">
-    <div class="workspace-grid">
+  <main class="chat-app-container">
+    <div class="chat-main-area">
       
-      <!-- ====================================================
-           COLUMN 1 (LEFT): VOICE STATION & PARCHI SLIP
-           ==================================================== -->
-      <aside class="voice-station-panel">
+      <!-- Scrollable WhatsApp Chat Stream -->
+      <div class="chat-feed" id="chatFeed">
+        <div class="chat-date-chip">Today &bull; Aaj ki Baatcheet</div>
         
-        <!-- Center Mic Card -->
-        <div class="mic-console-card">
-          <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
-            <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--mint);" id="micStatusDot"></span>
-            <span id="micStatusText" style="font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--mute);">READY TO LISTEN &bull; MIC ACTIVE</span>
+        <div id="chatStream" style="display: flex; flex-direction: column; gap: 14px;">
+          <!-- Welcome Greeting from JanVoice -->
+          <div class="chat-row bot">
+            <div class="chat-bubble">
+              <div class="chat-voice-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                JanVoice Assistant
+              </div>
+              <p style="font-weight: 700; margin-bottom: 6px;">Namaste! Main JanVoice hoon — Bharat ka voice assistant.</p>
+              <p style="font-size: 14px; color: var(--ink2); line-height: 1.5;">
+                Aap bolkar ya likhkar apna kaam bata sakte hain. Jaise Kirana udhaar likhna, bijli bill ka reminder lagana, ya sadak ke gaddhe ki complaint taiyyar karna.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;">
+                <button class="quick-chip chip-btn" data-say="Sharma ji ka 450 rupaye udhaar likh do">💰 Sharma ji 450 udhaar</button>
+                <button class="quick-chip chip-btn" data-say="Kal subah mujhe electricity bill bharne ka reminder de dena">⏰ Bijli bill reminder</button>
+                <button class="quick-chip chip-btn" data-say="Mere area mein road par bada pothole hai">🏛️ Sadak par pothole</button>
+                <button class="quick-chip chip-btn" data-say="Kisan samman nidhi yojana ke documents kya hain">📜 PM-Kisan yojana</button>
+              </div>
+              <span class="chat-timestamp">Online &bull; Ready</span>
+            </div>
           </div>
+        </div>
+      </div>
 
-          <h1 style="font-family: var(--serif); font-size: 24px; font-weight: 800; margin-top: 6px;">
-            Boliye Ya Type Karein
-          </h1>
-          <p style="color: var(--ink2); font-size: 14px; margin-top: 2px;">
-            Natural voice control for Kirana accounts, pothole reports, reminders &amp; welfare schemes.
-          </p>
+      <!-- Sticky Input Bar at Bottom -->
+      <div class="chat-bottom-bar">
+        <div id="feedStatus" style="font-size: 12px; font-weight: 700; color: var(--mute); margin-bottom: 6px; text-align: center; min-height: 18px;">
+          Mic ready &bull; Tap microphone or type in Hindi/Hinglish
+        </div>
 
-          <!-- Tactile Mic Orb -->
-          <button id="micOrb" class="hero-mic-orb" aria-label="Toggle Microphone Recording" title="Tap to Speak">
-            <svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor">
+        <!-- Quick Carousel Chips -->
+        <div class="chat-quick-chips">
+          <button class="quick-chip chip-btn" data-say="Sharma ji ka 450 rupaye udhaar likh do">💰 Sharma ji ₹450</button>
+          <button class="quick-chip chip-btn" data-say="Kal subah bijli ka bill bharne ka reminder lagao">⏰ Bijli bill reminder</button>
+          <button class="quick-chip chip-btn" data-say="Sadak par bada pothole hai shikayat draft karo">🏛️ Road pothole</button>
+          <button class="quick-chip chip-btn" data-say="Photosynthesis ka aasan matlab samjhao">🎓 Science quiz</button>
+          <button class="quick-chip chip-btn" data-say="Emergency number 112 dial karo">🚨 Emergency 112</button>
+        </div>
+
+        <!-- Input Row -->
+        <div class="chat-input-row">
+          <button id="openDrawerBtn" class="chat-drawer-btn" title="Open Services & Khata Records">
+            📁 <span>Records</span>
+          </button>
+          <input type="text" id="transcriptInput" class="chat-input-field" placeholder="Boliye ya type karein (Hindi/Hinglish)..." aria-label="Type or spoken input">
+          <button id="sendBtn" class="chat-send-btn" title="Send Message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+          <button id="micOrb" class="chat-mic-btn" title="Tap to Speak (Voice Engine)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
               <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
             </svg>
           </button>
-
-          <span id="feedStatus" style="font-size: 13px; font-weight: 700; color: var(--mute); display: block;">
-            Tap the orange microphone or type below
-          </span>
-
-          <!-- Station Input Bar -->
-          <div class="station-input-bar">
-            <input type="text" id="transcriptInput" placeholder="Try: 'Sharma ji ka 450 udhaar likho'..." aria-label="Voice or typed command">
-            <button id="sendBtn" type="button">↵ Run</button>
-          </div>
-
-          <!-- Prompt Chips -->
-          <div class="prompt-chips-wrap">
-            <button class="prompt-chip chip-btn" data-say="Sharma ji ka 450 rupaye udhaar likh do">💰 Sharma ji 450 udhaar</button>
-            <button class="prompt-chip chip-btn" data-say="Mere area mein road par bada pothole hai">🏛️ Sadak par pothole</button>
-            <button class="prompt-chip chip-btn" data-say="Kal subah mujhe electricity bill bharne ka reminder de dena">⏰ Bijli bill reminder</button>
-            <button class="prompt-chip chip-btn" data-say="Kisan samman nidhi yojana ke baare me batao">📜 PM-Kisan yojana</button>
-          </div>
         </div>
+      </div>
+    </div>
 
-        <!-- Live Parchi Slip (Appears right under mic on speech) -->
-        <div id="parchiContainer" style="display: none;">
-          <!-- Dynamically populated upon voice/typed command -->
+    <!-- Sliding Services & Khata Records Drawer -->
+    <div class="services-drawer-overlay" id="drawerOverlay"></div>
+    <aside class="services-drawer" id="servicesDrawer">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 2px solid var(--ink); background: var(--cream2);">
+        <div>
+          <h3 style="font-family: var(--serif); font-size: 19px; font-weight: 800; margin: 0;">📁 Records &amp; 8 Services</h3>
+          <p style="font-size: 12px; color: var(--ink2); margin: 2px 0 0 0;">Ledger, reminders, complaints &amp; emergency directory</p>
         </div>
+        <button id="closeDrawerBtn" class="btn btn-line xs" style="height: 32px; width: 32px; padding: 0; font-size: 16px; font-weight: 800;">✕</button>
+      </div>
 
-      </aside>
-
-      <!-- ====================================================
-           COLUMN 2 (RIGHT): 8 BHARAT SERVICES & WORKSPACES
-           ==================================================== -->
-      <section class="service-center-panel">
-        
-        <!-- Clean Tab Nav Strip -->
+      <!-- Tab nav inside drawer -->
+      <div style="padding: 10px 14px 6px 14px; border-bottom: 1.5px solid var(--line); overflow-x: auto; white-space: nowrap; scrollbar-width: none;">
         <nav class="service-tab-nav" aria-label="Service Switcher">
           <button class="tab-pill-btn active ribbon-btn" data-tab="business">
             <span>💰</span> <span>Business Khata</span>
@@ -631,6 +311,10 @@
             <span>⚙️</span> <span>Settings</span>
           </button>
         </nav>
+      </div>
+
+      <!-- Drawer Content Panels -->
+      <div style="flex: 1; overflow-y: auto; padding: 16px;">
 
         <!-- --------------------------------------------------
              MODULE 1: SMALL BUSINESS KHATA
@@ -983,9 +667,8 @@
           </div>
         </div>
 
-      </section>
-
-    </div>
+      </div>
+    </aside>
   </main>
 
   <!-- Scripts -->
