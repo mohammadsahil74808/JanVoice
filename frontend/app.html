@@ -581,10 +581,10 @@
           </svg>
           <span>JanVoice</span>
         </a>
-        <span class="badge-tag" style="background: var(--lav); color: var(--ink);" data-i18n="nav_app_name">JanVoice
+        <span class="badge-tag hide-mobile" style="background: var(--lav); color: var(--ink);" data-i18n="nav_app_name">JanVoice
           Bharat</span>
         <a href="/" class="btn btn-line xs" data-i18n="nav_website"
-          style="height: 32px; padding: 0 10px; font-size: 12.5px;">&larr; Website</a>
+          style="height: 32px; padding: 0 10px; font-size: 12.5px;">&larr; <span class="hide-mobile">Website</span></a>
       </div>
 
       <!-- Right: Language Switcher (All 22 Indian Languages + Hinglish + English), Video Demo & Reset -->
@@ -615,15 +615,15 @@
           <option value="sanskrit">संस्कृतम् (Sanskrit)</option>
         </select>
 
-        <button id="videoTourBtn" class="btn btn-blue xs" data-i18n="nav_tour"
+        <button id="videoTourBtn" class="btn btn-blue xs hide-mobile" data-i18n="nav_tour"
           style="background: var(--sindoor); border-color: var(--ink); color: #fff; height: 34px; font-weight: 800;"
           title="Run automated 2-min demo tour for video recording">
           🎬 2-Min Demo Tour
         </button>
 
-        <button id="loadDemoBtn" class="btn btn-lav xs" data-i18n="nav_reset" style="height: 34px; font-weight: 700;"
+        <button id="loadDemoBtn" class="btn btn-lav xs" data-i18n="nav_reset" style="height: 34px; font-weight: 700; padding: 0 10px;"
           title="Reset sample records">
-          🔄 Reset Data
+          🔄 <span class="hide-mobile">Reset Data</span>
         </button>
       </div>
     </div>

@@ -1578,7 +1578,7 @@ const JanVoiceI18N = (function () {
   }
 
   function populateLanguageSelects() {
-    document.querySelectorAll('#languageSelect, #homeLangSelect, #complaintLangSelect').forEach(sel => {
+    document.querySelectorAll('#languageSelect, #homeLangSelect, #complaintLangSelect, #drawerLangSelect').forEach(sel => {
       if (!sel) return;
       const current = sel.value || currentLang;
       sel.innerHTML = SUPPORTED_LANGUAGES.map(l => 
@@ -1601,7 +1601,7 @@ const JanVoiceI18N = (function () {
     const d = DICT[lang] || DICT.hinglish;
 
     // 1. Sync dropdown selectors
-    document.querySelectorAll('#languageSelect, #homeLangSelect, #complaintLangSelect').forEach(sel => {
+    document.querySelectorAll('#languageSelect, #homeLangSelect, #complaintLangSelect, #drawerLangSelect').forEach(sel => {
       if (sel && sel.value !== lang) sel.value = lang;
     });
 
@@ -1717,7 +1717,7 @@ document.addEventListener('DOMContentLoaded', () => {
   JanVoiceI18N.applyLanguage(initialLang);
 
   // Bind change listeners to all language selects on the page
-  document.querySelectorAll('#languageSelect, #homeLangSelect, #complaintLangSelect').forEach(sel => {
+  document.querySelectorAll('#languageSelect, #homeLangSelect, #complaintLangSelect, #drawerLangSelect').forEach(sel => {
     sel.addEventListener('change', (e) => {
       JanVoiceI18N.applyLanguage(e.target.value);
     });

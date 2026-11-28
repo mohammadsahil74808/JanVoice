@@ -30,6 +30,7 @@
         <span class="badge-tag">Bharat Build-Up</span>
       </a>
 
+      <!-- Desktop Navigation Links -->
       <nav class="chap" aria-label="Page Sections">
         <a href="#problem" data-i18n="nav_problem">The Problem</a>
         <a href="#duel" data-i18n="nav_duel">Voice Duel</a>
@@ -38,38 +39,85 @@
         <a href="#faq" data-i18n="nav_faq">FAQ</a>
       </nav>
 
-      <div class="nav-act">
-        <select id="homeLangSelect" class="lang-pill-select" style="height: 32px; padding: 0 8px; font-size: 12px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; font-weight: 700;" aria-label="Select Language">
-          <option value="hinglish" selected>Hinglish (Code-Mixed)</option>
-          <option value="hindi">हिन्दी (Hindi)</option>
-          <option value="english">Indian English</option>
-          <option value="bengali">বাংলা (Bengali)</option>
-          <option value="marathi">मराठी (Marathi)</option>
-          <option value="telugu">తెలుగు (Telugu)</option>
-          <option value="tamil">தமிழ் (Tamil)</option>
-          <option value="gujarati">ગુજરાતી (Gujarati)</option>
-          <option value="urdu">اردو (Urdu)</option>
-          <option value="kannada">ಕನ್ನಡ (Kannada)</option>
-          <option value="odia">ଓଡ଼ିଆ (Odia)</option>
-          <option value="malayalam">മലയാളം (Malayalam)</option>
-          <option value="punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
-          <option value="assamese">অসমীয়া (Assamese)</option>
-          <option value="maithili">मैथिली (Maithili)</option>
-          <option value="santali">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
-          <option value="kashmiri">कॉशुर / کٲशُر (Kashmiri)</option>
-          <option value="nepali">नेपाली (Nepali)</option>
-          <option value="konkani">कोंकणी (Konkani)</option>
-          <option value="sindhi">سنڌي (Sindhi)</option>
-          <option value="dogri">डोगरी (Dogri)</option>
-          <option value="bodo">बड़ो (Bodo)</option>
-          <option value="sanskrit">संस्कृतम् (Sanskrit)</option>
+      <!-- Desktop Action Group -->
+      <div class="nav-act nav-desktop-actions">
+        <select id="homeLangSelect" class="lang-pill-select" style="height: 34px; padding: 0 10px; font-size: 12.5px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; font-weight: 700;" aria-label="Select Language">
+          <!-- Populated dynamically by JanVoiceI18N with all 22 languages -->
         </select>
-        <button id="themeToggle" class="btn btn-line xs" title="Toggle theme">🌓 <span class="hide-mobile">Theme</span></button>
-        <a href="complaint.html" class="btn btn-line sm" style="font-weight: 700; border-color: var(--sindoor); color: var(--sindoor);"><span class="hide-mobile">📸 </span><span data-i18n="cp_portal_title">Shikayat Portal</span></a>
-        <a href="app.html" class="btn btn-blue sm"><span class="hide-mobile">Launch </span><span data-i18n="nav_app_name">JanVoice</span> <span class="arr">&rarr;</span></a>
+        <button id="themeToggle" class="btn btn-line xs" style="height: 34px; padding: 0 10px;" title="Toggle theme">🌓 <span class="hide-mobile">Theme</span></button>
+        <a href="complaint.html" class="btn btn-line sm" style="font-weight: 700; border-color: var(--sindoor); color: var(--sindoor); height: 38px; padding: 0 14px;"><span class="hide-mobile">📸 </span><span data-i18n="cp_portal_title">Shikayat Portal</span></a>
+        <a href="app.html" class="btn btn-blue sm" style="height: 38px; padding: 0 16px; font-weight: 800;"><span class="hide-mobile">Launch </span><span data-i18n="nav_app_name">JanVoice</span> <span class="arr">&rarr;</span></a>
+      </div>
+
+      <!-- Mobile / Tablet Action Group -->
+      <div class="nav-mobile-actions">
+        <a href="app.html" class="btn btn-blue xs" style="height: 34px; padding: 0 10px; font-weight: 800;">Launch &rarr;</a>
+        <button id="navBurgerBtn" class="nav-burger-btn" aria-label="Open Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile Slide-in Navigation Drawer -->
+  <div id="drawerBackdrop" class="mobile-drawer-backdrop"></div>
+  <aside id="mobileNavDrawer" class="mobile-drawer" aria-label="Mobile Navigation Drawer">
+    <div class="drawer-header">
+      <div class="drawer-logo">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" fill="#0041CA" stroke="#1A1A1A" stroke-width="2"/>
+          <path d="M14 6v12M10 10v4M18 10v4M6 14v0M22 14v0" stroke="#FFFFEB" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>JanVoice</span>
+      </div>
+      <button id="closeDrawerBtn" class="drawer-close-btn" aria-label="Close Navigation Menu">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Language Picker Card -->
+      <div class="drawer-section">
+        <label class="drawer-label">🌐 Language / भाषा चुनें</label>
+        <select id="drawerLangSelect" class="drawer-select" aria-label="Select Language in Drawer">
+          <!-- Populated by JanVoiceI18N with all 22 official Indian languages -->
+        </select>
+      </div>
+
+      <!-- Quick Action CTAs -->
+      <div class="drawer-section">
+        <label class="drawer-label">⚡ Direct Access</label>
+        <a href="app.html" class="btn btn-blue" style="width: 100%; height: 46px; font-weight: 800; justify-content: center; margin-bottom: 8px;">
+          Launch Daily Assistant &rarr;
+        </a>
+        <a href="complaint.html" class="btn btn-line" style="width: 100%; height: 46px; font-weight: 800; border-color: var(--sindoor); color: var(--sindoor); justify-content: center;">
+          📸 Nagrik Shikayat &amp; Photo Portal
+        </a>
+      </div>
+
+      <!-- Section Navigation Links -->
+      <div class="drawer-section">
+        <label class="drawer-label">📑 Explore Sections</label>
+        <nav class="drawer-nav">
+          <a href="#problem" class="drawer-link" data-i18n="nav_problem"><span>01</span> The Problem</a>
+          <a href="#duel" class="drawer-link" data-i18n="nav_duel"><span>02</span> Voice Duel</a>
+          <a href="#modules" class="drawer-link" data-i18n="nav_modules"><span>03</span> 8 Modules</a>
+          <a href="#honesty" class="drawer-link" data-i18n="nav_parchi"><span>04</span> The Parchi</a>
+          <a href="#faq" class="drawer-link" data-i18n="nav_faq"><span>05</span> FAQ</a>
+        </nav>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div class="drawer-section" style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1.5px dashed var(--line);">
+        <span style="font-size: 13.5px; font-weight: 700;">🌓 Theme Mode</span>
+        <button id="drawerThemeToggle" class="btn btn-line xs" style="height: 32px; padding: 0 12px; font-weight: 700;">Toggle</button>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <small>JanVoice &bull; One Voice. Every Problem. One Bharat.</small>
+    </div>
+  </aside>
 
   <main id="top">
     <!-- Hero Section -->
@@ -713,6 +761,48 @@
       scrollRevealItems.forEach(item => observer.observe(item));
     } else {
       scrollRevealItems.forEach(item => item.classList.add('is-visible'));
+    }
+
+    // Mobile Navigation Drawer Logic
+    const navBurgerBtn = document.getElementById('navBurgerBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+    const drawerThemeToggle = document.getElementById('drawerThemeToggle');
+
+    function openDrawer() {
+      if (mobileNavDrawer && drawerBackdrop) {
+        mobileNavDrawer.classList.add('active');
+        drawerBackdrop.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeDrawer() {
+      if (mobileNavDrawer && drawerBackdrop) {
+        mobileNavDrawer.classList.remove('active');
+        drawerBackdrop.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (navBurgerBtn) navBurgerBtn.addEventListener('click', openDrawer);
+    if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+    if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+
+    // Close drawer when any nav link inside drawer is clicked
+    document.querySelectorAll('.drawer-link, .drawer-body a').forEach(link => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    // Sync drawer theme toggle
+    if (drawerThemeToggle) {
+      drawerThemeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('janvoice_theme', next);
+      });
     }
   </script>
 </body>
