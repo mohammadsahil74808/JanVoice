@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JanVoice | Nagrik Shikayat & Photo Portal (नागरिक शिकायत पोर्टल)</title>
+  <meta name="description" content="Dedicated Public Civic Grievance Portal for India. Capture photo evidence, tag live GPS, and route directly to CPGRAMS & Municipal Corporations in 22 Indian languages.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23C8321F'/%3E%3Cpath d='M20 24h24v16H20zM26 18h12v6H26zM24 40h16v4H24z' fill='%23FFFFEB'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="public/css/theme.css">
+  
+  <style>
+    /* Dedicated Shikayat Portal Styles */
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gov-flag-bar {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #ff9933 0%, #ffffff 50%, #138808 100%);
+    }
+
+    .portal-nav {
+      background: #fff;
+      border-bottom: 2px solid var(--ink);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .portal-nav-in {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .portal-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .portal-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: var(--sindoor);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      border: 1.5px solid var(--ink);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+
+    .main-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 30px 18px 80px 18px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .portal-hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .portal-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .portal-hero h1 em {
+      font-family: var(--it);
+      color: var(--sindoor);
+      font-style: italic;
+    }
+    .portal-hero p {
+      font-size: clamp(15px, 1.3vw, 17.5px);
+      color: var(--ink2);
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    /* Step Card */
+    .complaint-box {
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .complaint-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .step-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sindoor);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Category Cards Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0 20px 0;
+    }
+    @media (max-width: 480px) {
+      .cat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .cat-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .cat-btn:hover {
+      background: var(--cream2);
+      transform: translate(-1px, -1px);
+    }
+    .cat-btn.selected {
+      background: var(--ink);
+      color: var(--cream);
+      box-shadow: 3px 3px 0 var(--sindoor);
+    }
+
+    /* Photo Upload Area */
+    .photo-dropzone {
+      border: 2.5px dashed var(--ink);
+      border-radius: 16px;
+      background: var(--cream2);
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      margin-bottom: 20px;
+    }
+    .photo-dropzone:hover {
+      background: #fff;
+    }
+
+    .preview-box {
+      display: none;
+      align-items: center;
+      gap: 16px;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+      margin-bottom: 20px;
+    }
+    .preview-img {
+      width: 110px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* Voice / Text description */
+    .desc-input-wrap {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .desc-textarea {
+      width: 100%;
+      min-height: 90px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 12px 50px 12px 14px;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      resize: vertical;
+      box-sizing: border-box;
+      outline: none;
+    }
+    .desc-textarea:focus {
+      border-color: var(--blue);
+    }
+    .voice-mic-trigger {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--orange);
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.15s ease;
+    }
+    .voice-mic-trigger:hover {
+      transform: scale(1.08);
+    }
+    .voice-mic-trigger.recording {
+      background: var(--sindoor);
+      color: #fff;
+      animation: pulse-ring 1.2s infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(200, 50, 31, 0.7); }
+      70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(200, 50, 31, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(200, 50, 31, 0); }
+    }
+
+    /* Live Feed / History */
+    .feed-card {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .feed-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ticket-badge {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      background: rgba(0, 65, 202, 0.1);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--blue);
+    }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: #034f46;
+      border: 1px solid #034f46;
+    }
+
+    /* Floating Announcement Banner */
+    .dept-banner {
+      background: #111413;
+      color: #ffffeb;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top National Emblem/Flag Color Ribbon -->
+  <div class="gov-flag-bar"></div>
+
+  <!-- Dedicated Header Navigation -->
+  <header class="portal-nav">
+    <div class="wrap portal-nav-in">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <a href="complaint.html" class="portal-logo" aria-label="JanVoice Shikayat Portal">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" fill="#C8321F" stroke="#1A1A1A" stroke-width="2"/>
+            <path d="M14 6v12M10 10v4M18 10v4M6 14v0M22 14v0" stroke="#FFFFEB" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>JanVoice</span>
+        </a>
+        <span class="portal-badge">Nagrik Shikayat Portal</span>
+      </div>
+
+      <!-- Controls: Language & Return to Personal Assistant -->
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <select id="complaintLangSelect" class="lang-pill-select" style="height: 34px; padding: 0 8px; font-size: 12px;" aria-label="Select Voice Language">
+          <option value="hinglish" selected>Hinglish (Code-Mixed)</option>
+          <option value="hindi">हिन्दी (Hindi)</option>
+          <option value="english">Indian English</option>
+          <option value="bengali">বাংলা (Bengali)</option>
+          <option value="marathi">मराठी (Marathi)</option>
+          <option value="telugu">తెలుగు (Telugu)</option>
+          <option value="tamil">தமிழ் (Tamil)</option>
+          <option value="gujarati">ગુજરાતી (Gujarati)</option>
+          <option value="urdu">اردو (Urdu)</option>
+          <option value="kannada">ಕನ್ನಡ (Kannada)</option>
+          <option value="odia">ଓଡ଼ିଆ (Odia)</option>
+          <option value="malayalam">മലയാളം (Malayalam)</option>
+          <option value="punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="assamese">অসমীয়া (Assamese)</option>
+          <option value="maithili">मैथिli (Maithili)</option>
+          <option value="santali">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+          <option value="kashmiri">कॉशुर (Kashmiri)</option>
+          <option value="nepali">नेपाली (Nepali)</option>
+          <option value="konkani">कोंकणी (Konkani)</option>
+          <option value="sindhi">سنڌي (Sindhi)</option>
+          <option value="dogri">डोगरी (Dogri)</option>
+          <option value="bodo">बड़ो (Bodo)</option>
+          <option value="sanskrit">संस्कृतम् (Sanskrit)</option>
+        </select>
+        
+        <a href="app.html" class="btn btn-line xs" style="height: 34px; font-weight: 700; background: #fff;" title="Switch to Personal Assistant">
+          ⏰ <span class="hide-mobile">Personal </span>Daily Seva &rarr;
+        </a>
+        <a href="/" class="btn btn-line xs" style="height: 34px;" title="Back to Home Website">
+          🏠 Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Portal Layout -->
+  <main class="main-wrap">
+    
+    <!-- Hero Banner -->
+    <div class="portal-hero">
+      <div style="display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; font-family: var(--mono); font-size: 11px; font-weight: 700; box-shadow: 2px 2px 0 var(--ink);">
+        <span>🏛️ Official Public Redressal Front Door</span>
+        <span>&bull;</span>
+        <span style="color: var(--sindoor);">Direct CPGRAMS / Municipal Dispatch</span>
+      </div>
+      <h1>Jan Shikayat &amp; <em>Photo Portal</em></h1>
+      <p>
+        Pothole, kachra, tootie streetlight ya paani ki leakage? Real photo lijiye, live GPS lagaiye aur sidhe Nagar Nigam aur CPGRAMS ko shikayat darj kijiye.
+      </p>
+    </div>
+
+    <!-- Official Authority Banner -->
+    <div class="dept-banner">
+      <div>
+        <span style="font-family: var(--mono); font-size: 11px; color: var(--orange); display: block;">CONNECTED AUTHORITIES</span>
+        <b style="font-size: 15px;">CPGRAMS (DARPG) &bull; State Urban Bodies &bull; Municipal Corporations</b>
+      </div>
+      <div style="font-size: 13px; color: var(--mint);">
+        ✓ Verified Routing &bull; Instant Tracking Ticket Generated
+      </div>
+    </div>
+
+    <!-- Main Two-Column Grid -->
+    <div class="portal-grid">
+      
+      <!-- Left Column: The Interactive Filing Station -->
+      <section class="complaint-box">
+        <div class="complaint-box-header">
+          <div>
+            <span class="step-label">File Grievance</span>
+            <h2 style="font-family: var(--serif); font-size: 22px; font-weight: 800;">Register New Civic Complaint</h2>
+          </div>
+          <button id="clearFormBtn" class="btn btn-line xs" style="font-size: 11.5px;">🔄 Clear Form</button>
+        </div>
+
+        <!-- STEP 1: PHOTO EVIDENCE (PRIMARY REQUIREMENT) -->
+        <div>
+          <span class="step-label">Step 1 &bull; Photo Evidence</span>
+          <p style="font-size: 13px; color: var(--ink2); margin-bottom: 10px;">Click real photo from camera or upload from gallery:</p>
+          
+          <input type="file" id="portalPhotoInput" accept="image/*" capture="environment" style="display: none;">
+          
+          <!-- Dropzone -->
+          <div class="photo-dropzone" id="portalDropzone">
+            <span style="font-size: 38px; display: block; margin-bottom: 6px;">📸</span>
+            <button type="button" id="portalPhotoBtn" class="btn btn-blue sm" style="font-weight: 800; background: var(--sindoor); border-color: var(--ink);">
+              Click Photo / Upload Image
+            </button>
+            <p style="font-size: 12px; color: var(--mute); margin-top: 8px;">
+              Supports JPG, PNG, WEBP &bull; Camera autofocus enabled
+            </p>
+          </div>
+
+          <!-- Preview Area -->
+          <div class="preview-box" id="portalPreviewBox">
+            <img id="portalPreviewImg" class="preview-img" src="" alt="Complaint Evidence Preview">
+            <div style="flex-grow: 1;">
+              <b id="portalPhotoName" style="font-size: 13.5px; display: block; word-break: break-all;">evidence.jpg</b>
+              <span style="font-size: 11.5px; color: var(--green); font-weight: 700; display: block; margin-top: 2px;">
+                ✓ Photo verified &amp; compressed for government portal
+              </span>
+              <button type="button" id="portalRemovePhotoBtn" class="btn btn-line xs" style="margin-top: 6px; color: var(--sindoor); font-size: 11.5px;">
+                ✕ Remove / Change Photo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: PROBLEM CATEGORY -->
+        <div>
+          <span class="step-label">Step 2 &bull; Select Problem Category</span>
+          <div class="cat-grid" id="catGrid">
+            <button type="button" class="cat-btn selected" data-cat="Road Pothole">
+              <span>🕳️</span>
+              <div>
+                <b>Sadak Pothole</b>
+                <small style="display: block; font-size: 11px; opacity: 0.8;">Broken road / Gaddha</small>
+              </div>
+            </button>
+
+            <button type="button" class="cat-btn" data-cat="Garbage Waste">
+              <span>🗑️</span>
+              <div>
+                <b>Kachra Dumping</b>
+                <small style="display: block; font-size: 11px; opacity: 0.8;">Garbage pile / Smell</small>
+              </div>
+            </button>
+
+            <button type="button" class="cat-btn" data-cat="Broken Streetlight">
+              <span>💡</span>
+              <div>
+                <b>Streetlight Kharab</b>
+                <small style="display: block; font-size: 11px; opacity: 0.8;">Dark street / Bulb fused</small>
+              </div>
+            </button>
+
+            <button type="button" class="cat-btn" data-cat="Water Leakage">
+              <span>🚰</span>
+              <div>
+                <b>Paani Pipeline Leak</b>
+                <small style="display: block; font-size: 11px; opacity: 0.8;">Clean water wasted</small>
+              </div>
+            </button>
+
+            <button type="button" class="cat-btn" data-cat="Drainage Overflow">
+              <span>🌊</span>
+              <div>
+                <b>Naali Overflow</b>
+                <small style="display: block; font-size: 11px; opacity: 0.8;">Open sewage / Choked</small>
+              </div>
+            </button>
+
+            <button type="button" class="cat-btn" data-cat="Encroachment">
+              <span>🚧</span>
+              <div>
+                <b>Sadak Encroachment</b>
+                <small style="display: block; font-size: 11px; opacity: 0.8;">Footpath blocked / Kabza</small>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: LIVE GPS & LOCATION -->
+        <div style="margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <span class="step-label">Step 3 &bull; Location / Ward</span>
+            <button type="button" id="portalGpsBtn" class="btn btn-lav xs" style="font-size: 11.5px; font-weight: 800;">
+              📍 Auto-Detect Live GPS
+            </button>
+          </div>
+          <input type="text" id="portalLocationInput" class="form-input" placeholder="Ward / Landmark / Street (e.g. Ward 14, Main Market Road)" style="margin-top: 6px;">
+          <span id="gpsStatusBadge" style="font-size: 11px; color: var(--mute); display: block; margin-top: 4px;">
+            Tip: Click 'Auto-Detect Live GPS' to tag exact municipal coordinates.
+          </span>
+        </div>
+
+        <!-- STEP 4: PROBLEM DESCRIPTION (VOICE OR TYPING) -->
+        <div style="margin-bottom: 24px;">
+          <span class="step-label">Step 4 &bull; Describe Issue (Voice or Typing)</span>
+          <div class="desc-input-wrap">
+            <textarea id="portalDescInput" class="desc-textarea" placeholder="Boliye ya likhiye: 'Yahan 2 din se kachra pada hai aur gaadi nikalna mushkil ho raha hai'"></textarea>
+            <button type="button" id="portalMicBtn" class="voice-mic-trigger" title="Speak complaint in your mother tongue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+              </svg>
+            </button>
+          </div>
+          <span id="speechListenIndicator" style="font-size: 12px; font-weight: 700; color: var(--mute); display: block;">
+            Mic ready &bull; Tap the orange mic button to dictate in any language
+          </span>
+        </div>
+
+        <!-- SUBMISSION ACTIONS -->
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button type="button" id="submitGovtBtn" class="btn btn-blue" style="flex: 1.5; min-width: 220px; height: 50px; background: var(--sindoor); border-color: var(--ink); font-size: 15.5px; font-weight: 800;">
+            📤 Dispatch to CPGRAMS Portal &rarr;
+          </button>
+          <button type="button" id="saveDraftBtn" class="btn btn-lav" style="flex: 1; height: 50px; font-weight: 700;">
+            💾 Save Offline Draft
+          </button>
+        </div>
+
+        <p style="font-size: 12px; color: var(--mute); text-align: center; margin-top: 14px;">
+          🔒 Fully compliant with DARPG / CPGRAMS public grievance filing standards.
+        </p>
+      </section>
+
+      <!-- Right Column: Live Dispatches & Tracking Feed -->
+      <aside>
+        <div class="complaint-box" style="background: var(--cream2);">
+          <div class="complaint-box-header">
+            <div>
+              <span class="step-label" style="color: var(--blue);">Real-Time Grievance Tracker</span>
+              <h3 style="font-family: var(--serif); font-size: 20px; font-weight: 800;">Submitted Complaints</h3>
+            </div>
+            <span class="badge-tag" style="background: var(--mint); color: #034f46;">Live Feed</span>
+          </div>
+
+          <!-- Dynamic Complaint Cards List -->
+          <div id="complaintFeed">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Direct Links to Govt Grievance Portals -->
+          <div style="margin-top: 20px; padding: 14px; background: #fff; border: 2px solid var(--ink); border-radius: 14px;">
+            <b style="font-size: 13.5px; display: block; margin-bottom: 6px;">🏛️ Official External Portals:</b>
+            <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px;">
+              <a href="https://pgportal.gov.in" target="_blank" rel="noopener" style="color: var(--blue); font-weight: 700;">&bull; CPGRAMS Central Portal (pgportal.gov.in) &nearr;</a>
+              <a href="https://swachhata.gov.in" target="_blank" rel="noopener" style="color: var(--blue); font-weight: 700;">&bull; Swachhata Urban Grievance &nearr;</a>
+              <a href="tel:112" style="color: var(--sindoor); font-weight: 700;">&bull; Emergency Life-Threatening Hazard: Dial 112 &nearr;</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="public/js/voice-engine.js"></script>
+  <script src="public/js/i18n.js"></script>
+  <script src="public/js/complaint.js"></script>
+</body>
+</html>

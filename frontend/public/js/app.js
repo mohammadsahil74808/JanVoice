@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. State & Storage Defaults
   // -------------------------------------------------------------
   const state = {
-    currentTab: 'civic',
+    currentTab: 'tasks',
     pendingAction: null,
     speechRate: parseFloat(localStorage.getItem('janvoice_speech_rate') || '1.0'),
     reminders: JSON.parse(localStorage.getItem('janvoice_reminders') || 'null') || [
@@ -248,9 +248,10 @@ document.addEventListener('DOMContentLoaded', () => {
         date: 'Today'
       });
       saveStorage();
-      renderCivic();
-      switchTab('civic');
-      voiceEngine.speak('Nagrik shikayat ka draft taiyaar ho gaya hai.');
+      voiceEngine.speak('Shikayat record ho gayi hai. Photo aur live GPS ke liye Nagrik Shikayat Portal par ja rahe hain.');
+      setTimeout(() => {
+        window.location.href = 'complaint.html';
+      }, 1800);
     }
 
     if (parchiContainer) parchiContainer.style.display = 'none';
@@ -970,8 +971,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initial renders
   renderReminders();
   renderBusiness();
-  renderCivic();
   renderSchemes();
   renderHistory();
-  switchTab('civic');
+  switchTab('tasks');
 });

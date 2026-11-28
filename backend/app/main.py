@@ -174,3 +174,19 @@ if os.path.exists(frontend_dir):
     @app.get("/app.html")
     def serve_app_html():
         return FileResponse(os.path.join(frontend_dir, "app.html"))
+
+    @app.get("/complaint")
+    def serve_complaint():
+        return FileResponse(os.path.join(frontend_dir, "complaint.html"))
+
+    @app.get("/complaint.html")
+    def serve_complaint_html():
+        return FileResponse(os.path.join(frontend_dir, "complaint.html"))
+
+    @app.get("/pitch-deck")
+    def serve_pitch_deck():
+        return FileResponse(os.path.join(frontend_dir, "pitch-deck.html"))
+
+    @app.get("/pitch-deck.html")
+    def serve_pitch_deck_html():
+        return FileResponse(os.path.join(frontend_dir, "pitch-deck.html"))

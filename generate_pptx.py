@@ -332,8 +332,8 @@ def create_deck():
     p.font.name = "DM Sans"
 
     proto_cards = [
-        ("JanVoice Universal App", "Voice Engine & 22 Languages:\n• Central Mic Orb with 5 visual states\n• All 22 Eighth Schedule Indian Languages\n• Dynamic UI translation dictionary\n• Full keyboard fallback for quiet areas\n• Fast response on phone & desktop."),
-        ("Nagrik Shikayat Portal", "Civic Photo & GPS Dispatch:\n• Real camera/file photo upload\n• 1-Tap live GPS location tagging\n• 6 municipal categories (potholes, leaks, etc.)\n• CPGRAMS dispatch + Ticket #JV-2026-XXXX\n• Completely separated from personal tasks."),
+        ("JanVoice Daily App (/app.html)", "Voice Engine & 22 Languages:\n• Central Mic Orb with 5 visual states\n• All 22 Eighth Schedule Indian Languages\n• Dynamic UI translation dictionary\n• Full keyboard fallback for quiet areas\n• Fast response on phone & desktop."),
+        ("Nagrik Shikayat Portal (/complaint.html)", "Dedicated Civic Grievance Portal:\n• Real camera photo upload & preview\n• 1-Tap live GPS location tagging\n• 6 municipal categories (potholes, leaks, etc.)\n• CPGRAMS dispatch + Ticket #JV-2026-XXXX\n• Completely separate standalone web portal."),
         ("Dainik Seva & Vyapar Khata", "Private Daily Routine & Ledger:\n• Personal bill reminders & medication alerts\n• Kirana ledger: sales, udhaar, balances\n• 1-Click CSV export & instant undo\n• 11 / 11 CI backend tests passing\n• 100% offline-ready SQLite WAL mode.")
     ]
     for i, (title, content) in enumerate(proto_cards):

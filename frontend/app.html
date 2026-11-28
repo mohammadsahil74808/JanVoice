@@ -614,16 +614,27 @@
       </aside>
 
       <!-- ====================================================
-           COLUMN 2 (RIGHT): 8 BHARAT SERVICES & WORKSPACES
+           COLUMN 2 (RIGHT): BHARAT PERSONAL SERVICES & WORKSPACES
            ==================================================== -->
       <section class="service-center-panel">
         
-        <!-- Clean Tab Nav Strip: Civic Govt Complaint & Personal Reminders Clearly Separated -->
+        <!-- Top Link to Dedicated Civic Complaint Portal -->
+        <div style="background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 10px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 2px 2px 0 var(--ink);">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 20px;">📸</span>
+            <div>
+              <b style="font-size: 13.5px; color: var(--ink); display: block;">Nagrik Shikayat &amp; Photo Portal</b>
+              <span style="font-size: 11.5px; color: var(--mute);">File potholes, garbage &amp; water complaints directly to CPGRAMS</span>
+            </div>
+          </div>
+          <a href="complaint.html" class="btn btn-blue xs" style="background: var(--sindoor); border-color: var(--ink); color: #fff; font-weight: 800; height: 32px; padding: 0 12px;">
+            Open Complaint Portal &rarr;
+          </a>
+        </div>
+
+        <!-- Clean Tab Nav Strip: Dedicated Personal Assistant & Workspaces -->
         <nav class="service-tab-nav" aria-label="Service Switcher">
-          <button class="tab-pill-btn active ribbon-btn" data-tab="civic" style="border-color: var(--sindoor);">
-            <span>🏛️</span> <span>Nagrik Shikayat (Photo Portal)</span>
-          </button>
-          <button class="tab-pill-btn ribbon-btn" data-tab="tasks" style="border-color: var(--orange);">
+          <button class="tab-pill-btn active ribbon-btn" data-tab="tasks" style="border-color: var(--orange);">
             <span>⏰</span> <span>Personal Reminders (Dainik Seva)</span>
           </button>
           <button class="tab-pill-btn ribbon-btn" data-tab="business">
@@ -653,81 +664,9 @@
         </nav>
 
         <!-- --------------------------------------------------
-             MODULE 1: CIVIC GRIEVANCES & PHOTO PORTAL (GOVT COMPLAINT)
-             -------------------------------------------------- -->
-        <div class="view-panel" id="view-civic">
-          <div class="service-card">
-            <div class="service-card-header">
-              <div>
-                <span class="mono" data-i18n="mod3_tag" style="color: var(--sindoor);">Public Service 01 • Municipal & CPGRAMS Portal</span>
-                <h2 data-i18n="mod3_title">Nagrik Shikayat & Photo Portal</h2>
-                <p data-i18n="mod3_subtitle" style="color: var(--ink2); font-size: 14px; margin-top: 2px;">Photo click karein ya upload karein, category chunein, live GPS lein aur sidhe Government CPGRAMS portal ko shikayat bhejein.</p>
-              </div>
-              <span class="ph" data-i18n="mod3_badge" style="background: var(--sindoor); color: #fff; font-weight: 800;">CPGRAMS & Govt Ready</span>
-            </div>
-
-            <!-- Photo Capture & Complaint Form -->
-            <div class="item-card" style="background: var(--cream2); margin-bottom: 20px; border: 2.5px solid var(--ink);">
-              <h4 data-i18n="mod3_form_title" style="font-family: var(--serif); font-size: 17px; font-weight: 800;">+ Register Public Civic Complaint (with Photo & GPS)</h4>
-              
-              <!-- Photo Upload Zone -->
-              <div style="margin: 14px 0; padding: 18px; border: 2px dashed var(--ink); border-radius: 14px; background: #fff; text-align: center;">
-                <input type="file" id="civicPhotoInput" accept="image/*" capture="environment" style="display: none;">
-                <div id="civicPhotoPrompt">
-                  <span style="font-size: 32px; display: block; margin-bottom: 4px;">📸</span>
-                  <button type="button" id="civicPhotoBtn" class="btn btn-blue sm" style="font-weight: 800;" data-i18n="mod3_photo_btn">📸 Click Photo or Upload Image</button>
-                  <p data-i18n="mod3_photo_hint" style="font-size: 12.5px; color: var(--mute); margin-top: 6px;">
-                    Take a clear picture of the pothole, garbage dump, streetlight, or water leakage.
-                  </p>
-                </div>
-                <!-- Photo Preview Box -->
-                <div id="civicPhotoPreviewWrap" style="display: none; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;">
-                  <img id="civicPhotoPreviewImg" src="" alt="Complaint Photo Preview" style="width: 140px; height: 100px; object-fit: cover; border-radius: 10px; border: 2px solid var(--ink); box-shadow: var(--shadow-sm);">
-                  <div style="text-align: left;">
-                    <span id="civicPhotoName" style="font-family: var(--mono); font-size: 12px; font-weight: 700; display: block;">photo.jpg</span>
-                    <span style="font-size: 11px; color: var(--green); font-weight: 700;">✓ Photo Ready for Govt Dispatch</span>
-                    <button type="button" id="civicRemovePhotoBtn" class="btn btn-line xs" style="margin-top: 6px; color: var(--sindoor); display: block;" data-i18n="mod3_photo_remove">✕ Remove Photo</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Category & Location Grid -->
-              <div class="civic-form-grid">
-                <select id="civicCategorySelect" class="form-input" style="font-weight: 700;">
-                  <option value="Road Pothole">🕳️ Road Pothole / Sadak ka Gaddha</option>
-                  <option value="Garbage Waste">🗑️ Garbage Waste / Kachra Dumping</option>
-                  <option value="Broken Streetlight">💡 Broken Streetlight / Streetlight Kharab</option>
-                  <option value="Water Leakage">🚰 Water Pipeline Leakage / Paani Leak</option>
-                  <option value="Drainage Overflow">🌊 Open Drain / Naali Overflow</option>
-                  <option value="Encroachment">🚧 Encroachment / Sadak Par Kabza</option>
-                </select>
-                <input type="text" id="civicLocationInput" data-i18n-ph="mod3_ph_location" placeholder="Location / Ward / Landmark (e.g. Ward 12 Main Market Road)" class="form-input">
-              </div>
-
-              <!-- Problem Details Textarea -->
-              <div style="margin-top: 10px;">
-                <input type="text" id="civicDescInput" data-i18n-ph="mod3_ph_desc" placeholder="Describe problem (e.g. 'Gaddha 2 foot gehra hai, raat ko accident ho sakta hai')" class="form-input">
-              </div>
-
-              <!-- Action Buttons -->
-              <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
-                <button id="sendGovtPortalBtn" class="btn btn-blue sm" style="background: var(--sindoor); border-color: var(--ink); font-weight: 800;" data-i18n="mod3_btn_gov_send">📤 Send Grievance to Govt Portal (CPGRAMS)</button>
-                <button id="addCivicDraftBtn" class="btn btn-lav sm" style="font-weight: 700;" data-i18n="mod3_btn_save">💾 Save Draft</button>
-                <button id="autoGpsBtn" class="btn btn-line sm" data-i18n="mod3_btn_gps">📍 Auto-Detect Live GPS</button>
-              </div>
-            </div>
-
-            <!-- Complaint Drafts / Submissions List -->
-            <div id="civicList" class="module-cards-grid">
-              <!-- Dynamically populated with photo thumbnails and ticket receipts -->
-            </div>
-          </div>
-        </div>
-
-        <!-- --------------------------------------------------
              MODULE 2: PERSONAL REMINDERS & SCHEDULE (DAINIK SEVA)
              -------------------------------------------------- -->
-        <div class="view-panel" id="view-tasks" style="display: none;">
+        <div class="view-panel" id="view-tasks">
           <div class="service-card">
             <div class="service-card-header">
               <div>
