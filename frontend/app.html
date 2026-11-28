@@ -19,6 +19,15 @@
     /* ========================================================
        Dual-Mode Responsive Architecture (Laptop + Mobile)
        ======================================================== */
+    html, body {
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+      width: 100% !important;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
       background: var(--cream);
       color: var(--ink);
@@ -35,12 +44,16 @@
       position: sticky;
       top: 0;
       z-index: 100;
+      width: 100%;
+      box-sizing: border-box;
     }
     .studio-nav-in {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      width: 100%;
+      box-sizing: border-box;
     }
     .studio-logo {
       display: flex;
@@ -71,22 +84,33 @@
 
     /* Main Grid Layout: 2 Columns on Laptop, 1 Column on Mobile */
     .workspace-wrap {
-      max-width: 1320px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 24px var(--pad) 60px var(--pad);
+      padding: 24px 20px 60px 20px;
       width: 100%;
       flex: 1;
+      box-sizing: border-box;
+      overflow-x: hidden;
     }
     .workspace-grid {
       display: grid;
-      grid-template-columns: 460px 1fr;
+      grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
       gap: 28px;
       align-items: start;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
-    @media (max-width: 980px) {
+    .workspace-grid > * {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      box-sizing: border-box;
+    }
+    @media (max-width: 1024px) {
       .workspace-grid {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 20px;
       }
     }
 
@@ -97,8 +121,11 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
     }
-    @media (max-width: 980px) {
+    @media (max-width: 1024px) {
       .voice-station-panel {
         position: static;
       }
@@ -263,6 +290,10 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      box-sizing: border-box;
     }
 
     /* Clean Horizontal Tab Selector */
@@ -271,9 +302,13 @@
       gap: 8px;
       overflow-x: auto;
       white-space: nowrap;
-      padding-bottom: 6px;
+      padding: 2px 2px 8px 2px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
     }
     .service-tab-nav::-webkit-scrollbar {
       display: none;
