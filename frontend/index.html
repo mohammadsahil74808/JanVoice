@@ -47,8 +47,13 @@
 
   <main id="top">
     <!-- Hero Section -->
-    <section class="hero">
-      <div class="wrap h-copy">
+    <section class="hero" style="position: relative; overflow: hidden;">
+      <!-- Ambient Animated Voice Aura Orbs -->
+      <div class="ambient-glow-orb" style="top: 15%; left: 8%; width: 280px; height: 280px; background: var(--orange);"></div>
+      <div class="ambient-glow-orb" style="top: 25%; right: 8%; width: 340px; height: 340px; background: var(--blue); animation-delay: -3s;"></div>
+      <div class="ambient-glow-orb" style="bottom: 10%; left: 45%; width: 260px; height: 260px; background: var(--mint); animation-delay: -6s;"></div>
+
+      <div class="wrap h-copy" style="position: relative; z-index: 2;">
         <div class="wf-badge">
           <span>✨ Hackathon Round 2 Build Baseline</span>
           <span class="ph">Theme: Everyday Access for All</span>
@@ -60,21 +65,21 @@
         </p>
 
         <div class="ctas">
-          <a href="app.html" class="btn btn-blue">Launch Voice Assistant Studio <span class="arr">&rarr;</span></a>
-          <button id="heroMicBtn" class="btn btn-lav">
+          <a href="app.html" class="btn btn-blue hover-lift">Launch Voice Assistant Studio <span class="arr">&rarr;</span></a>
+          <button id="heroMicBtn" class="btn btn-lav hover-lift">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
             <span>Try Instant Voice In-Browser</span>
           </button>
         </div>
 
-        <!-- Voice Pill Active Mockup -->
-        <div class="h-pill" id="heroPill">
+        <!-- Voice Pill Active Mockup with 7-bar wave and live animation -->
+        <div class="h-pill animated-voice-pill hover-lift" id="heroPill" title="Click to test live spoken voice response">
           <div class="wv">
-            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
           </div>
-          <div class="hp-meta">
-            <b>"Sharma ji ka 450 udhaar likh do"</b>
-            <small>Hinglish Voice &bull; Auto-Extracted</small>
+          <div class="hp-meta" id="heroPillMeta">
+            <b id="heroPillQuery">"Sharma ji ka 450 udhaar likh do"</b>
+            <small id="heroPillTag">Hinglish Voice &bull; Khata Bookkeeping</small>
           </div>
           <span class="go">Speaks Back &rarr;</span>
         </div>
@@ -104,22 +109,22 @@
     <!-- Facts Strip -->
     <section class="facts">
       <div class="wrap facts-in">
-        <div>
+        <div class="reveal-on-scroll">
           <span class="mono">Core Scope</span>
           <b>8 Modules</b>
           <p>Civic, Everyday, Business, Govt, Edu, Health, Agri, Safety.</p>
         </div>
-        <div>
+        <div class="reveal-on-scroll">
           <span class="mono">Language In</span>
           <b>Hindi &bull; Hinglish &bull; English</b>
           <p>Natural mixed-code recognition with Devanagari & Latin script.</p>
         </div>
-        <div>
+        <div class="reveal-on-scroll">
           <span class="mono">Trust & Honesty</span>
           <b>100% Verifiable</b>
           <p>Never claims a complaint was filed or prices live unless verified.</p>
         </div>
-        <div>
+        <div class="reveal-on-scroll">
           <span class="mono">Zero Keys</span>
           <b>1-Command Start</b>
           <p>Works completely out-of-the-box via Docker Compose on port 8080.</p>
@@ -139,22 +144,22 @@
         </div>
 
         <div class="facts-in" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
-          <div style="border: 2px solid var(--ink); border-radius: 18px; padding: 24px; background: #fff; box-shadow: var(--shadow-sm);">
+          <div class="barrier-card reveal-on-scroll">
             <span class="mono" style="color: var(--blue);">Barrier 01</span>
             <b style="font-size: 20px; margin-top: 8px;">Complex Forms & Captchas</b>
             <p style="margin-top: 6px;">Multi-page web portals with dropdowns and dense bureaucratic terminology exclude elders and first-generation digital citizens.</p>
           </div>
-          <div style="border: 2px solid var(--ink); border-radius: 18px; padding: 24px; background: #fff; box-shadow: var(--shadow-sm);">
+          <div class="barrier-card reveal-on-scroll">
             <span class="mono" style="color: var(--orange);">Barrier 02</span>
             <b style="font-size: 20px; margin-top: 8px;">Typing Fatigue in Regional Scripts</b>
             <p style="margin-top: 6px;">Typing in Devanagari or code-mixed Hinglish on small virtual keyboards is slow and frustrating. Speaking is effortless.</p>
           </div>
-          <div style="border: 2px solid var(--ink); border-radius: 18px; padding: 24px; background: #fff; box-shadow: var(--shadow-sm);">
+          <div class="barrier-card reveal-on-scroll">
             <span class="mono" style="color: var(--green);">Barrier 03</span>
             <b style="font-size: 20px; margin-top: 8px;">Fragmented Silos</b>
             <p style="margin-top: 6px;">Shop ledgers, civic issues, crop advisories, and school quizzes live across 25 different apps that users struggle to discover.</p>
           </div>
-          <div style="border: 2px solid var(--ink); border-radius: 18px; padding: 24px; background: #fff; box-shadow: var(--shadow-sm);">
+          <div class="barrier-card reveal-on-scroll">
             <span class="mono" style="color: var(--sindoor);">Barrier 04</span>
             <b style="font-size: 20px; margin-top: 8px;">Unchecked Fake Information</b>
             <p style="margin-top: 6px;">Citizens often rely on forwarded messages. JanVoice provides curated, official source links with 'last-reviewed' verification dates.</p>
@@ -174,32 +179,36 @@
 
         <div class="dl-grid">
           <!-- Standard Typing Window -->
-          <div class="dl-win">
+          <div class="dl-win reveal-on-scroll">
             <div class="dl-bar">
               <div class="dl-dots"><i></i><i></i><i></i></div>
               <span class="dl-title">Standard Typing (Mobile Form)</span>
               <span class="dl-meta">45 WPM &bull; Slow</span>
             </div>
             <div class="dl-tx" id="typingMock">
-              <span class="dn">K... ka... kal subah bijli ka bill... [Typo: bjl] [Delete] ...</span>
+              <span class="dn" id="typingDuelText">K... ka... kal subah bijli ka bill...</span>
               <span class="cur"></span>
             </div>
             <div class="dl-flow">
               <span class="dl-pill">⌨️ Frustrating Keyboard Entry</span>
-              <span class="dl-spd"><b>120s</b><small>Time Taken</small></span>
+              <span class="dl-spd"><b id="typingDuelTimer">42s</b><small>Time Taken</small></span>
             </div>
           </div>
 
           <!-- JanVoice Voice Flow -->
-          <div class="dl-win fl">
+          <div class="dl-win fl reveal-on-scroll">
             <div class="dl-bar">
               <div class="dl-dots"><i></i><i></i><i></i></div>
               <span class="dl-title">JanVoice Natural Hinglish Loop</span>
               <span class="dl-meta" style="color: var(--mint);">155 WPM &bull; Instant</span>
             </div>
             <div class="dl-tx">
-              <span class="dn" style="color: #fff;">"Kal subah mujhe electricity bill bharne ka reminder de dena."</span>
-              <div style="margin-top: 14px; background: rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; font-size: 15px; color: var(--lav);">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                <span class="wv" style="height: 18px;"><i style="height: 14px;"></i><i style="height: 18px;"></i><i style="height: 10px;"></i><i style="height: 16px;"></i><i style="height: 12px; background: var(--mint);"></i></span>
+                <span style="font-size: 13px; font-weight: 700; color: var(--mint); text-transform: uppercase;">Live Voice Processing</span>
+              </div>
+              <span class="dn" style="color: #fff;" id="voiceDuelSpoken">"Kal subah mujhe electricity bill bharne ka reminder de dena."</span>
+              <div style="margin-top: 14px; background: rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; font-size: 15px; color: var(--lav);" class="hover-lift">
                 ✨ <b>Instant Parchi Generated:</b><br>
                 Task: Bijli ka bill bharna &bull; Due: Kal 09:00 AM &bull; Status: Confirmed &amp; Saved
               </div>
@@ -306,7 +315,7 @@
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px;">
           <!-- Example Parchi 1 -->
-          <div class="parchi">
+          <div class="parchi reveal-on-scroll">
             <div class="parchi-header">
               <span class="parchi-title">VYAPAR PARCHI</span>
               <span class="parchi-badge badge-saved">Saved in this app</span>
@@ -330,7 +339,7 @@
           </div>
 
           <!-- Example Parchi 2 -->
-          <div class="parchi">
+          <div class="parchi reveal-on-scroll">
             <div class="parchi-header">
               <span class="parchi-title">NAGRIK SHIKAYAT</span>
               <span class="parchi-badge badge-draft">Draft only. Not submitted</span>
@@ -366,19 +375,19 @@
         </div>
 
         <div class="faqs">
-          <div class="qa">
+          <div class="qa reveal-on-scroll">
             <h4><span>01</span> Does this require paid API keys?</h4>
             <p>No. JanVoice starts with zero environment keys using our built-in rule-based Hindi/English/Hinglish NLU engine and browser speech synthesis. Optional free-tier Gemini or local Ollama LLMs can be plugged in seamlessly.</p>
           </div>
-          <div class="qa">
+          <div class="qa reveal-on-scroll">
             <h4><span>02</span> How does it handle Hinglish speech?</h4>
             <p>Our speech pipeline uses Indian English (en-IN) recognition paired with a dedicated transliteration normaliser and lexicon that maps both Roman-Hindi and Devanagari numerals, amounts, and dates.</p>
           </div>
-          <div class="qa">
+          <div class="qa reveal-on-scroll">
             <h4><span>03</span> What is the 'Honesty by Design' rule?</h4>
             <p>JanVoice never claims a complaint was filed, an ambulance was dispatched, or mandi prices are live unless verified through an official API. All unintegrated services are clearly tagged as 'Draft only' or 'Not connected'.</p>
           </div>
-          <div class="qa">
+          <div class="qa reveal-on-scroll">
             <h4><span>04</span> Can I test this offline?</h4>
             <p>Yes. The entire app shell, curated cards, safety directory, and SQLite persistence are cached offline. Browser speech recognition requires a standard browser connection in Chrome/Edge, with full text fallback offline.</p>
           </div>
@@ -514,6 +523,54 @@
       document.documentElement.setAttribute('data-theme', 'dark');
     }
 
+    // Hero Voice Query Cycler & Interactive Simulation
+    const HERO_QUERIES = [
+      {
+        query: '"Sharma ji ka 450 udhaar likh do"',
+        tag: 'Hinglish Voice • Khata Bookkeeping',
+        response: 'Sharma ji ke khate mein ₹450 udhaar likh diya hai. Kul baaki ₹1,250.'
+      },
+      {
+        query: '"Kal subah 9 baje bijli bill ka reminder lagao"',
+        tag: 'Hindi Voice • Daily Reminders',
+        response: 'Kal subah 9:00 baje bijli bill bharne ka reminder set kar diya gaya hai.'
+      },
+      {
+        query: '"Sadak par bada pothole hai photo ke sath draft banao"',
+        tag: 'Civic Grievance • Municipal Draft',
+        response: 'Sadak ke gaddhe ki shikayat ka draft tayyar hai. Ward 14 nagar nigam link attach kar di hai.'
+      },
+      {
+        query: '"Kisan Samman Nidhi ke documents kya hain?"',
+        tag: 'Government Schemes • Official Verification',
+        response: 'Aadhaar card, Bank passbook, aur Khatauni zaroori hai. Official portal pmkisan.gov.in hai.'
+      },
+      {
+        query: '"Emergency helpline 112 par turant call lagao"',
+        tag: 'Safety & SOS • 1-Tap Emergency',
+        response: 'National Emergency Helpline 112 dial karne ke liye ready hai.'
+      }
+    ];
+
+    let currentQueryIdx = 0;
+    const pillMeta = document.getElementById('heroPillMeta');
+    const pillQuery = document.getElementById('heroPillQuery');
+    const pillTag = document.getElementById('heroPillTag');
+
+    function cycleHeroQuery() {
+      if (!pillMeta || !pillQuery || !pillTag) return;
+      currentQueryIdx = (currentQueryIdx + 1) % HERO_QUERIES.length;
+      pillMeta.style.opacity = '0';
+      pillMeta.style.transform = 'translateY(-4px)';
+      setTimeout(() => {
+        pillQuery.textContent = HERO_QUERIES[currentQueryIdx].query;
+        pillTag.textContent = HERO_QUERIES[currentQueryIdx].tag;
+        pillMeta.style.opacity = '1';
+        pillMeta.style.transform = 'translateY(0)';
+      }, 220);
+    }
+    const queryCycleInterval = setInterval(cycleHeroQuery, 3400);
+
     // Instant Voice Test in Hero
     const heroMic = document.getElementById('heroMicBtn');
     const heroPill = document.getElementById('heroPill');
@@ -542,7 +599,7 @@
         voiceEngine.speak(res.speechText);
       },
       onError: (err) => {
-        heroOutput.textContent = `Voice status: ${err}. Try typing in the Voice Studio!`;
+        heroOutput.textContent = `Voice status: ${err}. Try clicking the pill or opening Voice Studio!`;
         heroOutput.style.color = 'var(--sindoor)';
       }
     });
@@ -552,11 +609,73 @@
     });
 
     heroPill.addEventListener('click', () => {
-      const sample = "Sharma ji ka 450 rupaye udhaar likh do";
-      const res = nlu.process(sample);
-      heroOutput.textContent = `Simulated: "${sample}" -> ${res.speechText}`;
-      voiceEngine.speak(res.speechText);
+      const activeItem = HERO_QUERIES[currentQueryIdx];
+      heroOutput.textContent = `Speaking: "${activeItem.query.replace(/"/g, '')}" → ${activeItem.response}`;
+      heroOutput.style.color = 'var(--blue)';
+      voiceEngine.speak(activeItem.response);
     });
+
+    // Typing Duel Typewriter Simulation Loop
+    const typingPhrases = [
+      "K... ka... kal subah bijli ka bill... [Typo: bjl] [Delete] ...",
+      "Sadak par bada pothole hai [typing slow on phone]...",
+      "Sharma ji udhaar [searching keyboard for numbers] 450..."
+    ];
+    let duelPhraseIdx = 0;
+    let duelCharIdx = 0;
+    let isDeletingDuel = false;
+    const typingTextElem = document.getElementById('typingDuelText');
+    const typingTimerElem = document.getElementById('typingDuelTimer');
+    let duelTimerVal = 18;
+
+    function runTypingDuel() {
+      if (!typingTextElem) return;
+      const cur = typingPhrases[duelPhraseIdx];
+      if (!isDeletingDuel) {
+        duelCharIdx++;
+        typingTextElem.textContent = cur.substring(0, duelCharIdx);
+        if (duelCharIdx % 2 === 0) {
+          duelTimerVal += 2;
+          if (typingTimerElem) typingTimerElem.textContent = duelTimerVal + 's';
+        }
+        if (duelCharIdx === cur.length) {
+          setTimeout(() => { isDeletingDuel = true; }, 2200);
+          return setTimeout(runTypingDuel, 2200);
+        }
+      } else {
+        duelCharIdx--;
+        typingTextElem.textContent = cur.substring(0, duelCharIdx);
+        if (duelCharIdx === 0) {
+          isDeletingDuel = false;
+          duelPhraseIdx = (duelPhraseIdx + 1) % typingPhrases.length;
+          duelTimerVal = 12;
+          if (typingTimerElem) typingTimerElem.textContent = '12s';
+          return setTimeout(runTypingDuel, 800);
+        }
+      }
+      const delay = isDeletingDuel ? 30 : (Math.random() * 45 + 55);
+      setTimeout(runTypingDuel, delay);
+    }
+    setTimeout(runTypingDuel, 1200);
+
+    // Scroll Reveal Intersection Observer
+    const scrollRevealItems = document.querySelectorAll('.reveal-on-scroll');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -30px 0px'
+      });
+      scrollRevealItems.forEach(item => observer.observe(item));
+    } else {
+      scrollRevealItems.forEach(item => item.classList.add('is-visible'));
+    }
   </script>
 </body>
 </html>

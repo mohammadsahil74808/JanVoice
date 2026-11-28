@@ -394,6 +394,21 @@ svg {
 }
 
 /* Audio Waveform & Voice Pill */
+.ambient-glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+  animation: float-ambient 9s ease-in-out infinite alternate;
+}
+@keyframes float-ambient {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -25px) scale(1.15); }
+  100% { transform: translate(-25px, 20px) scale(0.92); }
+}
+
 .h-pill {
   background: var(--ink);
   border: 3px solid var(--cream);
@@ -409,6 +424,17 @@ svg {
   margin-top: 10px;
   transition: transform .2s ease;
   cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+
+.animated-voice-pill {
+  animation: hero-pill-pulse 3s infinite;
+}
+@keyframes hero-pill-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 65, 202, 0.45), 0 16px 36px -10px rgba(0,0,0,0.45); }
+  50% { box-shadow: 0 0 0 14px rgba(0, 65, 202, 0), 0 22px 42px -10px rgba(0,0,0,0.5); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 65, 202, 0.45), 0 16px 36px -10px rgba(0,0,0,0.45); }
 }
 
 .h-pill:hover {
@@ -434,6 +460,8 @@ svg {
 .wv i:nth-child(3) { animation-delay: 0.3s; height: 22px; }
 .wv i:nth-child(4) { animation-delay: 0.45s; height: 12px; }
 .wv i:nth-child(5) { animation-delay: 0.6s; height: 18px; }
+.wv i:nth-child(6) { animation-delay: 0.75s; height: 14px; background: var(--mint); }
+.wv i:nth-child(7) { animation-delay: 0.9s; height: 20px; background: var(--blue); }
 
 @keyframes wave {
   0% { transform: scaleY(0.3); opacity: 0.5; }
@@ -445,6 +473,32 @@ svg {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+/* Scroll Reveal Classes */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tactile 3D Hover & Tap */
+.hover-lift {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-lift:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--ink) !important;
+}
+.hover-lift:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink) !important;
 }
 
 .h-pill .hp-meta b {
@@ -897,6 +951,24 @@ svg {
   gap: 20px;
   position: relative;
   overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.parchi:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.barrier-card {
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  padding: 24px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.barrier-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--ink);
 }
 
 .parchi::before {
