@@ -578,6 +578,65 @@ document.addEventListener('DOMContentLoaded', () => {
     voiceEngine.speak('30 minute ka safety check-in timer shuru kar diya hai.');
   });
 
+  // Automated 2-Min Demo Walkthrough for Video Recording
+  const videoTourBtn = document.getElementById('videoTourBtn');
+  if (videoTourBtn) {
+    videoTourBtn.addEventListener('click', () => {
+      videoTourBtn.disabled = true;
+      videoTourBtn.textContent = '⏳ Recording Tour...';
+
+      // Step 1: Switch to studio
+      switchTab('studio');
+      feedStatus.textContent = '🎬 Demo Step 1: Sharma ji ka udhaar ledger me jod rahe hain...';
+      feedStatus.style.color = 'var(--blue)';
+
+      setTimeout(() => {
+        transcriptInput.value = 'Sharma ji ka 450 rupaye udhaar likh do';
+        handleVoiceCommand('Sharma ji ka 450 rupaye udhaar likh do');
+
+        // Step 2: Auto Confirm after Parchi shows
+        setTimeout(() => {
+          executePendingAction(); // Auto switches to Business Khata
+
+          // Step 3: Switch back to Studio for Civic
+          setTimeout(() => {
+            switchTab('studio');
+            feedStatus.textContent = '🎬 Demo Step 2: Civic Pothole complaint ka draft bana rahe hain...';
+            feedStatus.style.color = 'var(--blue)';
+
+            setTimeout(() => {
+              transcriptInput.value = 'Mere area mein road par bada pothole hai';
+              handleVoiceCommand('Mere area mein road par bada pothole hai');
+
+              // Step 4: Auto confirm civic
+              setTimeout(() => {
+                executePendingAction(); // Auto switches to Civic
+
+                // Step 5: Showcase other modules
+                setTimeout(() => {
+                  switchTab('tasks');
+                  setTimeout(() => {
+                    switchTab('schemes');
+                    setTimeout(() => {
+                      switchTab('safety');
+                      setTimeout(() => {
+                        switchTab('studio');
+                        feedStatus.textContent = '🎉 Video Demo Tour Complete! Record screen and upload to YouTube.';
+                        feedStatus.style.color = 'var(--green)';
+                        videoTourBtn.disabled = false;
+                        videoTourBtn.textContent = '🎬 2-Min Demo Tour';
+                      }, 2500);
+                    }, 2500);
+                  }, 2500);
+                }, 2500);
+              }, 2200);
+            }, 1200);
+          }, 3200);
+        }, 2200);
+      }, 1000);
+    });
+  }
+
   // Initial renders
   renderReminders();
   renderBusiness();
