@@ -165,26 +165,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!parchi || !parchiContainer) return;
     parchiContainer.style.display = 'block';
     parchiContainer.innerHTML = `
-      <div class="parchi" style="border: 2.5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);">
-        <div class="parchi-header">
-          <span class="parchi-title">${parchi.title}</span>
+      <div class="mobile-parchi">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1.5px dashed var(--line); padding-bottom: 8px;">
+          <span style="font-family: var(--serif); font-size: 17px; font-weight: 800;">${parchi.title}</span>
           <span class="parchi-badge ${parchi.badgeClass || 'badge-saved'}">${parchi.badge}</span>
         </div>
-        <div class="parchi-section">
+        <div class="parchi-row">
           <label>You Said (Aapne Kaha):</label>
-          <p style="font-family: var(--it); font-style: italic; font-size: 18px;">"${parchi.youSaid}"</p>
+          <p style="font-family: var(--it); font-style: italic; font-size: 16px; color: var(--ink);">"${parchi.youSaid}"</p>
         </div>
-        <div class="parchi-section">
+        <div class="parchi-row">
           <label>We Understood (JanVoice ne samjha):</label>
-          <p style="color: var(--blue); font-weight: 700;">${parchi.understood}</p>
+          <p style="color: var(--blue); font-weight: 700; font-size: 14.5px;">${parchi.understood}</p>
         </div>
-        <div class="parchi-section">
-          <label>Will Happen (Yeh karyawahi hogi):</label>
-          <p style="color: var(--ink2);">${parchi.willHappen}</p>
+        <div class="parchi-row">
+          <label>Will Happen (Yeh hoga):</label>
+          <p style="color: var(--ink2); font-size: 13.5px;">${parchi.willHappen}</p>
         </div>
-        <div class="parchi-actions">
-          <button id="parchiConfirmBtn" class="btn btn-blue sm" style="font-weight: 800;">Haan (Save &amp; Confirm)</button>
-          <button id="parchiCancelBtn" class="btn btn-line sm">Radd (Cancel)</button>
+        <div class="parchi-btn-group">
+          <button id="parchiConfirmBtn" class="btn btn-blue sm" style="height: 44px; font-weight: 800;">✓ Haan (Save)</button>
+          <button id="parchiCancelBtn" class="btn btn-line sm" style="height: 44px;">✕ Radd</button>
         </div>
       </div>
     `;
@@ -257,13 +257,22 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------
-  // 5. Tab Switching & Navigation
+  // 5. Tab Switching & Navigation (Mobile-First)
   // -------------------------------------------------------------
   function switchTab(tabId) {
     state.currentTab = tabId;
 
-    // Update Ribbon Buttons
+    // Update Ribbon Strip Buttons
     ribbonBtns.forEach(btn => {
+      const isActive = btn.dataset.tab === tabId;
+      btn.classList.toggle('active', isActive);
+      if (isActive && btn.scrollIntoView) {
+        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    });
+
+    // Update Bottom Dock Buttons
+    document.querySelectorAll('.dock-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.tab === tabId);
     });
 
@@ -277,6 +286,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   ribbonBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchTab(btn.dataset.tab);
+    });
+  });
+
+  // Mobile Bottom Dock Navigation
+  document.querySelectorAll('.dock-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       switchTab(btn.dataset.tab);
@@ -310,16 +327,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const list = document.getElementById('remindersList');
     if (!list) return;
     list.innerHTML = state.reminders.map(r => `
-      <div class="panel-card" style="border-left: 6px solid var(--orange);">
-        <div style="display: flex; justify-content: space-between; align-items: start;">
-          <h4 style="text-decoration: ${r.done ? 'line-through' : 'none'}; font-size: 18px;">${r.task}</h4>
-          <span class="badge-pill" style="background: ${r.done ? 'var(--line)' : 'var(--mint)'};">${r.done ? 'DONE' : 'PENDING'}</span>
+      <div class="mobile-card-item" style="border-left: 5px solid var(--orange);">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 6px;">
+          <h4 style="text-decoration: ${r.done ? 'line-through' : 'none'}; font-size: 16px; font-weight: 800;">${r.task}</h4>
+          <span class="badge-pill" style="background: ${r.done ? 'var(--line)' : 'var(--mint)'}; font-size: 11px;">${r.done ? 'DONE' : 'PENDING'}</span>
         </div>
-        <p style="color: var(--ink2); font-size: 14.5px;">⏰ ${r.time}</p>
-        <div style="display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap;">
-          <button class="btn btn-line xs" onclick="window.toggleReminder(${r.id})">${r.done ? '↩️ Undo' : '✓ Mark Done'}</button>
-          <button class="btn btn-lav xs" onclick="window.triggerAlarm('${r.task.replace(/'/g, "\\'")}')">🔔 Test Alarm</button>
-          <button class="btn btn-line xs" style="color: var(--sindoor);" onclick="window.deleteReminder(${r.id})">🗑️ Delete</button>
+        <p style="color: var(--ink2); font-size: 13.5px; margin-bottom: 10px;">⏰ ${r.time}</p>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button class="btn btn-line xs" style="flex: 1; height: 34px;" onclick="window.toggleReminder(${r.id})">${r.done ? '↩️ Undo' : '✓ Done'}</button>
+          <button class="btn btn-lav xs" style="flex: 1; height: 34px;" onclick="window.triggerAlarm('${r.task.replace(/'/g, "\\'")}')">🔔 Alarm</button>
+          <button class="btn btn-line xs" style="color: var(--sindoor); height: 34px;" onclick="window.deleteReminder(${r.id})">🗑️</button>
         </div>
       </div>
     `).join('');
@@ -405,18 +422,40 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeCustomersEl) activeCustomersEl.textContent = state.customers.length;
 
     const tbody = document.getElementById('customersTableBody');
-    if (!tbody) return;
-    tbody.innerHTML = state.customers.map(c => `
-      <tr>
-        <td style="font-weight: 700; font-size: 16px;">${c.name}</td>
-        <td style="color: var(--sindoor); font-weight: 800; font-size: 16px;">₹${c.udhaar.toLocaleString()}</td>
-        <td style="color: var(--mute); font-size: 14px;">${c.lastPayment}</td>
-        <td><span class="badge-pill" style="background: ${c.udhaar > 0 ? 'var(--lav)' : 'var(--mint)'};">${c.udhaar > 0 ? 'Pending' : 'Clear'}</span></td>
-        <td>
-          <button class="btn btn-line xs" onclick="window.payCustomer(${c.id})">💰 Received ₹200</button>
-        </td>
-      </tr>
-    `).join('');
+    if (tbody) {
+      tbody.innerHTML = state.customers.map(c => `
+        <tr>
+          <td style="font-weight: 700; font-size: 16px;">${c.name}</td>
+          <td style="color: var(--sindoor); font-weight: 800; font-size: 16px;">₹${c.udhaar.toLocaleString()}</td>
+          <td style="color: var(--mute); font-size: 14px;">${c.lastPayment}</td>
+          <td><span class="badge-pill" style="background: ${c.udhaar > 0 ? 'var(--lav)' : 'var(--mint)'};">${c.udhaar > 0 ? 'Pending' : 'Clear'}</span></td>
+          <td>
+            <button class="btn btn-line xs" onclick="window.payCustomer(${c.id})">💰 Received ₹200</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Mobile Customer Cards View
+    const mobileList = document.getElementById('customersMobileList');
+    if (mobileList) {
+      mobileList.innerHTML = state.customers.map(c => `
+        <div class="mobile-card-item" style="border-left: 5px solid ${c.udhaar > 0 ? 'var(--sindoor)' : 'var(--mint)'};">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <h4 style="font-size: 16px; font-weight: 800;">${c.name}</h4>
+            <span class="badge-pill" style="background: ${c.udhaar > 0 ? 'var(--lav)' : 'var(--mint)'}; font-size: 11px;">
+              ${c.udhaar > 0 ? 'Pending' : 'Clear'}
+            </span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
+            <span style="font-size: 12.5px; color: var(--mute);">Pending Udhaar:</span>
+            <span style="font-family: var(--serif); font-size: 20px; font-weight: 800; color: var(--sindoor);">₹${c.udhaar.toLocaleString()}</span>
+          </div>
+          <div style="font-size: 12px; color: var(--mute); margin-bottom: 10px;">Last Payment: ${c.lastPayment}</div>
+          <button class="btn btn-line xs" style="width: 100%; height: 36px; font-weight: 700;" onclick="window.payCustomer(${c.id})">💰 Received ₹200</button>
+        </div>
+      `).join('');
+    }
   }
 
   window.payCustomer = (id) => {
@@ -504,16 +543,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const list = document.getElementById('civicList');
     if (!list) return;
     list.innerHTML = state.civicDrafts.map(c => `
-      <div class="parchi" style="box-shadow: var(--shadow-sm);">
-        <div class="parchi-header">
-          <span class="parchi-title">${c.category}</span>
-          <span class="parchi-badge badge-draft">Draft only. Not submitted</span>
+      <div class="mobile-card-item">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <h4 style="font-size: 16px; font-weight: 800;">${c.category}</h4>
+          <span class="parchi-badge badge-draft" style="font-size: 10px;">Draft only</span>
         </div>
-        <p style="font-size: 15px; color: var(--ink2); margin-top: 8px;"><b>Location:</b> ${c.location}</p>
-        <p style="font-size: 13px; color: var(--mute);">Created on: ${c.date}</p>
-        <div class="parchi-actions" style="margin-top: 14px;">
-          <button class="btn btn-blue xs" onclick="window.copyDraft('${c.category.replace(/'/g, "\\'")} at ${c.location.replace(/'/g, "\\'")}')">📋 Copy Official Draft</button>
-          <a href="https://pgportal.gov.in" target="_blank" rel="noopener" class="btn btn-line xs">Open CPGRAMS Portal &rarr;</a>
+        <p style="font-size: 13.5px; color: var(--ink2); margin-top: 4px;"><b>Location:</b> ${c.location}</p>
+        <p style="font-size: 12px; color: var(--mute); margin-top: 2px;">Date: ${c.date}</p>
+        <div style="display: flex; gap: 8px; margin-top: 10px;">
+          <button class="btn btn-blue xs" style="flex: 1; height: 36px; font-weight: 700;" onclick="window.copyDraft('${c.category.replace(/'/g, "\\'")} at ${c.location.replace(/'/g, "\\'")}')">📋 Copy Draft</button>
+          <a href="https://pgportal.gov.in" target="_blank" rel="noopener" class="btn btn-line xs" style="height: 36px; padding: 0 10px;">CPGRAMS &rarr;</a>
         </div>
       </div>
     `).join('');
@@ -588,16 +627,15 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     list.innerHTML = schemes.map(s => `
-      <div class="panel-card" style="border-top: 5px solid var(--green);">
-        <div style="display: flex; justify-content: space-between; align-items: start;">
-          <h4 style="font-size: 19px;">${s.title}</h4>
-          <span class="badge-pill" style="background: var(--cream2);">${s.tag}</span>
+      <div class="mobile-card-item" style="border-top: 4px solid var(--green);">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 6px;">
+          <h4 style="font-size: 16px; font-weight: 800;">${s.title}</h4>
+          <span class="badge-pill" style="background: var(--cream2); font-size: 10.5px;">${s.tag}</span>
         </div>
-        <p style="font-size: 14.5px; color: var(--ink2);"><b>Benefit:</b> ${s.benefit}</p>
-        <p style="font-size: 13.5px; color: var(--mute);"><b>Documents Needed:</b> ${s.docs}</p>
-        <div style="margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: center;">
-          <span class="ph">Verified Scheme</span>
-          <a href="${s.link}" target="_blank" rel="noopener" class="btn btn-line xs">Apply on Official Portal &rarr;</a>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 4px;"><b>Benefit:</b> ${s.benefit}</p>
+        <p style="font-size: 12px; color: var(--mute); margin-top: 4px;"><b>Documents:</b> ${s.docs}</p>
+        <div style="margin-top: 10px;">
+          <a href="${s.link}" target="_blank" rel="noopener" class="btn btn-line xs" style="width: 100%; height: 34px;">Open Official Portal &rarr;</a>
         </div>
       </div>
     `).join('');
@@ -664,12 +702,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const list = document.getElementById('historyLogList');
     if (!list) return;
     list.innerHTML = state.history.map(h => `
-      <div class="panel-card" style="padding: 14px 18px; border-left: 5px solid ${h.role === 'user' ? 'var(--blue)' : 'var(--mint)'};">
+      <div class="mobile-card-item" style="padding: 12px 14px; border-left: 5px solid ${h.role === 'user' ? 'var(--blue)' : 'var(--mint)'};">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-          <span class="mono" style="color: ${h.role === 'user' ? 'var(--blue)' : 'var(--green)'};">${h.role === 'user' ? '👤 Citizen (User)' : '🤖 JanVoice Assistant'}</span>
-          <span style="font-size: 12px; color: var(--mute);">${h.time}</span>
+          <span class="mono" style="font-size: 11px; color: ${h.role === 'user' ? 'var(--blue)' : 'var(--green)'};">${h.role === 'user' ? '👤 Citizen (User)' : '🤖 JanVoice'}</span>
+          <span style="font-size: 11px; color: var(--mute);">${h.time}</span>
         </div>
-        <p style="font-size: 15px; color: var(--ink);">${h.text}</p>
+        <p style="font-size: 14px; color: var(--ink);">${h.text}</p>
       </div>
     `).join('');
   }

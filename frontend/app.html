@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JanVoice Studio | Bharat Voice-First Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>JanVoice | Bharat Voice Assistant</title>
   
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230041CA'/%3E%3Cpath d='M26 20h12v14H26zM22 34h20v4H22zM30 38h4v8h-4z' fill='%23FFFFEB'/%3E%3C/svg%3E">
@@ -17,378 +17,390 @@
   
   <style>
     /* ========================================================
-       Studio Layout & Component Enhancements
+       Mobile-First Native App Styling (Designed for Bharat Phones)
        ======================================================== */
+    :root {
+      --bottom-nav-height: 64px;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       background: var(--cream);
       color: var(--ink);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      padding-bottom: calc(var(--bottom-nav-height) + 20px);
+      font-size: 15px;
     }
 
-    /* Top Master Navigation Bar */
-    .studio-header {
+    /* Fixed Native Mobile App Header */
+    .mobile-header {
       background: var(--cream2);
-      border-bottom: 2.5px solid var(--ink);
-      padding: 12px 24px;
+      border-bottom: 2px solid var(--ink);
+      padding: 10px 16px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 12px rgba(26,26,26,0.05);
-    }
-    .header-inner {
-      max-width: 1360px;
-      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
-    .brand-group {
+    .header-brand {
       display: flex;
       align-items: center;
-      gap: 14px;
-    }
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-family: var(--serif);
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 800;
+      color: var(--ink);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-pill-select {
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
     }
 
-    /* Module Navigation Ribbon */
-    .module-ribbon-bar {
+    /* Horizontal Category Strip (Thumb Scrollable) */
+    .category-strip {
       background: var(--cream);
-      border-bottom: 2px solid var(--ink);
-      padding: 8px 24px;
+      border-bottom: 1.5px solid var(--line);
+      padding: 8px 12px;
       overflow-x: auto;
       white-space: nowrap;
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
       position: sticky;
-      top: 61px;
+      top: 55px;
       z-index: 90;
     }
-    .ribbon-inner {
-      max-width: 1360px;
-      margin: 0 auto;
-      display: flex;
-      gap: 8px;
+    .category-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .strip-inner {
+      display: inline-flex;
+      gap: 6px;
       align-items: center;
     }
-    .ribbon-btn {
+    .strip-chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
+      gap: 6px;
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 2px solid var(--ink);
+      border: 1.5px solid var(--ink);
       background: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--ink);
       cursor: pointer;
-      transition: all 0.15s ease;
-      box-shadow: 2px 2px 0 var(--ink);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
       flex-shrink: 0;
+      transition: all 0.15s ease;
     }
-    .ribbon-btn:hover {
-      background: var(--cream2);
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--ink);
-    }
-    .ribbon-btn.active {
+    .strip-chip.active {
       background: var(--ink);
       color: var(--cream);
-      box-shadow: 3px 3px 0 var(--blue);
-    }
-    .ribbon-btn.active .ribbon-icon {
-      transform: scale(1.15);
+      box-shadow: 2px 2px 0 var(--blue);
     }
 
-    /* Main Container */
-    .studio-main {
-      flex: 1;
-      max-width: 1360px;
+    /* Main Content Container */
+    .mobile-main {
       width: 100%;
+      max-width: 640px;
       margin: 0 auto;
-      padding: 24px 20px 60px 20px;
+      padding: 16px 16px 24px 16px;
+      flex: 1;
     }
 
-    /* Hero Voice Console */
-    .voice-console-card {
+    /* Hero Mobile Voice Console */
+    .mobile-voice-hero {
       background: #fff;
-      border: 2.5px solid var(--ink);
+      border: 2px solid var(--ink);
       border-radius: 20px;
-      box-shadow: 6px 6px 0 var(--ink);
-      padding: 28px;
-      margin-bottom: 32px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 24px 16px;
       text-align: center;
+      margin-bottom: 20px;
       position: relative;
       overflow: hidden;
     }
-    .voice-console-card::before {
+    .mobile-voice-hero::before {
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 6px;
+      height: 5px;
       background: linear-gradient(90deg, var(--sindoor), var(--orange), var(--mint), var(--blue));
     }
-    .mic-button-wrapper {
+
+    .mic-center-container {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      margin: 10px 0 20px 0;
+      gap: 12px;
+      margin: 12px 0 16px 0;
     }
-    .main-mic-orb {
-      width: 90px;
-      height: 90px;
+    .phone-mic-orb {
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
-      border: 3px solid var(--ink);
+      border: 2.5px solid var(--ink);
       background: var(--orange);
       color: var(--ink);
       display: flex;
       justify-content: center;
       align-items: center;
-      box-shadow: 5px 5px 0 var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.15s, background 0.2s;
     }
-    .main-mic-orb:hover {
-      transform: scale(1.06) translate(-2px, -2px);
-      box-shadow: 7px 7px 0 var(--ink);
+    .phone-mic-orb:active {
+      transform: scale(0.94);
+      box-shadow: 1px 1px 0 var(--ink);
     }
-    .main-mic-orb:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 var(--ink);
-    }
-    .main-mic-orb.listening {
+    .phone-mic-orb.listening {
       background: var(--sindoor);
       color: #fff;
-      animation: pulse-ring 1.5s infinite;
+      animation: pulse-ring 1.4s infinite;
     }
-    .main-mic-orb.processing {
+    .phone-mic-orb.processing {
       background: var(--blue);
       color: #fff;
     }
-    .main-mic-orb.speaking {
+    .phone-mic-orb.speaking {
       background: var(--mint);
       color: #034f46;
     }
 
-    /* Live Voice Status Pill */
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 1.5px solid var(--ink);
-      background: var(--cream2);
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .status-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--mint);
-    }
-    .status-dot.active {
-      background: var(--sindoor);
-      animation: blink 1s infinite alternate;
-    }
-    @keyframes blink { from { opacity: 0.3; } to { opacity: 1; } }
-
-    /* Unified Console Input Bar */
-    .console-input-bar {
-      max-width: 760px;
-      margin: 16px auto 0 auto;
+    /* Mobile Text Input Bar */
+    .mobile-input-bar {
       display: flex;
       align-items: center;
       background: var(--cream);
-      border: 2.5px solid var(--ink);
-      border-radius: 16px;
-      box-shadow: 4px 4px 0 var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
       overflow: hidden;
+      box-shadow: 2px 2px 0 var(--ink);
+      margin-top: 14px;
     }
-    .console-input-bar input {
+    .mobile-input-bar input {
       flex: 1;
       border: none;
       background: transparent;
-      padding: 14px 20px;
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--ink);
+      padding: 12px 14px;
+      font-size: 14.5px;
       outline: none;
+      color: var(--ink);
+      min-width: 0;
     }
-    .console-input-bar button {
-      padding: 14px 22px;
+    .mobile-input-bar button {
       background: var(--blue);
       color: #fff;
-      font-weight: 700;
       border: none;
       border-left: 2px solid var(--ink);
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .console-input-bar button:hover {
-      background: var(--blue2);
-    }
-
-    /* 8 Bharat Modules Grid */
-    .modules-matrix-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 20px;
-      margin-top: 24px;
-    }
-    .module-card {
-      background: #fff;
-      border: 2px solid var(--ink);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 4px 4px 0 var(--ink);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .module-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--ink);
-    }
-    .module-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .module-badge {
-      font-family: var(--mono);
-      font-size: 11px;
+      padding: 12px 16px;
       font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--ink);
-      background: var(--cream2);
-    }
-    .module-card h3 {
-      font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-    .module-card p {
-      color: var(--ink2);
       font-size: 14px;
-      line-height: 1.45;
-    }
-    .module-try-pill {
-      background: var(--cream2);
-      border: 1.5px dashed var(--ink);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-style: italic;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       cursor: pointer;
-      transition: background 0.15s;
-    }
-    .module-try-pill:hover {
-      background: #ffe3ca;
-    }
-    .module-card-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-top: 4px;
     }
 
-    /* Sub-view Section Styling */
-    .view-panel {
-      animation: fadeIn 0.2s ease-in-out;
-    }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    .view-header {
-      background: #fff;
-      border: 2px solid var(--ink);
-      border-radius: 16px;
-      padding: 20px 24px;
-      box-shadow: 4px 4px 0 var(--ink);
-      margin-bottom: 24px;
+    /* Mobile Quick Chips */
+    .mobile-quick-chips {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 14px;
     }
-    .view-title-group h2 {
-      font-family: var(--serif);
-      font-size: 26px;
-      font-weight: 800;
+    .quick-chip-btn {
+      background: var(--cream2);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+      transition: background 0.1s;
     }
-    .view-title-group p {
-      color: var(--ink2);
-      font-size: 15px;
-      margin-top: 2px;
+    .quick-chip-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: none;
     }
 
-    /* Cards Grid & Tables */
-    .grid-cards {
+    /* Mobile 8 Modules Grid */
+    .mobile-modules-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
-    }
-    .panel-card {
-      border: 2px solid var(--ink);
-      border-radius: 16px;
-      padding: 20px;
-      background: #fff;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
+      margin-top: 16px;
     }
-    .table-container {
-      overflow-x: auto;
+    @media (max-width: 380px) {
+      .mobile-modules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .phone-card-tile {
+      background: #fff;
       border: 2px solid var(--ink);
       border-radius: 14px;
-      background: #fff;
-      box-shadow: var(--shadow-sm);
+      padding: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .phone-card-tile:active {
+      transform: scale(0.98);
+    }
+    .phone-card-tile h4 {
+      font-family: var(--serif);
       font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-top: 2px;
     }
-    th, td {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-    }
-    th {
-      font-family: var(--mono);
+    .phone-card-tile p {
       font-size: 12px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      background: var(--cream2);
       color: var(--ink2);
+      line-height: 1.35;
     }
-    tr:last-child td { border-bottom: none; }
+    .tile-action-chip {
+      background: var(--cream2);
+      border: 1px dashed var(--ink);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-style: italic;
+      color: var(--blue);
+      font-weight: 700;
+      margin-top: auto;
+    }
 
-    /* Parchi Slip Styling */
-    .parchi-wrapper {
-      max-width: 680px;
-      margin: 0 auto 28px auto;
+    /* Parchi Slip on Mobile */
+    .mobile-parchi {
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+    .parchi-row {
+      margin-bottom: 12px;
+    }
+    .parchi-row label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--mute);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .parchi-btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Mobile Fixed Bottom App Dock */
+    .mobile-bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottom-nav-height);
+      background: var(--cream2);
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink2);
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    .dock-item.active {
+      color: var(--blue);
+    }
+    .dock-item.active .dock-icon {
+      transform: scale(1.15);
+    }
+    .dock-icon {
+      font-size: 20px;
+      line-height: 1;
+      transition: transform 0.15s;
+    }
+
+    /* Mobile Module Section Cards */
+    .mobile-section-header {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 3px 3px 0 var(--ink);
+      margin-bottom: 16px;
+    }
+    .mobile-section-header h2 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .mobile-card-item {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 3px 3px 0 var(--ink);
+      margin-bottom: 12px;
+    }
+
+    /* Mobile Form Stack */
+    .mobile-form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mobile-input {
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
     }
   </style>
 </head>
@@ -396,282 +408,229 @@
 <body>
 
   <!-- ========================================================
-       1. Top Master Navigation Bar
+       1. Mobile Top App Bar (Header)
        ======================================================== -->
-  <header class="studio-header">
-    <div class="header-inner">
-      <div class="brand-group">
-        <a href="/" class="brand-logo" title="Back to JanVoice Home">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-            <circle cx="14" cy="14" r="13" fill="#0041CA" stroke="#1A1A1A" stroke-width="2"/>
-            <path d="M14 6v12M10 10v4M18 10v4" stroke="#FFFFEB" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span>JanVoice</span>
-        </a>
-        <span class="ph" style="background: var(--lav); color: var(--ink);">Round 2 Prototype</span>
-        <a href="/" class="btn btn-line xs" style="height: 32px; padding: 0 10px; font-size: 13px;">&larr; Website Home</a>
-      </div>
+  <header class="mobile-header">
+    <a href="/" class="header-brand" title="Home">
+      <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="13" fill="#0041CA" stroke="#1A1A1A" stroke-width="2"/>
+        <path d="M14 6v12M10 10v4M18 10v4" stroke="#FFFFEB" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>JanVoice</span>
+    </a>
 
-      <!-- Center & Right Controls -->
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <!-- Language Switcher -->
-        <div style="display: flex; align-items: center; gap: 6px;">
-          <span class="mono" style="font-size: 11px; color: var(--ink2);">Language:</span>
-          <select id="languageSelect" class="btn btn-line xs" style="height: 34px; padding: 0 10px; font-weight: 700; background: #fff;">
-            <option value="hinglish" selected>Hinglish (Code-Mixed)</option>
-            <option value="hindi">हिन्दी (Hindi)</option>
-            <option value="english">Indian English</option>
-          </select>
-        </div>
+    <div class="header-actions">
+      <!-- Language Pill -->
+      <select id="languageSelect" class="lang-pill-select" aria-label="Select Language">
+        <option value="hinglish" selected>Hinglish</option>
+        <option value="hindi">हिन्दी</option>
+        <option value="english">English</option>
+      </select>
 
-        <!-- Video Demo Tour & Demo Data Buttons -->
-        <button id="videoTourBtn" class="btn btn-blue xs" style="background: var(--sindoor); border-color: var(--ink); color: #fff; font-weight: 800; height: 34px; box-shadow: 2px 2px 0 var(--ink);" title="Play automated 2-min demo walkthrough for video recording">
-          🎬 2-Min Demo Tour
-        </button>
-        <button id="loadDemoBtn" class="btn btn-lav xs" style="height: 34px; font-weight: 700;" title="Reset sample records">
-          🔄 Reset Data
-        </button>
-      </div>
+      <!-- 2-Min Demo Button for recording -->
+      <button id="videoTourBtn" class="btn btn-blue xs" style="background: var(--sindoor); border-color: var(--ink); color: #fff; height: 32px; padding: 0 10px; font-size: 12px; font-weight: 800;" title="Run automated demo tour for video">
+        🎬 Demo
+      </button>
+
+      <!-- Reset data -->
+      <button id="loadDemoBtn" class="btn btn-lav xs" style="height: 32px; padding: 0 8px; font-size: 12px;" title="Reset demo data">
+        🔄
+      </button>
     </div>
   </header>
 
   <!-- ========================================================
-       2. Module Ribbon Bar (Always Visible Horizontal Switcher)
+       2. Horizontal Category Strip (Thumb-Scrollable)
        ======================================================== -->
-  <nav class="module-ribbon-bar" aria-label="Services Ribbon">
-    <div class="ribbon-inner">
-      <button class="ribbon-btn active" data-tab="studio">
-        <span class="ribbon-icon">🎙️</span> <span>Voice Studio</span>
+  <nav class="category-strip" aria-label="Service Categories">
+    <div class="strip-inner">
+      <button class="strip-chip active ribbon-btn" data-tab="studio">
+        <span>🎙️</span> <span>Voice Studio</span>
       </button>
-      <button class="ribbon-btn" data-tab="business">
-        <span class="ribbon-icon">💰</span> <span>Business Khata</span>
+      <button class="strip-chip ribbon-btn" data-tab="business">
+        <span>💰</span> <span>Business Khata</span>
       </button>
-      <button class="ribbon-btn" data-tab="tasks">
-        <span class="ribbon-icon">⏰</span> <span>Tasks &amp; Reminders</span>
+      <button class="strip-chip ribbon-btn" data-tab="tasks">
+        <span>⏰</span> <span>Reminders</span>
       </button>
-      <button class="ribbon-btn" data-tab="civic">
-        <span class="ribbon-icon">🏛️</span> <span>Civic Services</span>
+      <button class="strip-chip ribbon-btn" data-tab="civic">
+        <span>🏛️</span> <span>Civic Drafts</span>
       </button>
-      <button class="ribbon-btn" data-tab="schemes">
-        <span class="ribbon-icon">📜</span> <span>Govt Schemes</span>
+      <button class="strip-chip ribbon-btn" data-tab="schemes">
+        <span>📜</span> <span>Govt Schemes</span>
       </button>
-      <button class="ribbon-btn" data-tab="education">
-        <span class="ribbon-icon">🎓</span> <span>Education Quiz</span>
+      <button class="strip-chip ribbon-btn" data-tab="education">
+        <span>🎓</span> <span>Education</span>
       </button>
-      <button class="ribbon-btn" data-tab="healthcare">
-        <span class="ribbon-icon">🏥</span> <span>Healthcare</span>
+      <button class="strip-chip ribbon-btn" data-tab="healthcare">
+        <span>🏥</span> <span>Health</span>
       </button>
-      <button class="ribbon-btn" data-tab="agri">
-        <span class="ribbon-icon">🌾</span> <span>Kisan Agriculture</span>
+      <button class="strip-chip ribbon-btn" data-tab="agri">
+        <span>🌾</span> <span>Kisan Agri</span>
       </button>
-      <button class="ribbon-btn" data-tab="safety">
-        <span class="ribbon-icon">🚨</span> <span>Emergency 112</span>
+      <button class="strip-chip ribbon-btn" data-tab="safety">
+        <span>🚨</span> <span>Emergency 112</span>
       </button>
-      <button class="ribbon-btn" data-tab="history">
-        <span class="ribbon-icon">🕒</span> <span>Activity Log</span>
+      <button class="strip-chip ribbon-btn" data-tab="history">
+        <span>🕒</span> <span>History</span>
       </button>
-      <button class="ribbon-btn" data-tab="settings">
-        <span class="ribbon-icon">⚙️</span> <span>Settings</span>
+      <button class="strip-chip ribbon-btn" data-tab="settings">
+        <span>⚙️</span> <span>Settings</span>
       </button>
     </div>
   </nav>
 
   <!-- ========================================================
-       3. Main App Container
+       3. Main App Body (Centered Mobile Layout)
        ======================================================== -->
-  <main class="studio-main">
+  <main class="mobile-main">
 
     <!-- ======================================================
-         TAB 1: VOICE STUDIO (Flagship Central Hub)
+         TAB 1: VOICE STUDIO (Flagship Mobile Screen)
          ====================================================== -->
     <div class="view-panel" id="view-studio">
       
-      <!-- Central Voice Console -->
-      <section class="voice-console-card">
-        <div style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 8px;">
-          <span class="status-pill">
-            <span class="status-dot" id="micStatusDot"></span>
-            <span id="micStatusText">READY TO LISTEN &bull; MIC ACTIVE</span>
-          </span>
+      <!-- Mobile Hero Voice Console -->
+      <section class="mobile-voice-hero">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 6px;">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--mint);" id="micStatusDot"></span>
+          <span id="micStatusText" style="font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--mute);">READY TO LISTEN</span>
         </div>
 
-        <h1 style="font-family: var(--serif); font-size: clamp(24px, 3.5vw, 36px); font-weight: 800; margin-top: 6px;">
+        <h1 style="font-family: var(--serif); font-size: 24px; font-weight: 800; margin-top: 4px;">
           Boliye Ya Type Karein
         </h1>
-        <p style="color: var(--ink2); font-size: 16px; max-width: 650px; margin: 4px auto 16px auto;">
-          Natural voice interaction for Kirana bookkeeping, pothole complaints, bill reminders, schemes, and emergency safety.
+        <p style="color: var(--ink2); font-size: 13.5px; margin-top: 2px;">
+          Khata hisaab, sadak complaint, yojanaen aur alarms &mdash; sab aawaz se.
         </p>
 
-        <!-- Big Center Mic Button -->
-        <div class="mic-button-wrapper">
-          <button id="micOrb" class="main-mic-orb" aria-label="Toggle Microphone Recording" title="Tap to Speak">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+        <!-- Big Center Mic Button for Thumb Tap -->
+        <div class="mic-center-container">
+          <button id="micOrb" class="phone-mic-orb main-mic-orb" aria-label="Tap to Speak">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
               <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
             </svg>
           </button>
-          <span id="feedStatus" style="font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--mute);">
-            Tap the orange microphone or type a command below
+          <span id="feedStatus" style="font-size: 12.5px; font-weight: 700; color: var(--mute);">
+            Tap orange mic to speak
           </span>
         </div>
 
-        <!-- Integrated Unified Input Bar -->
-        <div class="console-input-bar">
-          <input type="text" id="transcriptInput" placeholder="Try: 'Sharma ji ka 450 rupaye udhaar likh do' or 'Sadak par pothole hai'..." aria-label="Voice or typed command">
-          <button id="sendBtn" type="button">↵ Run Command</button>
+        <!-- Mobile Input Bar -->
+        <div class="mobile-input-bar">
+          <input type="text" id="transcriptInput" placeholder="Try: 'Sharma ji ka 450 udhaar likho'..." aria-label="Spoken or typed command">
+          <button id="sendBtn" type="button">↵ Run</button>
+        </div>
+
+        <!-- Quick Example Chips (Mobile Friendly) -->
+        <div class="mobile-quick-chips">
+          <button class="quick-chip-btn chip-btn" data-say="Sharma ji ka 450 rupaye udhaar likh do">💰 Sharma ji 450 udhaar</button>
+          <button class="quick-chip-btn chip-btn" data-say="Mere area mein road par bada pothole hai">🏛️ Sadak par pothole</button>
+          <button class="quick-chip-btn chip-btn" data-say="Kal subah mujhe electricity bill bharne ka reminder de dena">⏰ Bijli bill reminder</button>
+          <button class="quick-chip-btn chip-btn" data-say="Emergency helpline number batao">🚨 Emergency 112</button>
         </div>
       </section>
 
-      <!-- Active Parchi Slip Container (Center Stage) -->
-      <div id="parchiContainer" class="parchi-wrapper" style="display: none;">
+      <!-- Active Parchi Confirmation Container (Center Screen) -->
+      <div id="parchiContainer" style="display: none;">
         <!-- Dynamically injected upon speech command -->
       </div>
 
-      <!-- 8 Bharat Services Matrix (Click-to-Try & Navigation) -->
-      <section style="margin-top: 36px;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px;">
-          <div>
-            <span class="mono" style="color: var(--blue);">The 8 Bharat Modules</span>
-            <h2 style="font-family: var(--serif); font-size: 24px; font-weight: 800;">Everything Accessible by Voice</h2>
-          </div>
-          <span class="ph">Click any card to try or view</span>
+      <!-- 8 Bharat Modules Matrix (Mobile Grid Tiles) -->
+      <section style="margin-top: 10px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <h3 style="font-family: var(--serif); font-size: 18px; font-weight: 800;">8 Bharat Services</h3>
+          <span style="font-size: 11px; font-family: var(--mono); color: var(--mute);">TAP TO EXPLORE</span>
         </div>
 
-        <div class="modules-matrix-grid">
-          <!-- Card 1: Business Khata -->
-          <div class="module-card" style="border-top: 5px solid var(--blue);">
-            <div>
-              <div class="module-card-header">
-                <span style="font-size: 24px;">💰</span>
-                <span class="module-badge">Module 01</span>
-              </div>
-              <h3>Small Business Khata</h3>
-              <p>Voice bookkeeping for customer credit (udhaar), cash sales, and ledger recalculations.</p>
+        <div class="mobile-modules-grid">
+          <!-- Tile 1: Business Khata -->
+          <div class="phone-card-tile nav-jump-btn" data-target="business" style="border-top: 4px solid var(--blue);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 20px;">💰</span>
+              <span style="font-size: 10px; font-family: var(--mono); background: var(--cream2); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--ink);">01</span>
             </div>
-            <div class="module-try-pill chip-btn" data-say="Sharma ji ka 450 rupaye udhaar likh do">
-              <span>🗣️ "Sharma ji ka 450 udhaar"</span>
-              <span style="font-weight: 700;">▶</span>
-            </div>
-            <button class="btn btn-line xs nav-jump-btn" data-target="business" style="width: 100%;">Open Khata Ledger &rarr;</button>
+            <h4>Business Khata</h4>
+            <p>Customer udhaar, cash sales &amp; ledger book.</p>
+            <div class="tile-action-chip">🗣️ Sharma ji ka 450 &rarr;</div>
           </div>
 
-          <!-- Card 2: Tasks & Reminders -->
-          <div class="module-card" style="border-top: 5px solid var(--orange);">
-            <div>
-              <div class="module-card-header">
-                <span style="font-size: 24px;">⏰</span>
-                <span class="module-badge">Module 02</span>
-              </div>
-              <h3>Everyday Tasks &amp; Reminders</h3>
-              <p>Spoken to-dos, alarm timers, and spoken daily agenda readings in plain Hindi/Hinglish.</p>
+          <!-- Tile 2: Reminders -->
+          <div class="phone-card-tile nav-jump-btn" data-target="tasks" style="border-top: 4px solid var(--orange);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 20px;">⏰</span>
+              <span style="font-size: 10px; font-family: var(--mono); background: var(--cream2); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--ink);">02</span>
             </div>
-            <div class="module-try-pill chip-btn" data-say="Kal subah mujhe electricity bill bharne ka reminder de dena">
-              <span>🗣️ "Bijli bill reminder kal subah"</span>
-              <span style="font-weight: 700;">▶</span>
-            </div>
-            <button class="btn btn-line xs nav-jump-btn" data-target="tasks" style="width: 100%;">View Tasks &amp; Alarms &rarr;</button>
+            <h4>Voice Tasks</h4>
+            <p>Spoken reminders &amp; daily agenda reading.</p>
+            <div class="tile-action-chip">🗣️ Bill reminder &rarr;</div>
           </div>
 
-          <!-- Card 3: Civic Services -->
-          <div class="module-card" style="border-top: 5px solid var(--sindoor);">
-            <div>
-              <div class="module-card-header">
-                <span style="font-size: 24px;">🏛️</span>
-                <span class="module-badge">Module 03</span>
-              </div>
-              <h3>Civic Grievance Drafts</h3>
-              <p>Report broken roads, potholes, water leaks, and garbage with GPS tagging and photos.</p>
+          <!-- Tile 3: Civic -->
+          <div class="phone-card-tile nav-jump-btn" data-target="civic" style="border-top: 4px solid var(--sindoor);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 20px;">🏛️</span>
+              <span style="font-size: 10px; font-family: var(--mono); background: var(--cream2); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--ink);">03</span>
             </div>
-            <div class="module-try-pill chip-btn" data-say="Mere area mein road par bada pothole hai">
-              <span>🗣️ "Sadak par pothole hai"</span>
-              <span style="font-weight: 700;">▶</span>
-            </div>
-            <button class="btn btn-line xs nav-jump-btn" data-target="civic" style="width: 100%;">Draft Civic Reports &rarr;</button>
+            <h4>Civic Grievances</h4>
+            <p>Report potholes, garbage &amp; broken lights.</p>
+            <div class="tile-action-chip">🗣️ Sadak pothole &rarr;</div>
           </div>
 
-          <!-- Card 4: Govt Schemes -->
-          <div class="module-card" style="border-top: 5px solid var(--green);">
-            <div>
-              <div class="module-card-header">
-                <span style="font-size: 24px;">📜</span>
-                <span class="module-badge">Module 04</span>
-              </div>
-              <h3>Government Schemes</h3>
-              <p>Verified eligibility checklists for PM-Kisan, Ayushman Bharat, PMAY, and Atal Pension.</p>
+          <!-- Tile 4: Govt Schemes -->
+          <div class="phone-card-tile nav-jump-btn" data-target="schemes" style="border-top: 4px solid var(--green);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 20px;">📜</span>
+              <span style="font-size: 10px; font-family: var(--mono); background: var(--cream2); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--ink);">04</span>
             </div>
-            <div class="module-try-pill chip-btn" data-say="Kisan samman nidhi yojana ke baare me batao">
-              <span>🗣️ "PM-Kisan yojana checklist"</span>
-              <span style="font-weight: 700;">▶</span>
-            </div>
-            <button class="btn btn-line xs nav-jump-btn" data-target="schemes" style="width: 100%;">Explore Verified Schemes &rarr;</button>
+            <h4>Govt Schemes</h4>
+            <p>PM-Kisan, Ayushman Bharat &amp; PMAY eligibility.</p>
+            <div class="tile-action-chip">🗣️ PM Kisan yojana &rarr;</div>
           </div>
 
-          <!-- Card 5: Education -->
-          <div class="module-card" style="border-top: 5px solid var(--lav);">
-            <div>
-              <div class="module-card-header">
-                <span style="font-size: 24px;">🎓</span>
-                <span class="module-badge">Module 05</span>
-              </div>
-              <h3>Education &amp; Quiz</h3>
-              <p>Interactive concept explainers, Class 6-10 science concepts, and spoken voice quizzes.</p>
+          <!-- Tile 5: Education -->
+          <div class="phone-card-tile nav-jump-btn" data-target="education" style="border-top: 4px solid var(--lav);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 20px;">🎓</span>
+              <span style="font-size: 10px; font-family: var(--mono); background: var(--cream2); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--ink);">05</span>
             </div>
-            <div class="module-try-pill chip-btn" data-say="Photosynthesis aasan bhasha mein samjhao">
-              <span>🗣️ "Photosynthesis samjhao"</span>
-              <span style="font-weight: 700;">▶</span>
-            </div>
-            <button class="btn btn-line xs nav-jump-btn" data-target="education" style="width: 100%;">Open Audio Quiz &rarr;</button>
+            <h4>Education Quiz</h4>
+            <p>Science concept explainers &amp; audio quizzes.</p>
+            <div class="tile-action-chip">🗣️ Photosynthesis &rarr;</div>
           </div>
 
-          <!-- Card 6: Healthcare -->
-          <div class="module-card" style="border-top: 5px solid var(--mint);">
-            <div>
-              <div class="module-card-header">
-                <span style="font-size: 24px;">🏥</span>
-                <span class="module-badge">Module 06</span>
-              </div>
-              <h3>Healthcare Compass</h3>
-              <p>Plain-language medical terms glossary, doctor consultation prep, and red-flag gates.</p>
+          <!-- Tile 6: Healthcare -->
+          <div class="phone-card-tile nav-jump-btn" data-target="healthcare" style="border-top: 4px solid var(--mint);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 20px;">🏥</span>
+              <span style="font-size: 10px; font-family: var(--mono); background: var(--cream2); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--ink);">06</span>
             </div>
-            <div class="module-try-pill chip-btn" data-say="Blood pressure kya hota hai samjhao">
-              <span>🗣️ "Blood pressure glossary"</span>
-              <span style="font-weight: 700;">▶</span>
-            </div>
-            <button class="btn btn-line xs nav-jump-btn" data-target="healthcare" style="width: 100%;">Open Health Compass &rarr;</button>
+            <h4>Health Compass</h4>
+            <p>Medical terms glossary &amp; emergency signs.</p>
+            <div class="tile-action-chip">🗣️ BP glossary &rarr;</div>
           </div>
 
-          <!-- Card 7: Agriculture -->
-          <div class="module-card" style="border-top: 5px solid var(--orange);">
-            <div>
-              <div class="module-card-header">
-                <span style="font-size: 24px;">🌾</span>
-                <span class="module-badge">Module 07</span>
-              </div>
-              <h3>Kisan Agriculture</h3>
-              <p>Rabi and Kharif crop sowing calendars, optimum temperatures, certified seeds, and Agmarknet.</p>
+          <!-- Tile 7: Agriculture -->
+          <div class="phone-card-tile nav-jump-btn" data-target="agri" style="border-top: 4px solid var(--orange);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 20px;">🌾</span>
+              <span style="font-size: 10px; font-family: var(--mono); background: var(--cream2); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--ink);">07</span>
             </div>
-            <div class="module-try-pill chip-btn" data-say="Gehu ki buaai ka sahi samay batao">
-              <span>🗣️ "Gehu ki buaai calendar"</span>
-              <span style="font-weight: 700;">▶</span>
-            </div>
-            <button class="btn btn-line xs nav-jump-btn" data-target="agri" style="width: 100%;">View Crop Calendar &rarr;</button>
+            <h4>Kisan Agriculture</h4>
+            <p>Crop sowing dates &amp; Agmarknet mandi portal.</p>
+            <div class="tile-action-chip">🗣️ Gehu sowing &rarr;</div>
           </div>
 
-          <!-- Card 8: Emergency Safety -->
-          <div class="module-card" style="border-top: 5px solid var(--sindoor);">
-            <div>
-              <div class="module-card-header">
-                <span style="font-size: 24px;">🚨</span>
-                <span class="module-badge">Module 08</span>
-              </div>
-              <h3>Emergency 112 &amp; Safety</h3>
-              <p>Instant 1-tap direct dialing for 112, 108, 1091, 1098 plus an automated 30-min safety timer.</p>
+          <!-- Tile 8: Safety 112 -->
+          <div class="phone-card-tile nav-jump-btn" data-target="safety" style="border-top: 4px solid var(--sindoor);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 20px;">🚨</span>
+              <span style="font-size: 10px; font-family: var(--mono); background: var(--cream2); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--ink);">08</span>
             </div>
-            <div class="module-try-pill chip-btn" data-say="Emergency helpline number batao">
-              <span>🗣️ "Emergency helpline batao"</span>
-              <span style="font-weight: 700;">▶</span>
-            </div>
-            <button class="btn btn-line xs nav-jump-btn" data-target="safety" style="width: 100%;">Open Safety Hub &rarr;</button>
+            <h4>Safety 112</h4>
+            <p>1-tap police &amp; ambulance dialer + 30-min timer.</p>
+            <div class="tile-action-chip">🗣️ Emergency call &rarr;</div>
           </div>
         </div>
       </section>
@@ -682,67 +641,47 @@
          TAB 2: SMALL BUSINESS KHATA
          ====================================================== -->
     <div class="view-panel" id="view-business" style="display: none;">
-      <div class="view-header">
-        <div class="view-title-group">
-          <span class="mono" style="color: var(--blue);">Module 01 &bull; Kirana &amp; Retail Ledger</span>
-          <h2>Small Business Khata (Voice Ledger)</h2>
-          <p>Record customer credit and daily sales by voice. All totals recalculate automatically.</p>
-        </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button id="undoLedgerBtn" class="btn btn-line sm">↩️ Undo Last</button>
-          <button id="exportCsvBtn" class="btn btn-lav sm">📥 Export CSV</button>
+      <div class="mobile-section-header">
+        <span class="mono" style="font-size: 11px; color: var(--blue);">Kirana Ledger</span>
+        <h2>Small Business Khata</h2>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px;">Voice or manual customer bookkeeping.</p>
+        <div style="display: flex; gap: 8px; margin-top: 10px;">
+          <button id="undoLedgerBtn" class="btn btn-line xs" style="flex: 1;">↩️ Undo</button>
+          <button id="exportCsvBtn" class="btn btn-lav xs" style="flex: 1;">📥 Export CSV</button>
         </div>
       </div>
 
-      <!-- Metric Badges -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
-        <div class="panel-card" style="border-left: 6px solid var(--sindoor); background: #fff;">
-          <span class="mono" style="color: var(--mute);">Total Udhaar (Credit)</span>
-          <span id="totalUdhaar" style="font-family: var(--serif); font-size: 32px; font-weight: 800; color: var(--sindoor);">₹1,650</span>
-          <span style="font-size: 13px; color: var(--ink2);">Pending across all customers</span>
+      <!-- Metrics Tiles -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
+        <div class="mobile-card-item" style="border-left: 5px solid var(--sindoor); margin: 0; padding: 12px;">
+          <span style="font-size: 11px; font-family: var(--mono); color: var(--mute);">TOTAL UDHAAR</span>
+          <div id="totalUdhaar" style="font-family: var(--serif); font-size: 24px; font-weight: 800; color: var(--sindoor);">₹1,650</div>
         </div>
-        <div class="panel-card" style="border-left: 6px solid var(--green); background: #fff;">
-          <span class="mono" style="color: var(--mute);">Today's Cash Sales</span>
-          <span id="totalSales" style="font-family: var(--serif); font-size: 32px; font-weight: 800; color: var(--green);">₹5,200</span>
-          <span style="font-size: 13px; color: var(--ink2);">Recorded cash counter sales</span>
-        </div>
-        <div class="panel-card" style="border-left: 6px solid var(--blue); background: #fff;">
-          <span class="mono" style="color: var(--mute);">Active Customers</span>
-          <span id="activeCustomers" style="font-family: var(--serif); font-size: 32px; font-weight: 800; color: var(--blue);">3</span>
-          <span style="font-size: 13px; color: var(--ink2);">Customers in your book</span>
+        <div class="mobile-card-item" style="border-left: 5px solid var(--green); margin: 0; padding: 12px;">
+          <span style="font-size: 11px; font-family: var(--mono); color: var(--mute);">CASH SALES</span>
+          <div id="totalSales" style="font-family: var(--serif); font-size: 24px; font-weight: 800; color: var(--green);">₹5,200</div>
         </div>
       </div>
 
-      <!-- Quick Add Transaction Bar -->
-      <div class="panel-card" style="margin-bottom: 24px; background: var(--cream2);">
-        <h4 style="font-family: var(--serif); font-size: 18px;">Quick Manual / Voice Entry</h4>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px;">
-          <input type="text" id="manualCustName" placeholder="Customer Name (e.g. Verma ji)" class="btn btn-line xs" style="background: #fff; text-align: left; height: 42px; min-width: 180px;">
-          <input type="number" id="manualAmount" placeholder="Amount ₹" class="btn btn-line xs" style="background: #fff; text-align: left; height: 42px; width: 130px;">
-          <select id="manualEntryType" class="btn btn-line xs" style="background: #fff; height: 42px; font-weight: 700;">
-            <option value="udhaar">Udhaar (Credit)</option>
-            <option value="sale">Cash Sale (Bikri)</option>
-          </select>
-          <button id="addManualEntryBtn" class="btn btn-blue sm" style="height: 42px;">+ Record Entry</button>
+      <!-- Quick Add Form -->
+      <div class="mobile-card-item" style="background: var(--cream2);">
+        <h4 style="font-family: var(--serif); font-size: 16px; margin-bottom: 8px;">+ Record Entry</h4>
+        <div class="mobile-form-stack">
+          <input type="text" id="manualCustName" placeholder="Customer Name (e.g. Verma ji)" class="mobile-input">
+          <div style="display: flex; gap: 8px;">
+            <input type="number" id="manualAmount" placeholder="Amount ₹" class="mobile-input" style="width: 50%;">
+            <select id="manualEntryType" class="mobile-input" style="width: 50%; font-weight: 700;">
+              <option value="udhaar">Udhaar</option>
+              <option value="sale">Cash Sale</option>
+            </select>
+          </div>
+          <button id="addManualEntryBtn" class="btn btn-blue sm" style="width: 100%; height: 42px;">+ Save to Khata</button>
         </div>
       </div>
 
-      <!-- Customers Table -->
-      <div class="table-container">
-        <table>
-          <thead>
-            <tr>
-              <th>Customer Name</th>
-              <th>Pending Udhaar</th>
-              <th>Last Recorded Payment</th>
-              <th>Khata Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="customersTableBody">
-            <!-- Populated dynamically -->
-          </tbody>
-        </table>
+      <!-- Mobile Customers List Cards -->
+      <div id="customersMobileList">
+        <!-- Rendered dynamically -->
       </div>
     </div>
 
@@ -750,28 +689,26 @@
          TAB 3: TASKS & REMINDERS
          ====================================================== -->
     <div class="view-panel" id="view-tasks" style="display: none;">
-      <div class="view-header">
-        <div class="view-title-group">
-          <span class="mono" style="color: var(--orange);">Module 02 &bull; Everyday Life</span>
-          <h2>Tasks &amp; Voice Reminders</h2>
-          <p>Never miss a utility bill, doctor checkup, or task. Spoken alarms and readouts.</p>
-        </div>
-        <button id="speakScheduleBtn" class="btn btn-blue sm">🗣️ Read Today's Schedule Aloud</button>
+      <div class="mobile-section-header">
+        <span class="mono" style="font-size: 11px; color: var(--orange);">Everyday Life</span>
+        <h2>Tasks &amp; Voice Reminders</h2>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px;">Spoken to-dos and daily agendas.</p>
+        <button id="speakScheduleBtn" class="btn btn-blue xs" style="width: 100%; margin-top: 10px; height: 38px;">🗣️ Read Today's Schedule Aloud</button>
       </div>
 
-      <!-- Quick Add Task Form -->
-      <div class="panel-card" style="margin-bottom: 24px; background: var(--cream2);">
-        <h4 style="font-family: var(--serif); font-size: 18px;">Add New Reminder</h4>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px;">
-          <input type="text" id="manualTaskName" placeholder="Task description (e.g. Bijli ka bill bharna)" class="btn btn-line xs" style="background: #fff; text-align: left; height: 42px; flex: 1; min-width: 220px;">
-          <input type="text" id="manualTaskTime" placeholder="When? (e.g. Kal subah 9 baje)" class="btn btn-line xs" style="background: #fff; text-align: left; height: 42px; min-width: 180px;">
-          <button id="addManualTaskBtn" class="btn btn-blue sm" style="height: 42px;">+ Set Reminder</button>
+      <!-- Quick Add Task -->
+      <div class="mobile-card-item" style="background: var(--cream2);">
+        <h4 style="font-family: var(--serif); font-size: 16px; margin-bottom: 8px;">+ Set New Reminder</h4>
+        <div class="mobile-form-stack">
+          <input type="text" id="manualTaskName" placeholder="Task (e.g. Bijli ka bill bharna)" class="mobile-input">
+          <input type="text" id="manualTaskTime" placeholder="When? (e.g. Kal subah 9 baje)" class="mobile-input">
+          <button id="addManualTaskBtn" class="btn btn-blue sm" style="width: 100%; height: 42px;">+ Save Reminder</button>
         </div>
       </div>
 
-      <!-- Reminders Grid -->
-      <div id="remindersList" class="grid-cards">
-        <!-- Dynamically populated -->
+      <!-- Reminders List -->
+      <div id="remindersList">
+        <!-- Dynamically rendered -->
       </div>
     </div>
 
@@ -779,46 +716,31 @@
          TAB 4: CIVIC SERVICES
          ====================================================== -->
     <div class="view-panel" id="view-civic" style="display: none;">
-      <div class="view-header">
-        <div class="view-title-group">
-          <span class="mono" style="color: var(--sindoor);">Module 03 &bull; Municipal &amp; Public Grievances</span>
-          <h2>Civic Grievance Drafts</h2>
-          <p>Format official, bilingual grievance drafts for Municipal Corporation &amp; CPGRAMS.</p>
-        </div>
-        <span class="ph" style="background: var(--cream2);">CPGRAMS Compliant Format</span>
+      <div class="mobile-section-header">
+        <span class="mono" style="font-size: 11px; color: var(--sindoor);">Municipal Complaints</span>
+        <h2>Civic Grievances</h2>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px;">Bilingual draft for Municipal &amp; CPGRAMS.</p>
       </div>
 
       <!-- Quick Report Form -->
-      <div class="panel-card" style="margin-bottom: 24px; background: var(--cream2);">
-        <h4 style="font-family: var(--serif); font-size: 18px;">Draft New Grievance</h4>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px;">
-          <div>
-            <label style="font-size: 13px; font-weight: 700; display: block; margin-bottom: 4px;">Issue Category:</label>
-            <select id="civicCategorySelect" class="btn btn-line xs" style="background: #fff; width: 100%; height: 42px; font-weight: 600;">
-              <option value="Road Pothole">Road Pothole / Khadda</option>
-              <option value="Garbage Waste">Garbage / Kachra Dumping</option>
-              <option value="Broken Streetlight">Streetlight Kharab</option>
-              <option value="Water Leakage">Water Pipeline Leakage</option>
-            </select>
-          </div>
-          <div>
-            <label style="font-size: 13px; font-weight: 700; display: block; margin-bottom: 4px;">Location / Landmark:</label>
-            <input type="text" id="civicLocationInput" placeholder="e.g. Main Market, Ward 12" class="btn btn-line xs" style="background: #fff; text-align: left; width: 100%; height: 42px;">
-          </div>
-          <div>
-            <label style="font-size: 13px; font-weight: 700; display: block; margin-bottom: 4px;">Photo Attachment:</label>
-            <input type="file" id="civicPhotoInput" class="btn btn-line xs" style="background: #fff; width: 100%; height: 42px; padding: 6px;">
-          </div>
-        </div>
-        <div style="margin-top: 14px; display: flex; gap: 10px;">
-          <button id="addCivicDraftBtn" class="btn btn-blue sm">+ Save Grievance Draft</button>
-          <button id="autoGpsBtn" class="btn btn-line sm">📍 Detect Current GPS</button>
+      <div class="mobile-card-item" style="background: var(--cream2);">
+        <h4 style="font-family: var(--serif); font-size: 16px; margin-bottom: 8px;">+ Draft New Complaint</h4>
+        <div class="mobile-form-stack">
+          <select id="civicCategorySelect" class="mobile-input" style="font-weight: 700;">
+            <option value="Road Pothole">Road Pothole / Khadda</option>
+            <option value="Garbage Waste">Garbage / Kachra Dumping</option>
+            <option value="Broken Streetlight">Streetlight Kharab</option>
+            <option value="Water Leakage">Water Pipeline Leakage</option>
+          </select>
+          <input type="text" id="civicLocationInput" placeholder="Location (e.g. Ward 12 Main Road)" class="mobile-input">
+          <button id="autoGpsBtn" class="btn btn-line xs" style="width: 100%;">📍 Auto-Detect GPS</button>
+          <button id="addCivicDraftBtn" class="btn btn-blue sm" style="width: 100%; height: 42px;">+ Save Grievance Draft</button>
         </div>
       </div>
 
-      <!-- Grievance Drafts List -->
-      <div id="civicList" class="grid-cards">
-        <!-- Dynamically populated -->
+      <!-- Civic List -->
+      <div id="civicList">
+        <!-- Dynamically rendered -->
       </div>
     </div>
 
@@ -826,17 +748,14 @@
          TAB 5: GOVERNMENT SCHEMES
          ====================================================== -->
     <div class="view-panel" id="view-schemes" style="display: none;">
-      <div class="view-header">
-        <div class="view-title-group">
-          <span class="mono" style="color: var(--green);">Module 04 &bull; Verified Welfare Portals</span>
-          <h2>Government Welfare Schemes</h2>
-          <p>Plain-language checklists, eligibility criteria, and verified direct government portal links.</p>
-        </div>
-        <span class="ph">Direct Portal Links</span>
+      <div class="mobile-section-header">
+        <span class="mono" style="font-size: 11px; color: var(--green);">Verified Portals</span>
+        <h2>Government Schemes</h2>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px;">Official checklists and direct portal links.</p>
       </div>
 
-      <div id="schemesList" class="grid-cards">
-        <!-- Dynamically populated -->
+      <div id="schemesList">
+        <!-- Dynamically rendered -->
       </div>
     </div>
 
@@ -844,36 +763,30 @@
          TAB 6: EDUCATION & QUIZ
          ====================================================== -->
     <div class="view-panel" id="view-education" style="display: none;">
-      <div class="view-header">
-        <div class="view-title-group">
-          <span class="mono" style="color: var(--lav); color: #6d28d9;">Module 05 &bull; Concept Explainers</span>
-          <h2>Education &amp; Interactive Quiz</h2>
-          <p>Learn core science and everyday concepts in plain Hindi/Hinglish with spoken audio feedback.</p>
-        </div>
+      <div class="mobile-section-header">
+        <span class="mono" style="font-size: 11px; color: var(--lav); color: #6d28d9;">Concept Explainers</span>
+        <h2>Education &amp; Quiz</h2>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px;">Learn science concepts with audio feedback.</p>
       </div>
 
-      <div class="grid-cards">
-        <!-- Explainer Card -->
-        <div class="panel-card" style="border-top: 5px solid var(--blue);">
-          <span class="mono" style="color: var(--blue);">Audio Explainer</span>
-          <h4>How Plants Make Food (Photosynthesis)</h4>
-          <p style="font-size: 15px; color: var(--ink2);">
-            <b>Saral Bhasha:</b> Paudhe suraj ki dhoop (sunlight), hawa se carbon dioxide aur mitti se paani lekar apna khana banate hain. Is prakriya mein ve humare saans lene ke liye taaza oxygen gas chhodte hain.
-          </p>
-          <button id="speakExplainerBtn" class="btn btn-blue sm" style="margin-top: auto;">🗣️ Listen Spoken Audio</button>
-        </div>
+      <div class="mobile-card-item" style="border-top: 4px solid var(--blue);">
+        <span class="mono" style="font-size: 11px; color: var(--blue);">Audio Explainer</span>
+        <h4 style="font-family: var(--serif); font-size: 17px; margin-top: 4px;">Photosynthesis (Paudhe khana kaise banate hain)</h4>
+        <p style="font-size: 13.5px; color: var(--ink2); margin-top: 6px;">
+          Paudhe suraj ki dhoop, carbon dioxide aur paani se khana banate hain aur taaza oxygen chhodte hain.
+        </p>
+        <button id="speakExplainerBtn" class="btn btn-blue sm" style="width: 100%; margin-top: 10px; height: 38px;">🗣️ Listen Spoken Audio</button>
+      </div>
 
-        <!-- Interactive Voice Quiz Card -->
-        <div class="panel-card" style="border-top: 5px solid var(--green);">
-          <span class="mono" style="color: var(--green);">Interactive Voice Quiz</span>
-          <h4>Q: Paudhe photosynthesis ke dauraan kaunsi gas chhodte hain?</h4>
-          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
-            <button class="quiz-opt btn btn-line xs" data-correct="false" style="text-align: left; justify-content: start;">A) Carbon Dioxide</button>
-            <button class="quiz-opt btn btn-line xs" data-correct="true" style="text-align: left; justify-content: start;">B) Oxygen (ऑक्सीजन)</button>
-            <button class="quiz-opt btn btn-line xs" data-correct="false" style="text-align: left; justify-content: start;">C) Nitrogen</button>
-          </div>
-          <div id="quizResult" style="font-family: var(--mono); font-size: 13.5px; font-weight: 700; margin-top: 10px; min-height: 24px;"></div>
+      <div class="mobile-card-item" style="border-top: 4px solid var(--green);">
+        <span class="mono" style="font-size: 11px; color: var(--green);">Voice Quiz</span>
+        <h4 style="font-family: var(--serif); font-size: 16px; margin-top: 4px;">Q: Paudhe photosynthesis me kaunsi gas chhodte hain?</h4>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+          <button class="quiz-opt btn btn-line xs" data-correct="false" style="text-align: left; justify-content: start;">A) Carbon Dioxide</button>
+          <button class="quiz-opt btn btn-line xs" data-correct="true" style="text-align: left; justify-content: start;">B) Oxygen (ऑक्सीजन)</button>
+          <button class="quiz-opt btn btn-line xs" data-correct="false" style="text-align: left; justify-content: start;">C) Nitrogen</button>
         </div>
+        <div id="quizResult" style="font-family: var(--mono); font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 20px;"></div>
       </div>
     </div>
 
@@ -881,51 +794,29 @@
          TAB 7: HEALTHCARE COMPASS
          ====================================================== -->
     <div class="view-panel" id="view-healthcare" style="display: none;">
-      <div class="view-header">
-        <div class="view-title-group">
-          <span class="mono" style="color: var(--mint); color: #047857;">Module 06 &bull; Plain-Language Medical Compass</span>
-          <h2>Healthcare Compass</h2>
-          <p>Bilingual medical glossary, doctor visit checklists, and critical emergency red flags.</p>
-        </div>
+      <div class="mobile-section-header">
+        <span class="mono" style="font-size: 11px; color: var(--mint); color: #047857;">Plain-Language</span>
+        <h2>Healthcare Compass</h2>
       </div>
 
-      <!-- Emergency Red Flag Alert Box -->
-      <div style="background: #fff5f5; border: 2.5px solid var(--sindoor); border-radius: 16px; padding: 20px; box-shadow: var(--shadow-sm); margin-bottom: 24px;">
-        <h4 style="color: var(--sindoor); font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px;">
-          <span>🚨</span> Critical Emergency Red Flags (Aapatkaleen Sanket)
-        </h4>
-        <p style="font-size: 14.5px; color: var(--ink); margin-top: 6px;">
-          Severe chest pain (seene me tezz dard), breathing trouble (saans lene me takleef), sudden facial drooping or loss of speech are <b>immediate emergencies</b>. JanVoice routes immediately to 108 / 112.
+      <!-- Red flag warning -->
+      <div class="mobile-card-item" style="background: #fff5f5; border-color: var(--sindoor);">
+        <h4 style="color: var(--sindoor); font-size: 16px; font-weight: 800;">🚨 Emergency Red Flags</h4>
+        <p style="font-size: 13px; color: var(--ink); margin-top: 4px;">
+          Seene me dard ya saans me takleef turant aapatkaal hai. JanVoice seedha 108 / 112 par call karne ki salah deta hai.
         </p>
       </div>
 
-      <!-- Glossary & Doctor Prep -->
-      <div class="grid-cards">
-        <div class="panel-card">
-          <span class="mono" style="color: var(--blue);">Medical Term Glossary</span>
-          <h4>Blood Pressure (BP)</h4>
-          <p style="font-size: 14px; color: var(--ink2);">
-            Khoon ki naliyon par padne wala dabav. Normal BP lagbhag 120/80 mmHg hota hai. Zyada hone par doctor se salah lein aur namak kam karein.
-          </p>
-        </div>
+      <div class="mobile-card-item">
+        <span class="mono" style="font-size: 11px; color: var(--blue);">Medical Term</span>
+        <h4>Blood Pressure (BP)</h4>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px;">Normal BP 120/80 mmHg hota hai. Namak kam karein aur doctor se jaanch karayein.</p>
+      </div>
 
-        <div class="panel-card">
-          <span class="mono" style="color: var(--blue);">Medical Term Glossary</span>
-          <h4>ECG (Electrocardiogram)</h4>
-          <p style="font-size: 14px; color: var(--ink2);">
-            Dil ki dhadkan aur electrical activity ki jaanch. Yeh dard-rahit (painless) test hota hai jo dil ki sehat batata hai.
-          </p>
-        </div>
-
-        <div class="panel-card">
-          <span class="mono" style="color: var(--green);">Doctor Visit Prep</span>
-          <h4>Poochne Ke Liye Sawal</h4>
-          <p style="font-size: 14px; color: var(--ink2);">
-            1. Yeh dawai kitne din leni hai?<br>
-            2. Khane se pehle ya baad me?<br>
-            3. Koi parhez ya side effect hai kya?
-          </p>
-        </div>
+      <div class="mobile-card-item">
+        <span class="mono" style="font-size: 11px; color: var(--blue);">Medical Term</span>
+        <h4>ECG Test</h4>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px;">Dil ki electrical activity ki bina dard wali jaanch.</p>
       </div>
     </div>
 
@@ -933,35 +824,27 @@
          TAB 8: AGRICULTURE & KISAN
          ====================================================== -->
     <div class="view-panel" id="view-agri" style="display: none;">
-      <div class="view-header">
-        <div class="view-title-group">
-          <span class="mono" style="color: var(--orange);">Module 07 &bull; ICAR Verified Guidelines</span>
-          <h2>Kisan Agriculture &amp; Crop Calendars</h2>
-          <p>Scientific sowing windows, optimum temperature, certified seeds, and official mandi portals.</p>
-        </div>
+      <div class="mobile-section-header">
+        <span class="mono" style="font-size: 11px; color: var(--orange);">ICAR Guidelines</span>
+        <h2>Kisan Agriculture</h2>
       </div>
 
-      <div class="grid-cards">
-        <div class="panel-card">
-          <span class="mono" style="color: var(--orange);">Rabi Season Crop</span>
-          <h4>Wheat / Gehu (गेहूं)</h4>
-          <p style="font-size: 14.5px; color: var(--ink2);">Sowing: 15 Oct &ndash; 15 Nov. Optimum Temperature: 20&deg;C &ndash; 25&deg;C. Certified seed varieties: HD-2967, PBW-550.</p>
-          <span class="ph">ICAR Verified</span>
-        </div>
+      <div class="mobile-card-item">
+        <span class="mono" style="font-size: 11px; color: var(--orange);">Rabi Crop</span>
+        <h4>Wheat / Gehu (गेहूं)</h4>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px;">Buaai: 15 Oct &ndash; 15 Nov. Temperature: 20&deg;C &ndash; 25&deg;C. Beej: HD-2967, PBW-550.</p>
+      </div>
 
-        <div class="panel-card">
-          <span class="mono" style="color: var(--green);">Rabi Oilseed</span>
-          <h4>Mustard / Sarson (सरसों)</h4>
-          <p style="font-size: 14.5px; color: var(--ink2);">Sowing: 01 Oct &ndash; 20 Oct. Moisture-sensitive during flowering stage. Certified seed varieties: Pusa Bold, RH-30.</p>
-          <span class="ph">ICAR Verified</span>
-        </div>
+      <div class="mobile-card-item">
+        <span class="mono" style="font-size: 11px; color: var(--green);">Rabi Oilseed</span>
+        <h4>Mustard / Sarson (सरसों)</h4>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px;">Buaai: 01 Oct &ndash; 20 Oct. Pusa Bold, RH-30 beej.</p>
+      </div>
 
-        <div class="panel-card" style="background: var(--cream2);">
-          <span class="mono" style="color: var(--sindoor);">Official Mandi Portal</span>
-          <h4>Live Mandi Verification</h4>
-          <p style="font-size: 14.5px; color: var(--ink2);">Prototype honesty: live prices are never faked. Access real-time commodity data directly on official Agmarknet portal:</p>
-          <a href="https://agmarknet.gov.in" target="_blank" rel="noopener" class="btn btn-line xs" style="margin-top: 8px;">Open Agmarknet Official Portal &rarr;</a>
-        </div>
+      <div class="mobile-card-item" style="background: var(--cream2);">
+        <h4>Live Mandi Portal</h4>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px;">Official Agmarknet portal par taaza mandi rate dekhein:</p>
+        <a href="https://agmarknet.gov.in" target="_blank" rel="noopener" class="btn btn-line xs" style="width: 100%; margin-top: 8px;">Open Agmarknet Portal &rarr;</a>
       </div>
     </div>
 
@@ -969,53 +852,43 @@
          TAB 9: EMERGENCY SAFETY
          ====================================================== -->
     <div class="view-panel" id="view-safety" style="display: none;">
-      <div class="view-header">
-        <div class="view-title-group">
-          <span class="mono" style="color: var(--sindoor);">Module 08 &bull; 24x7 Hotlines &amp; Automated Timer</span>
-          <h2>Emergency Helplines &amp; Safety Check-In</h2>
-          <p>Verified national emergency hotlines with 1-tap direct dialing and audio check-in timer.</p>
+      <div class="mobile-section-header">
+        <span class="mono" style="font-size: 11px; color: var(--sindoor);">24x7 Hotlines</span>
+        <h2>Emergency 112 &amp; Safety</h2>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px;">1-tap calling with safety check-in timer.</p>
+      </div>
+
+      <!-- Quick 1-tap call cards -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
+        <div class="mobile-card-item" style="border-color: var(--sindoor); background: #fff5f5; margin: 0; padding: 12px; text-align: center;">
+          <div style="font-size: 22px;">🚨</div>
+          <h4 style="font-size: 15px;">112 National</h4>
+          <a href="tel:112" class="btn btn-blue xs" style="background: var(--sindoor); border-color: var(--sindoor); width: 100%; margin-top: 6px;">Call 112</a>
+        </div>
+        <div class="mobile-card-item" style="border-color: var(--blue); margin: 0; padding: 12px; text-align: center;">
+          <div style="font-size: 22px;">🚑</div>
+          <h4 style="font-size: 15px;">108 Ambulance</h4>
+          <a href="tel:108" class="btn btn-line xs" style="width: 100%; margin-top: 6px;">Call 108</a>
+        </div>
+        <div class="mobile-card-item" style="border-color: #be185d; margin: 0; padding: 12px; text-align: center;">
+          <div style="font-size: 22px;">👩</div>
+          <h4 style="font-size: 15px;">1091 Women</h4>
+          <a href="tel:1091" class="btn btn-line xs" style="width: 100%; margin-top: 6px;">Call 1091</a>
+        </div>
+        <div class="mobile-card-item" style="border-color: var(--orange); margin: 0; padding: 12px; text-align: center;">
+          <div style="font-size: 22px;">👶</div>
+          <h4 style="font-size: 15px;">1098 Childline</h4>
+          <a href="tel:1098" class="btn btn-line xs" style="width: 100%; margin-top: 6px;">Call 1098</a>
         </div>
       </div>
 
-      <!-- 4 Emergency Cards -->
-      <div class="grid-cards">
-        <div class="panel-card" style="border-color: var(--sindoor); background: #fff5f5;">
-          <span class="mono" style="color: var(--sindoor);">Unified National</span>
-          <h4>112 National Emergency</h4>
-          <p style="font-size: 14px; color: var(--ink2);">Police, Fire &amp; Ambulance unified national helpline.</p>
-          <a href="tel:112" class="btn btn-blue sm" style="background: var(--sindoor); border-color: var(--sindoor);">📞 Call 112</a>
-        </div>
-
-        <div class="panel-card">
-          <span class="mono" style="color: var(--blue);">Medical</span>
-          <h4>108 / 102 Ambulance</h4>
-          <p style="font-size: 14px; color: var(--ink2);">Emergency Medical Transport Service.</p>
-          <a href="tel:108" class="btn btn-line sm">📞 Call 108</a>
-        </div>
-
-        <div class="panel-card">
-          <span class="mono" style="color: var(--pink); color: #be185d;">Women Safety</span>
-          <h4>1091 Women Helpline</h4>
-          <p style="font-size: 14px; color: var(--ink2);">24x7 Women in distress support &amp; police assistance.</p>
-          <a href="tel:1091" class="btn btn-line sm">📞 Call 1091</a>
-        </div>
-
-        <div class="panel-card">
-          <span class="mono" style="color: var(--orange);">Child Welfare</span>
-          <h4>1098 Childline</h4>
-          <p style="font-size: 14px; color: var(--ink2);">National 24-hour toll-free emergency phone service for children.</p>
-          <a href="tel:1098" class="btn btn-line sm">📞 Call 1098</a>
-        </div>
-      </div>
-
-      <!-- 30-min Check-in Timer Widget -->
-      <div class="panel-card" style="margin-top: 24px; background: var(--cream2);">
-        <span class="mono" style="color: var(--blue);">Automated Check-in</span>
-        <h4>30-Minute Safety Timer</h4>
-        <p style="font-size: 15px; color: var(--ink2);">When travelling or walking alone, activate this timer. If not cancelled in 30 minutes, an alert sound triggers with a ready-drafted WhatsApp alert.</p>
-        <div style="display: flex; gap: 12px; align-items: center; margin-top: 10px;">
-          <button id="startTimerBtn" class="btn btn-blue sm">Start 30-Min Timer</button>
-          <span id="timerDisplay" style="font-family: var(--serif); font-size: 24px; font-weight: 800;">30:00</span>
+      <!-- 30-min timer -->
+      <div class="mobile-card-item" style="background: var(--cream2);">
+        <h4 style="font-family: var(--serif); font-size: 16px;">30-Minute Safety Timer</h4>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px;">Akele safar ke waqt timer chalu karein. 30 min me alarm trigger hoga.</p>
+        <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px;">
+          <button id="startTimerBtn" class="btn btn-blue sm" style="height: 38px; flex: 1;">Start 30-Min</button>
+          <span id="timerDisplay" style="font-family: var(--serif); font-size: 20px; font-weight: 800;">30:00</span>
         </div>
       </div>
     </div>
@@ -1024,53 +897,68 @@
          TAB 10: CONVERSATION HISTORY
          ====================================================== -->
     <div class="view-panel" id="view-history" style="display: none;">
-      <div class="view-header">
-        <div class="view-title-group">
-          <span class="mono" style="color: var(--mute);">Conversation History</span>
+      <div class="mobile-section-header">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
           <h2>Activity Log</h2>
-          <p>Full record of speech transcripts, intent classifications, and assistant responses.</p>
+          <button id="clearHistoryBtn" class="btn btn-line xs">Clear</button>
         </div>
-        <button id="clearHistoryBtn" class="btn btn-line sm">Clear History</button>
       </div>
-
-      <div id="historyLogList" style="display: flex; flex-direction: column; gap: 14px;">
-        <!-- Dynamically populated -->
-      </div>
+      <div id="historyLogList"></div>
     </div>
 
     <!-- ======================================================
-         TAB 11: SETTINGS & PRIVACY
+         TAB 11: SETTINGS
          ====================================================== -->
     <div class="view-panel" id="view-settings" style="display: none;">
-      <div class="view-header">
-        <div class="view-title-group">
-          <span class="mono" style="color: var(--mute);">Preferences &amp; Privacy</span>
-          <h2>Settings, Privacy &amp; Data</h2>
-          <p>Local offline persistence controls and speech synthesis configuration.</p>
-        </div>
+      <div class="mobile-section-header">
+        <h2>Settings &amp; Data</h2>
       </div>
 
-      <div style="display: flex; flex-direction: column; gap: 20px; max-width: 600px;">
-        <div class="panel-card">
-          <h4>Speech Synthesis Speed</h4>
-          <input type="range" id="speechRateSlider" min="0.7" max="1.4" step="0.1" value="1.0" style="width: 100%;">
-          <span id="rateLabel" style="font-family: var(--mono); font-size: 13px;">Speed: 1.0x</span>
-        </div>
+      <div class="mobile-card-item">
+        <h4>Speech Voice Speed</h4>
+        <input type="range" id="speechRateSlider" min="0.7" max="1.4" step="0.1" value="1.0" style="width: 100%; margin-top: 8px;">
+        <span id="rateLabel" style="font-family: var(--mono); font-size: 12px;">Speed: 1.0x</span>
+      </div>
 
-        <div class="panel-card">
-          <h4>Data Privacy Management</h4>
-          <p style="font-size: 14px; color: var(--ink2); margin-bottom: 12px;">All reminders, business ledger entries, and civic drafts are stored locally in your browser and on your local Docker SQLite instance. No data is sold or sent to ad trackers.</p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <button id="exportAllDataBtn" class="btn btn-line sm">Export All Data (JSON)</button>
-            <button id="deleteAllDataBtn" class="btn btn-lav sm" style="color: var(--sindoor);">Delete All Local Data</button>
-          </div>
+      <div class="mobile-card-item">
+        <h4>Data Backup &amp; Reset</h4>
+        <p style="font-size: 13px; color: var(--ink2); margin-top: 2px; margin-bottom: 10px;">Saara data local browser storage me surakshit hai.</p>
+        <div style="display: flex; gap: 8px;">
+          <button id="exportAllDataBtn" class="btn btn-line xs" style="flex: 1;">Export JSON</button>
+          <button id="deleteAllDataBtn" class="btn btn-lav xs" style="flex: 1; color: var(--sindoor);">Reset All</button>
         </div>
       </div>
     </div>
 
   </main>
 
-  <!-- Client-side NLU, Voice Engine & App Script -->
+  <!-- ========================================================
+       4. Mobile Bottom App Dock (Native Navigation)
+       ======================================================== -->
+  <footer class="mobile-bottom-dock" aria-label="Bottom Navigation">
+    <a href="#studio" class="dock-item active dock-btn" data-tab="studio">
+      <span class="dock-icon">🎙️</span>
+      <span>Voice</span>
+    </a>
+    <a href="#business" class="dock-item dock-btn" data-tab="business">
+      <span class="dock-icon">💰</span>
+      <span>Khata</span>
+    </a>
+    <a href="#tasks" class="dock-item dock-btn" data-tab="tasks">
+      <span class="dock-icon">⏰</span>
+      <span>Tasks</span>
+    </a>
+    <a href="#civic" class="dock-item dock-btn" data-tab="civic">
+      <span class="dock-icon">🏛️</span>
+      <span>Civic</span>
+    </a>
+    <a href="#safety" class="dock-item dock-btn" data-tab="safety">
+      <span class="dock-icon">🚨</span>
+      <span>Safety</span>
+    </a>
+  </footer>
+
+  <!-- Scripts -->
   <script src="public/js/client-nlu.js"></script>
   <script src="public/js/voice-engine.js"></script>
   <script src="public/js/app.js"></script>
