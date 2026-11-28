@@ -312,7 +312,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.chip-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const text = btn.dataset.say;
-      if (state.currentTab !== 'studio') switchTab('studio');
       transcriptInput.value = text;
       handleVoiceCommand(text);
     });
@@ -778,8 +777,8 @@ document.addEventListener('DOMContentLoaded', () => {
       videoTourBtn.disabled = true;
       videoTourBtn.textContent = '⏳ Recording Tour...';
 
-      // Step 1: Switch to studio
-      switchTab('studio');
+      // Step 1: Switch to business
+      switchTab('business');
       feedStatus.textContent = '🎬 Demo Step 1: Sharma ji ka udhaar ledger me jod rahe hain...';
       feedStatus.style.color = 'var(--blue)';
 
@@ -789,11 +788,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Step 2: Auto Confirm after Parchi shows
         setTimeout(() => {
-          executePendingAction(); // Auto switches to Business Khata
+          executePendingAction(); // Updates Business Khata live
 
-          // Step 3: Switch back to Studio for Civic
+          // Step 3: Switch to Civic
           setTimeout(() => {
-            switchTab('studio');
+            switchTab('civic');
             feedStatus.textContent = '🎬 Demo Step 2: Civic Pothole complaint ka draft bana rahe hain...';
             feedStatus.style.color = 'var(--blue)';
 
@@ -813,7 +812,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     setTimeout(() => {
                       switchTab('safety');
                       setTimeout(() => {
-                        switchTab('studio');
+                        switchTab('business');
                         feedStatus.textContent = '🎉 Video Demo Tour Complete! Record screen and upload to YouTube.';
                         feedStatus.style.color = 'var(--green)';
                         videoTourBtn.disabled = false;
