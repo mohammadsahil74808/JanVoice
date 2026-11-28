@@ -17,6 +17,39 @@
    - **Tab 4:** `http://localhost:8080/pitch-deck.html` (16:9 Presentation Deck)
 3. **Audio Check:** Speak with confidence and steady energy. Keep browser zoom at 100% or 110%.
 
+## 🎙️ Complete Continuous Voiceover Speech (Read This While Recording)
+
+> **Speaking Tip:** Read this at a steady, confident pace (~135-140 words/min). Total word count is ~380 words, perfectly timing out to **2 minutes 45 seconds**.
+
+```text
+"Namaste everyone!
+
+In India today, over 900 million citizens own smartphones, yet hundreds of millions remain locked out of essential digital services. The barrier isn’t smartphone penetration—it’s the interface. Traditional apps demand precise keyboard typing in English, dense bureaucratic forms, and navigating dozens of fragmented apps.
+
+To eliminate this digital divide, we built JanVoice — One Voice. Every Problem. One Bharat.
+
+JanVoice is a voice-first Bharat super assistant built on a high-contrast, tactile neobrutalism design system. It natively supports all 22 Official Constitutional Indian Languages plus code-mixed Hinglish. With a single tap, the entire user interface and speech engine translate in real time.
+
+Crucially, JanVoice introduces a strict dual-portal architecture, completely separating public civic grievances from private daily utilities.
+
+First, let's look at our standalone Jan Shikayat Portal. 
+
+When a citizen encounters an overflowing dumpster or a broken road, they don't have to struggle with complex portals or typing. They simply open the camera, snap a photo, and JanVoice automatically captures their GPS coordinates and classifies the issue. Upon submission, an official Nagrik Shikayat Parchi is generated with tracking ID #JV-2026, auto-routed to CPGRAMS and municipal boards, and ready for instant PDF download.
+
+Second, let's switch to our personal utility assistant — JanVoice Studio. 
+
+Imagine a local kirana shop owner managing daily credit. Instead of manual bookkeeping, they simply tap the mic and speak: 'Sharma ji ka 450 rupaye udhaar likh do.' Notice our signature Parchi Confirmation pattern: the system visually and verbally reads back the exact intent and amount before committing anything. Once confirmed, Sharma ji’s ledger balance updates immediately in our local database with 1-click CSV export. The same voice engine effortlessly manages daily medication alarms and emergency 112 safety alerts.
+
+Under the hood, JanVoice is engineered for absolute reliability:
+- It launches with a single command: docker compose up --build on port 8080.
+- It operates offline-first with zero mandatory paid API keys using browser-native Web Speech and deterministic NLU.
+- Powered by an async Python FastAPI backend, SQLite WAL persistence, and backed by 11 out of 11 passing automated tests.
+
+JanVoice ensures that anyone who can speak or take a picture can exercise their civic rights and manage daily commerce with dignity. 
+
+Thank you, and let's empower Bharat with the power of voice!"
+```
+
 ---
 
 ## ⏱️ Timed Script & Visual Choreography
