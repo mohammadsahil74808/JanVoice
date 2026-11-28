@@ -249,10 +249,17 @@
 </head>
 <body>
 
-  <!-- Print Instruction Bar -->
-  <div class="no-print" style="background: #0041ca; color: #fff; padding: 14px 28px; border-radius: 12px; font-weight: 600; display: flex; gap: 20px; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
-    <span>📄 <b>PDF Export Instructions:</b> Press <b>Ctrl + P</b> &rarr; Destination: <b>"Save as PDF"</b> &rarr; Layout: <b>Landscape</b> &rarr; Margins: <b>None</b> &rarr; Enable <b>Background Graphics</b>.</span>
-    <button onclick="window.print()" style="background: #fff; color: #0041ca; padding: 8px 18px; border-radius: 8px; border: none; font-weight: 800; cursor: pointer;">Save as PDF</button>
+  <!-- Print & Navigation Instruction Bar -->
+  <div class="no-print" style="background: #0041ca; color: #fff; padding: 12px 24px; border-radius: 12px; font-weight: 600; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; box-shadow: 0 4px 20px rgba(0,0,0,0.5); margin-bottom: 20px;">
+    <div style="display: flex; gap: 12px; align-items: center; font-size: 13.5px;">
+      <span>📄 <b>PDF Export:</b> <b>Ctrl + P</b> &rarr; <b>"Save as PDF"</b> &rarr; <b>Landscape</b> &rarr; Margins: <b>None</b>.</span>
+      <button onclick="window.print()" style="background: #fff; color: #0041ca; padding: 6px 14px; border-radius: 6px; border: none; font-weight: 800; cursor: pointer; font-size: 12px;">Save as PDF</button>
+    </div>
+    <div style="display: flex; gap: 12px; font-size: 13px;">
+      <a href="/" style="color: #ffa946; text-decoration: none; font-weight: 700;">🏠 Home</a>
+      <a href="app.html" style="color: #fff; text-decoration: none; font-weight: 700;">⏰ Assistant App</a>
+      <a href="complaint.html" style="color: #fff; text-decoration: none; font-weight: 700;">📸 Shikayat Portal</a>
+    </div>
   </div>
 
   <!-- ==============================================================

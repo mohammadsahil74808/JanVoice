@@ -370,41 +370,91 @@
         <span class="portal-badge">Nagrik Shikayat Portal</span>
       </div>
 
-      <!-- Controls: Language & Return to Personal Assistant -->
-      <div style="display: flex; align-items: center; gap: 8px;">
+      <!-- Desktop Action Controls -->
+      <div class="nav-act nav-desktop-actions">
         <select id="complaintLangSelect" class="lang-pill-select" style="height: 34px; padding: 0 8px; font-size: 12px;" aria-label="Select Voice Language">
-          <option value="hinglish" selected>Hinglish (Code-Mixed)</option>
-          <option value="hindi">हिन्दी (Hindi)</option>
-          <option value="english">Indian English</option>
-          <option value="bengali">বাংলা (Bengali)</option>
-          <option value="marathi">मराठी (Marathi)</option>
-          <option value="telugu">తెలుగు (Telugu)</option>
-          <option value="tamil">தமிழ் (Tamil)</option>
-          <option value="gujarati">ગુજરાતી (Gujarati)</option>
-          <option value="urdu">اردو (Urdu)</option>
-          <option value="kannada">ಕನ್ನಡ (Kannada)</option>
-          <option value="odia">ଓଡ଼ିଆ (Odia)</option>
-          <option value="malayalam">മലയാളം (Malayalam)</option>
-          <option value="punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
-          <option value="assamese">অসমীয়া (Assamese)</option>
-          <option value="maithili">मैथिli (Maithili)</option>
-          <option value="santali">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
-          <option value="kashmiri">कॉशुर (Kashmiri)</option>
-          <option value="nepali">नेपाली (Nepali)</option>
-          <option value="konkani">कोंकणी (Konkani)</option>
-          <option value="sindhi">سنڌي (Sindhi)</option>
-          <option value="dogri">डोगरी (Dogri)</option>
-          <option value="bodo">बड़ो (Bodo)</option>
-          <option value="sanskrit">संस्कृतम् (Sanskrit)</option>
+          <!-- Populated by JanVoiceI18N with all 22 languages -->
         </select>
         
         <a href="app.html" class="btn btn-line xs" style="height: 34px; font-weight: 700; background: #fff;" title="Switch to Personal Assistant">
-          ⏰ <span class="hide-mobile">Personal </span>Daily Seva &rarr;
+          ⏰ Daily Seva &rarr;
         </a>
         <a href="/" class="btn btn-line xs" style="height: 34px;" title="Back to Home Website">
           🏠 Home
         </a>
       </div>
+
+      <!-- Mobile Action Group -->
+      <div class="nav-mobile-actions">
+        <a href="app.html" class="btn btn-line xs" style="height: 32px; padding: 0 8px; font-weight: 700; font-size: 11.5px;">⏰ Seva</a>
+        <button id="complaintBurgerBtn" class="nav-burger-btn" aria-label="Open Complaint Portal Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Complaint Slide-in Drawer -->
+  <div id="complaintDrawerBackdrop" class="mobile-drawer-backdrop"></div>
+  <aside id="complaintNavDrawer" class="mobile-drawer" aria-label="Complaint Navigation Menu">
+    <div class="drawer-header">
+      <div class="drawer-logo">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" fill="#C8321F" stroke="#1A1A1A" stroke-width="2"/>
+          <path d="M14 6v12M10 10v4M18 10v4M6 14v0M22 14v0" stroke="#FFFFEB" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Shikayat Portal</span>
+      </div>
+      <button id="closeComplaintDrawerBtn" class="drawer-close-btn" aria-label="Close Navigation Menu">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Language Selection -->
+      <div class="drawer-section">
+        <label class="drawer-label">🌐 Select Language / भाषा</label>
+        <select id="drawerLangSelect" class="drawer-select" aria-label="Select Voice Language in Drawer">
+          <!-- Populated by JanVoiceI18N with all 22 official Indian languages -->
+        </select>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="drawer-section">
+        <label class="drawer-label">⚡ Direct Navigation</label>
+        <a href="/" class="btn btn-line" style="width: 100%; height: 44px; font-weight: 700; justify-content: center; margin-bottom: 8px;">
+          🏠 Back to Home Website
+        </a>
+        <a href="app.html" class="btn btn-blue" style="width: 100%; height: 44px; font-weight: 800; justify-content: center; margin-bottom: 8px;">
+          ⏰ Personal Daily Assistant &rarr;
+        </a>
+      </div>
+
+      <!-- Official Portals Info -->
+      <div class="drawer-section">
+        <label class="drawer-label">🏛️ Government Portals</label>
+        <a href="https://pgportal.gov.in" target="_blank" rel="noopener" class="drawer-link">
+          <span>GOV</span> CPGRAMS Portal (pgportal.gov.in)
+        </a>
+        <a href="https://swachhata.gov.in" target="_blank" rel="noopener" class="drawer-link">
+          <span>GOV</span> Swachhata Urban Grievance
+        </a>
+        <a href="tel:112" class="drawer-link" style="color: var(--sindoor);">
+          <span>112</span> Emergency Hazard Helpline
+        </a>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div class="drawer-section" style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1.5px dashed var(--line);">
+        <span style="font-size: 13.5px; font-weight: 700;">🌓 Theme Mode</span>
+        <button id="complaintThemeToggle" class="btn btn-line xs" style="height: 32px; padding: 0 12px; font-weight: 700;">Toggle</button>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <small>Jan Shikayat Portal &bull; CPGRAMS &bull; Municipal Sync</small>
+    </div>
+  </aside>
     </div>
   </header>
 
@@ -615,5 +665,42 @@
   <script src="public/js/voice-engine.js"></script>
   <script src="public/js/i18n.js"></script>
   <script src="public/js/complaint.js"></script>
+  <script>
+    // Mobile Drawer Logic for complaint.html
+    const complaintBurgerBtn = document.getElementById('complaintBurgerBtn');
+    const closeComplaintDrawerBtn = document.getElementById('closeComplaintDrawerBtn');
+    const complaintDrawerBackdrop = document.getElementById('complaintDrawerBackdrop');
+    const complaintNavDrawer = document.getElementById('complaintNavDrawer');
+
+    function openComplaintDrawer() {
+      if (complaintNavDrawer && complaintDrawerBackdrop) {
+        complaintNavDrawer.classList.add('active');
+        complaintDrawerBackdrop.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeComplaintDrawer() {
+      if (complaintNavDrawer && complaintDrawerBackdrop) {
+        complaintNavDrawer.classList.remove('active');
+        complaintDrawerBackdrop.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (complaintBurgerBtn) complaintBurgerBtn.addEventListener('click', openComplaintDrawer);
+    if (closeComplaintDrawerBtn) closeComplaintDrawerBtn.addEventListener('click', closeComplaintDrawer);
+    if (complaintDrawerBackdrop) complaintDrawerBackdrop.addEventListener('click', closeComplaintDrawer);
+
+    const complaintThemeToggle = document.getElementById('complaintThemeToggle');
+    if (complaintThemeToggle) {
+      complaintThemeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('janvoice_theme', next);
+      });
+    }
+  </script>
 </body>
 </html>

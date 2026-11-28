@@ -255,52 +255,55 @@ svg {
 .nav-in {
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
-  height: 72px;
+  gap: 16px;
+  height: 64px;
   display: flex;
 }
 
 .lockup {
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   display: flex;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: -0.02em;
+  flex-shrink: 0;
 }
 
 .lockup .badge-tag {
-  background: var(--orange);
+  background: var(--lav);
   color: #1a1a1a;
   border: 1.5px solid var(--ink);
   border-radius: 999px;
   padding: 2px 8px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: .08em;
   text-transform: uppercase;
+  font-weight: 700;
 }
 
 .chap {
-  font-family: var(--mono);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  gap: 6px;
-  font-size: 11.5px;
+  font-family: var(--sans);
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 600;
   display: flex;
+  align-items: center;
 }
 
 .chap a {
   color: var(--ink2);
   border-radius: 999px;
-  padding: 7px 12px;
+  padding: 6px 12px;
   transition: background .2s, color .2s;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .chap a:hover {
-  background: rgba(26, 26, 26, 0.08);
+  background: rgba(26, 26, 26, 0.06);
   color: var(--ink);
 }
 
@@ -312,11 +315,14 @@ svg {
 .nav-act {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .nav-desktop-actions {
   display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .nav-mobile-actions {
@@ -325,9 +331,49 @@ svg {
   gap: 8px;
 }
 
+.theme-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.theme-icon-btn:hover {
+  background: var(--cream2);
+  transform: translate(-1px, -1px);
+}
+
+[data-theme="dark"] .theme-icon-btn {
+  background: #1b1e1d;
+  color: #ffffeb;
+}
+
 .nav-burger-btn {
   display: inline-flex;
-  width: 40px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
   height: 40px;
   border-radius: 10px;
   border: 2px solid var(--ink);

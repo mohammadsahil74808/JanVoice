@@ -588,7 +588,7 @@
       </div>
 
       <!-- Right: Language Switcher (All 22 Indian Languages + Hinglish + English), Video Demo & Reset -->
-      <div class="studio-controls">
+      <div class="studio-controls hide-mobile">
         <select id="languageSelect" class="lang-pill-select" aria-label="Select Voice Language">
           <option value="hinglish" selected>Hinglish (Code-Mixed)</option>
           <option value="hindi">हिन्दी (Hindi)</option>
@@ -626,8 +626,67 @@
           🔄 <span class="hide-mobile">Reset Data</span>
         </button>
       </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="appBurgerBtn" class="nav-burger-btn" aria-label="Open App Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
+
+  <!-- Mobile App Slide-in Drawer -->
+  <div id="appDrawerBackdrop" class="mobile-drawer-backdrop"></div>
+  <aside id="appNavDrawer" class="mobile-drawer" aria-label="App Navigation Menu">
+    <div class="drawer-header">
+      <div class="drawer-logo">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" fill="#0041CA" stroke="#1A1A1A" stroke-width="2" />
+          <path d="M14 6v12M10 10v4M18 10v4M6 14v0M22 14v0" stroke="#FFFFEB" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>JanVoice Studio</span>
+      </div>
+      <button id="closeAppDrawerBtn" class="drawer-close-btn" aria-label="Close Navigation Menu">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Language Selection -->
+      <div class="drawer-section">
+        <label class="drawer-label">🌐 Select Language / भाषा</label>
+        <select id="drawerLangSelect" class="drawer-select" aria-label="Select Voice Language in Drawer">
+          <!-- Populated by JanVoiceI18N with all 22 official Indian languages -->
+        </select>
+      </div>
+
+      <!-- Navigation & Action Links -->
+      <div class="drawer-section">
+        <label class="drawer-label">⚡ Actions &amp; Portals</label>
+        <a href="/" class="btn btn-line" style="width: 100%; height: 44px; font-weight: 700; justify-content: center; margin-bottom: 8px;">
+          🏠 Back to Home Website
+        </a>
+        <a href="complaint.html" class="btn btn-line" style="width: 100%; height: 44px; font-weight: 800; border-color: var(--sindoor); color: var(--sindoor); justify-content: center; margin-bottom: 8px;">
+          📸 Nagrik Shikayat Portal (CPGRAMS)
+        </a>
+        <button id="drawerVideoTourBtn" class="btn btn-blue" style="width: 100%; height: 44px; font-weight: 800; background: var(--sindoor); justify-content: center; margin-bottom: 8px;">
+          🎬 2-Min Demo Tour
+        </button>
+        <button id="drawerLoadDemoBtn" class="btn btn-lav" style="width: 100%; height: 44px; font-weight: 700; justify-content: center;">
+          🔄 Reset Sample Data
+        </button>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div class="drawer-section" style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1.5px dashed var(--line);">
+        <span style="font-size: 13.5px; font-weight: 700;">🌓 Theme Mode</span>
+        <button id="appThemeToggle" class="btn btn-line xs" style="height: 32px; padding: 0 12px; font-weight: 700;">Toggle</button>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <small>JanVoice Daily Assistant &bull; 8 Core Modules</small>
+    </div>
+  </aside>
 
   <!-- ========================================================
        2. Main Responsive Workspace Wrap
@@ -705,15 +764,18 @@
       <section class="service-center-panel">
 
         <!-- Top Link to Dedicated Civic Complaint Portal -->
-        <div style="background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 10px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 2px 2px 0 var(--ink);">
+        <div
+          style="background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 10px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 2px 2px 0 var(--ink);">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="font-size: 20px;">📸</span>
             <div>
               <b style="font-size: 13.5px; color: var(--ink); display: block;">Nagrik Shikayat &amp; Photo Portal</b>
-              <span style="font-size: 11.5px; color: var(--mute);">File potholes, garbage &amp; water complaints directly to CPGRAMS</span>
+              <span style="font-size: 11.5px; color: var(--mute);">File potholes, garbage &amp; water complaints
+                directly to CPGRAMS</span>
             </div>
           </div>
-          <a href="complaint.html" class="btn btn-blue xs" style="background: var(--sindoor); border-color: var(--ink); color: #fff; font-weight: 800; height: 32px; padding: 0 12px;">
+          <a href="complaint.html" class="btn btn-blue xs"
+            style="background: var(--sindoor); border-color: var(--ink); color: #fff; font-weight: 800; height: 32px; padding: 0 12px;">
             Open Complaint Portal &rarr;
           </a>
         </div>
@@ -1146,6 +1208,61 @@
   <script src="public/js/client-nlu.js"></script>
   <script src="public/js/voice-engine.js"></script>
   <script src="public/js/app.js"></script>
+  <script>
+    // Mobile Drawer Logic for app.html
+    const appBurgerBtn = document.getElementById('appBurgerBtn');
+    const closeAppDrawerBtn = document.getElementById('closeAppDrawerBtn');
+    const appDrawerBackdrop = document.getElementById('appDrawerBackdrop');
+    const appNavDrawer = document.getElementById('appNavDrawer');
+
+    function openAppDrawer() {
+      if (appNavDrawer && appDrawerBackdrop) {
+        appNavDrawer.classList.add('active');
+        appDrawerBackdrop.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeAppDrawer() {
+      if (appNavDrawer && appDrawerBackdrop) {
+        appNavDrawer.classList.remove('active');
+        appDrawerBackdrop.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (appBurgerBtn) appBurgerBtn.addEventListener('click', openAppDrawer);
+    if (closeAppDrawerBtn) closeAppDrawerBtn.addEventListener('click', closeAppDrawer);
+    if (appDrawerBackdrop) appDrawerBackdrop.addEventListener('click', closeAppDrawer);
+
+    const drawerVideoTourBtn = document.getElementById('drawerVideoTourBtn');
+    if (drawerVideoTourBtn) {
+      drawerVideoTourBtn.addEventListener('click', () => {
+        closeAppDrawer();
+        const mainTourBtn = document.getElementById('videoTourBtn');
+        if (mainTourBtn) mainTourBtn.click();
+      });
+    }
+
+    const drawerLoadDemoBtn = document.getElementById('drawerLoadDemoBtn');
+    if (drawerLoadDemoBtn) {
+      drawerLoadDemoBtn.addEventListener('click', () => {
+        closeAppDrawer();
+        const mainDemoBtn = document.getElementById('loadDemoBtn');
+        if (mainDemoBtn) mainDemoBtn.click();
+      });
+    }
+
+    const appThemeToggle = document.getElementById('appThemeToggle');
+    if (appThemeToggle) {
+      appThemeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('janvoice_theme', next);
+      });
+    }
+  </script>
 </body>
 
 </html>
