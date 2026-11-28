@@ -395,8 +395,8 @@
         <span>&bull;</span>
         <span style="color: var(--sindoor);">Direct CPGRAMS / Municipal Dispatch</span>
       </div>
-      <h1>Jan Shikayat &amp; <em>Photo Portal</em></h1>
-      <p>
+      <h1 data-i18n="cp_portal_title">Jan Shikayat &amp; <em>Photo Portal</em></h1>
+      <p data-i18n="cp_portal_subtitle">
         Pothole, kachra, tootie streetlight ya paani ki leakage? Real photo lijiye, live GPS lagaiye aur sidhe Nagar Nigam aur CPGRAMS ko shikayat darj kijiye.
       </p>
     </div>
@@ -427,7 +427,7 @@
 
         <!-- STEP 1: PHOTO EVIDENCE (PRIMARY REQUIREMENT) -->
         <div>
-          <span class="step-label">Step 1 &bull; Photo Evidence</span>
+          <span class="step-label" data-i18n="cp_step1_label">Step 1 &bull; Photo Evidence</span>
           <p style="font-size: 13px; color: var(--ink2); margin-bottom: 10px;">Click real photo from camera or upload from gallery:</p>
           
           <input type="file" id="portalPhotoInput" accept="image/*" capture="environment" style="display: none;">
@@ -435,10 +435,10 @@
           <!-- Dropzone -->
           <div class="photo-dropzone" id="portalDropzone">
             <span style="font-size: 38px; display: block; margin-bottom: 6px;">📸</span>
-            <button type="button" id="portalPhotoBtn" class="btn btn-blue sm" style="font-weight: 800; background: var(--sindoor); border-color: var(--ink);">
+            <button type="button" id="portalPhotoBtn" class="btn btn-blue sm" style="font-weight: 800; background: var(--sindoor); border-color: var(--ink);" data-i18n="cp_step1_btn">
               Click Photo / Upload Image
             </button>
-            <p style="font-size: 12px; color: var(--mute); margin-top: 8px;">
+            <p style="font-size: 12px; color: var(--mute); margin-top: 8px;" data-i18n="cp_step1_hint">
               Supports JPG, PNG, WEBP &bull; Camera autofocus enabled
             </p>
           </div>
@@ -460,7 +460,7 @@
 
         <!-- STEP 2: PROBLEM CATEGORY -->
         <div>
-          <span class="step-label">Step 2 &bull; Select Problem Category</span>
+          <span class="step-label" data-i18n="cp_step2_label">Step 2 &bull; Select Problem Category</span>
           <div class="cat-grid" id="catGrid">
             <button type="button" class="cat-btn selected" data-cat="Road Pothole">
               <span>🕳️</span>
@@ -515,12 +515,12 @@
         <!-- STEP 3: LIVE GPS & LOCATION -->
         <div style="margin-bottom: 20px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span class="step-label">Step 3 &bull; Location / Ward</span>
-            <button type="button" id="portalGpsBtn" class="btn btn-lav xs" style="font-size: 11.5px; font-weight: 800;">
+            <span class="step-label" data-i18n="cp_step3_label">Step 3 &bull; Location / Ward</span>
+            <button type="button" id="portalGpsBtn" class="btn btn-lav xs" style="font-size: 11.5px; font-weight: 800;" data-i18n="cp_gps_btn">
               📍 Auto-Detect Live GPS
             </button>
           </div>
-          <input type="text" id="portalLocationInput" class="form-input" placeholder="Ward / Landmark / Street (e.g. Ward 14, Main Market Road)" style="margin-top: 6px;">
+          <input type="text" id="portalLocationInput" class="form-input" data-i18n-ph="cp_loc_ph" placeholder="Ward / Landmark / Street (e.g. Ward 14, Main Market Road)" style="margin-top: 6px;">
           <span id="gpsStatusBadge" style="font-size: 11px; color: var(--mute); display: block; margin-top: 4px;">
             Tip: Click 'Auto-Detect Live GPS' to tag exact municipal coordinates.
           </span>
@@ -528,9 +528,9 @@
 
         <!-- STEP 4: PROBLEM DESCRIPTION (VOICE OR TYPING) -->
         <div style="margin-bottom: 24px;">
-          <span class="step-label">Step 4 &bull; Describe Issue (Voice or Typing)</span>
+          <span class="step-label" data-i18n="cp_step4_label">Step 4 &bull; Describe Issue (Voice or Typing)</span>
           <div class="desc-input-wrap">
-            <textarea id="portalDescInput" class="desc-textarea" placeholder="Boliye ya likhiye: 'Yahan 2 din se kachra pada hai aur gaadi nikalna mushkil ho raha hai'"></textarea>
+            <textarea id="portalDescInput" class="desc-textarea" data-i18n-ph="cp_desc_ph" placeholder="Boliye ya likhiye: 'Yahan 2 din se kachra pada hai aur gaadi nikalna mushkil ho raha hai'"></textarea>
             <button type="button" id="portalMicBtn" class="voice-mic-trigger" title="Speak complaint in your mother tongue">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
@@ -538,17 +538,17 @@
               </svg>
             </button>
           </div>
-          <span id="speechListenIndicator" style="font-size: 12px; font-weight: 700; color: var(--mute); display: block;">
+          <span id="speechListenIndicator" style="font-size: 12px; font-weight: 700; color: var(--mute); display: block;" data-i18n="cp_mic_hint">
             Mic ready &bull; Tap the orange mic button to dictate in any language
           </span>
         </div>
 
         <!-- SUBMISSION ACTIONS -->
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <button type="button" id="submitGovtBtn" class="btn btn-blue" style="flex: 1.5; min-width: 220px; height: 50px; background: var(--sindoor); border-color: var(--ink); font-size: 15.5px; font-weight: 800;">
+          <button type="button" id="submitGovtBtn" class="btn btn-blue" style="flex: 1.5; min-width: 220px; height: 50px; background: var(--sindoor); border-color: var(--ink); font-size: 15.5px; font-weight: 800;" data-i18n="cp_btn_submit">
             📤 Dispatch to CPGRAMS Portal &rarr;
           </button>
-          <button type="button" id="saveDraftBtn" class="btn btn-lav" style="flex: 1; height: 50px; font-weight: 700;">
+          <button type="button" id="saveDraftBtn" class="btn btn-lav" style="flex: 1; height: 50px; font-weight: 700;" data-i18n="cp_btn_draft">
             💾 Save Offline Draft
           </button>
         </div>
@@ -564,9 +564,9 @@
           <div class="complaint-box-header">
             <div>
               <span class="step-label" style="color: var(--blue);">Real-Time Grievance Tracker</span>
-              <h3 style="font-family: var(--serif); font-size: 20px; font-weight: 800;">Submitted Complaints</h3>
+              <h3 style="font-family: var(--serif); font-size: 20px; font-weight: 800;" data-i18n="cp_tracker_title">Submitted Complaints</h3>
             </div>
-            <span class="badge-tag" style="background: var(--mint); color: #034f46;">Live Feed</span>
+            <span class="badge-tag" style="background: var(--mint); color: #034f46;" data-i18n="cp_tracker_badge">Live Feed</span>
           </div>
 
           <!-- Dynamic Complaint Cards List -->
