@@ -361,15 +361,18 @@
 <body>
 
   <!-- Print & Navigation Instruction Bar -->
-  <div class="no-print" style="background: #0041ca; color: #fff; padding: 12px 24px; border-radius: 12px; font-weight: 600; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; box-shadow: 0 4px 20px rgba(0,0,0,0.5); margin-bottom: 20px;">
-    <div style="display: flex; gap: 12px; align-items: center; font-size: 13.5px;">
-      <span>📄 <b>PDF Export:</b> <b>Ctrl + P</b> &rarr; <b>"Save as PDF"</b> &rarr; <b>Landscape</b> &rarr; Margins: <b>None</b>.</span>
-      <button onclick="window.print()" style="background: #fff; color: #0041ca; padding: 6px 14px; border-radius: 6px; border: none; font-weight: 800; cursor: pointer; font-size: 12px;">Save as PDF</button>
+  <div class="no-print" style="position: sticky; top: 12px; z-index: 1000; width: 1280px; max-width: 96vw; background: #0041ca; color: #fff; padding: 12px 20px; border-radius: 14px; font-weight: 600; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; box-shadow: 0 8px 30px rgba(0,0,0,0.6); border: 2px solid #1a1a1a;">
+    <div style="display: flex; gap: 10px; align-items: center; font-size: 13.5px; flex-wrap: wrap;">
+      <span style="display: flex; align-items: center; gap: 6px;"><span style="font-size: 16px;">🎙️</span> <b>JanVoice 16:9 Pitch Deck</b></span>
+      <span style="color: #9cbaff;">|</span>
+      <span style="font-size: 12.5px; color: #e0e9ff;">[← / →] Navigate &bull; [F] Fullscreen</span>
+      <button onclick="toggleDeckFullscreen()" id="fsBtn" style="background: rgba(255,255,255,0.15); color: #fff; padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); font-weight: 700; cursor: pointer; font-size: 12px; transition: all 0.2s;">⛶ Present</button>
+      <button onclick="window.print()" style="background: #ffa946; color: #1a1a1a; padding: 6px 14px; border-radius: 6px; border: none; font-weight: 800; cursor: pointer; font-size: 12px; box-shadow: 2px 2px 0 #1a1a1a;">📄 Save as PDF</button>
     </div>
-    <div style="display: flex; gap: 12px; font-size: 13px;">
-      <a href="/" style="color: #ffa946; text-decoration: none; font-weight: 700;">🏠 Home</a>
-      <a href="app.html" style="color: #fff; text-decoration: none; font-weight: 700;">⏰ Assistant App</a>
-      <a href="complaint.html" style="color: #fff; text-decoration: none; font-weight: 700;">📸 Shikayat Portal</a>
+    <div style="display: flex; gap: 8px; align-items: center; font-size: 12.5px; flex-wrap: wrap;">
+      <a href="/" style="background: #111413; color: #ffffeb; padding: 5px 12px; border-radius: 6px; text-decoration: none; font-weight: 700; border: 1px solid #333a36;">🏠 Home</a>
+      <a href="complaint.html" style="background: #c8321f; color: #fff; padding: 5px 12px; border-radius: 6px; text-decoration: none; font-weight: 700; box-shadow: 2px 2px 0 #1a1a1a;">📸 Jan Shikayat Portal</a>
+      <a href="app.html" style="background: #34d399; color: #111413; padding: 5px 12px; border-radius: 6px; text-decoration: none; font-weight: 800; box-shadow: 2px 2px 0 #1a1a1a;">⏰ Launch JanVoice</a>
     </div>
   </div>
 
@@ -822,20 +825,20 @@
       <div class="mockup-win">
         <div class="win-bar">
           <div class="win-dots"><span></span><span></span><span></span></div>
-          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/app — Universal Voice Engine</span>
+          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/app — Universal Voice Engine &amp; Drawer</span>
         </div>
         <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px;">
-          <div style="display: flex; justify-content: center; margin: 8px 0;">
-            <div
-              style="width: 58px; height: 58px; border-radius: 50%; background: #ffa946; border: 2px solid #fff; display: flex; justify-content: center; align-items: center; font-size: 24px;">
-              🎙️</div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: #ffa946; border: 2px solid #fff; display: flex; justify-content: center; align-items: center; font-size: 18px;">🎙️</div>
+              <span class="mono" style="color: #ffa946;">22 Regional Languages</span>
+            </div>
+            <span class="badge badge-mint" style="font-size: 11px;">Mobile Drawer Nav</span>
           </div>
-          <span class="mono" style="color: #ffa946; text-align: center;">22 Official Indian Languages</span>
-          <p style="font-size: 13.5px; color: #b4bcb6; text-align: center;">Full Web Speech recognition &amp; dynamic UI
-            translation for Hindi, Marathi, Bengali, Tamil, etc.</p>
-          <div
-            style="background: rgba(255,255,255,0.06); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #ffffeb;">
-            ⌨️ Includes instant keyboard fallback for noisy environments.
+          <p style="font-size: 13px; color: #b4bcb6;">Real-time UI localization across all 22 Eighth Schedule Indian languages (Hindi, Marathi, Bengali, Telugu, Tamil, Gujarati, Urdu, etc.) + Hinglish.</p>
+          <div style="background: rgba(255,255,255,0.06); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; color: #ffffeb; display: flex; flex-direction: column; gap: 4px;">
+            <span>📱 <b>Responsive Neobrutalism:</b> Slide-in drawer on mobile.</span>
+            <span>⌨️ <b>Dual Input:</b> Voice orb or instant text fallback.</span>
           </div>
         </div>
       </div>
@@ -844,17 +847,17 @@
       <div class="mockup-win">
         <div class="win-bar">
           <div class="win-dots"><span></span><span></span><span></span></div>
-          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/complaint.html — Standalone
-            Portal</span>
+          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/complaint.html — Nagrik Shikayat Portal</span>
         </div>
         <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px;">
-          <b style="font-size: 15px; color: #ffffeb;">📸 Nagrik Shikayat &amp; Photo Portal</b>
-          <span class="badge badge-orange" style="align-self: flex-start;">Dedicated Govt Portal</span>
-          <p style="font-size: 13px; color: #b4bcb6;">Standalone page &bull; Real camera capture &bull; 6 civic
-            categories &bull; Generates official tracking Ticket #JV-2026-XXXX for CPGRAMS dispatch.</p>
-          <div
-            style="margin-top: 4px; background: rgba(0,65,202,0.2); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: #6a95f8;">
-            🏛️ Completely separate from personal reminders.
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <b style="font-size: 15px; color: #ffffeb;">📸 Nagrik Shikayat Portal</b>
+            <span class="badge badge-orange">Civic &bull; Govt</span>
+          </div>
+          <p style="font-size: 13px; color: #b4bcb6;">Standalone public grievance interface completely separated from private notes. Captures photo, auto-tags GPS coordinates, and maps to CPGRAMS &amp; Municipal boards.</p>
+          <div style="background: rgba(0,65,202,0.2); border: 1px solid #0041ca; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #9cbaff; display: flex; flex-direction: column; gap: 2px;">
+            <span>📍 <b>Auto GPS:</b> Lat / Long geotagging with manual override.</span>
+            <span>🎫 <b>Official Parchi:</b> Generates Tracking #JV-2026-XXXX.</span>
           </div>
         </div>
       </div>
@@ -863,28 +866,30 @@
       <div class="mockup-win">
         <div class="win-bar">
           <div class="win-dots"><span></span><span></span><span></span></div>
-          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/app#business — Khata &amp;
-            Routine</span>
+          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/app#business — Khata &amp; Daily Seva</span>
         </div>
         <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px;">
-          <div
-            style="display: flex; justify-content: space-between; border-bottom: 1px solid #38423d; padding-bottom: 6px;">
-            <span style="font-size: 13px; color: #858e89;">Today Sales:</span>
-            <b style="color: #34d399; font-size: 16px;">₹5,200</b>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <b style="font-size: 15px; color: #ffffeb;">🏪 Vyapar Khata &amp; Reminders</b>
+            <span class="badge badge-mint">Private &bull; Local</span>
           </div>
-          <div
-            style="display: flex; justify-content: space-between; border-bottom: 1px solid #38423d; padding-bottom: 6px;">
-            <span style="font-size: 13px; color: #858e89;">Sharma ji Udhaar:</span>
-            <b style="color: #ffa946; font-size: 16px;">₹450</b>
+          <div style="background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; justify-content: space-between; font-size: 12.5px;">
+              <span style="color: #858e89;">Today Sales:</span>
+              <b style="color: #34d399;">₹5,200</b>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12.5px;">
+              <span style="color: #858e89;">Sharma ji Udhaar:</span>
+              <b style="color: #ffa946;">₹450</b>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12.5px;">
+              <span style="color: #858e89;">Medicine Alarm:</span>
+              <b style="color: #6a95f8;">BP Goli 8:00 PM</b>
+            </div>
           </div>
-          <div
-            style="display: flex; justify-content: space-between; border-bottom: 1px solid #38423d; padding-bottom: 6px;">
-            <span style="font-size: 13px; color: #858e89;">Dainik Seva Reminders:</span>
-            <b style="color: #6a95f8; font-size: 14px;">Bijli Bill (Tomorrow)</b>
-          </div>
-          <div style="margin-top: 4px; display: flex; gap: 6px;">
-            <span class="badge badge-dark">CSV Export</span>
-            <span class="badge badge-dark">Undo Last</span>
+          <div style="display: flex; gap: 6px;">
+            <span class="badge badge-dark" style="font-size: 11px;">CSV Ledger Export</span>
+            <span class="badge badge-dark" style="font-size: 11px;">112 Safety Timer</span>
           </div>
         </div>
       </div>
@@ -1064,6 +1069,62 @@
     </div>
   </section>
 
+  <!-- Interactive Slide Navigation Script -->
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      let currentIdx = 0;
+
+      function goToSlide(idx) {
+        if (idx < 0) idx = 0;
+        if (idx >= slides.length) idx = slides.length - 1;
+        currentIdx = idx;
+        slides[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      window.toggleDeckFullscreen = function () {
+        const fsBtn = document.getElementById('fsBtn');
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().then(() => {
+            if (fsBtn) fsBtn.textContent = '✕ Exit Fullscreen';
+          }).catch(err => console.log('Fullscreen failed: ', err));
+        } else {
+          document.exitFullscreen().then(() => {
+            if (fsBtn) fsBtn.textContent = '⛶ Present';
+          });
+        }
+      };
+
+      document.addEventListener('fullscreenchange', () => {
+        const fsBtn = document.getElementById('fsBtn');
+        if (!document.fullscreenElement && fsBtn) {
+          fsBtn.textContent = '⛶ Present';
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goToSlide(currentIdx + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentIdx - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(slides.length - 1);
+        } else if (e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          window.toggleDeckFullscreen();
+        } else if (e.key.toLowerCase() === 'p') {
+          window.print();
+        }
+      });
+    })();
+  </script>
 </body>
 
 </html>

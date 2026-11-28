@@ -1,108 +1,195 @@
-# JanVoice: 2.5-Minute Video Demo Script & Recording Guide
-**Theme:** Everyday Access for All &mdash; Hackathon Round 2 Prototype  
-**Duration:** ~2 minutes 30 seconds (Target: Under 3:00 min max)
+# JanVoice: Official 2.5-Minute Video Pitch & Demo Script (2026 Edition)
+**Theme:** Everyday Access for All &bull; Scaler &times; Wispr Flow Hackathon &bull; Round 2  
+**Target Duration:** 2 minutes 30 seconds (Maximum: 3:00 min)  
+**Includes:** Word-for-word Hinglish script + English script, on-screen visual choreography, and 1-click recording guide.
 
 ---
 
-## Quick Recording Setup (Zero-Cost Tools)
+## 🛠️ Quick Recording Setup (Zero-Cost Tools)
 
-1. **Option A (Built-in Windows - Recommended):**  
-   Press `Windows Key + Alt + R` to instantly start recording screen + microphone (Windows Game Bar / Snipping Tool).
-2. **Option B (Browser / Desktop):**  
-   Use [Loom.com](https://www.loom.com) (free) or OBS Studio.
-3. **App URL:** Open `http://localhost:8080/app.html` in Google Chrome or Microsoft Edge.
-4. **Automated Tour Helper:** Click the top-bar button **`🎬 2-Min Demo Tour`** to have the app automatically walk through live voice commands while you speak your voiceover!
-
----
-
-## Timed Video Script (Word-for-Word)
-
-### [0:00 - 0:25] The Hook & The Problem
-**What to show on screen:**  
-Open `http://localhost:8080/` (Landing Page). Slowly scroll past the audio waveform hero and the comparison table.
-
-**Voiceover (Say this):**
-> *"Namaste! In India today, over 900 million people have mobile internet, yet hundreds of millions struggle daily to access essential services. Why? Because the internet wasn't built for them. It requires typing, reading complex English or formal Hindi, and navigating fragmented apps.*  
-> *Meet **JanVoice** &mdash; **One Voice. Every Problem. One Bharat.** Built under the theme 'Everyday Access for All'."*
+1. **Screen Recording (Built-in Windows):**
+   - Press **`Windows Key + Alt + R`** to instantly start recording screen + microphone (Windows Game Bar / Snipping Tool).
+   - Or use [Loom.com](https://www.loom.com) (free browser extension) or OBS Studio.
+2. **Browser Prep (Open tabs before starting):**
+   - **Tab 1:** `http://localhost:8080/` (Landing Page)
+   - **Tab 2:** `http://localhost:8080/complaint.html` (Nagrik Shikayat & Photo Portal)
+   - **Tab 3:** `http://localhost:8080/app.html` (JanVoice Voice Studio & Vyapar Khata)
+   - **Tab 4:** `http://localhost:8080/pitch-deck.html` (16:9 Presentation Deck)
+3. **Audio Check:** Speak with confidence and steady energy. Keep browser zoom at 100% or 110%.
 
 ---
 
-### [0:25 - 0:50] Solution & Bharat Design System
-**What to show on screen:**  
-Click **"Open Voice Studio"** to navigate to `http://localhost:8080/app.html`. Show the tactile paper canvas (`#FFFFEB`), bold typography, and central Voice Mic Orb.
+## ⏱️ Timed Script & Visual Choreography
 
-**Voiceover (Say this):**
-> *"JanVoice is a truly voice-first Bharat super assistant. We designed it with tactile paper tones, bold ink typography, and our signature **Parchi confirmation pattern**.*  
-> *Users speak naturally in everyday Hinglish or Hindi. JanVoice understands the intent, shows a spoken verification slip, and takes immediate real-world action across 8 integrated modules."*
+```
++-------------------------------------------------------------------------------------------------------+
+| TIMELINE OVERVIEW                                                                                     |
+| [0:00 - 0:25] Scene 1: The Problem & The 1.4B Bharat Typing Barrier                                   |
+| [0:25 - 0:55] Scene 2: The Breakthrough: Dual-Portal Architecture & 22 Indian Languages              |
+| [0:55 - 1:35] Scene 3: Live Demo 1: Jan Shikayat & Photo Portal (Camera + GPS + CPGRAMS Ticket)      |
+| [1:35 - 2:10] Scene 4: Live Demo 2: Vyapar Khata & Voice Studio (Voice Udhaar + Instant Parchi)       |
+| [2:10 - 2:35] Scene 5: Tech Architecture, Offline Reliability & Zero-Key Docker Startup               |
+| [2:35 - 2:50] Scene 6: Closing & Vision ("One Voice. Every Problem. One Bharat.")                    |
++-------------------------------------------------------------------------------------------------------+
+```
 
 ---
 
-### [0:50 - 1:35] Live Demo: Small Business Khata
-**What to show on screen:**  
-In Voice Studio, tap the **Mic Orb** (or click the quick chip / `🎬 2-Min Demo Tour`).  
-Speak or trigger: *"Sharma ji ka 450 rupaye udhaar likh do"*.  
-Show the **Parchi Confirmation Slip** appearing on screen with "You Said", "Understood", and "Will Happen". Tap **"Haan (Confirm)"**, then view the updated **Business Khata** tab showing Sharma ji's balance update.
+### Scene 1: The Hook & The Problem [0:00 - 0:25]
+**On Screen:**
+- Start on `http://localhost:8080/` (Landing Page).
+- Scroll smoothly down past the audio waveform hero and show the **"The Problem"** section with the 3 barrier cards (*Complex Forms*, *Typing Fatigue in Regional Scripts*, *Fragmented Silos*).
 
-**Voiceover (Say this):**
-> *"Let's see it in action. Imagine a local kirana shop owner:*  
+**🎙️ Voiceover (Option A - Natural Hinglish):**
+> *"Namaste! Aaj Bharat mein lagbhag 1 Arab mobile phone users hain, lekin inme se karodo nagrik digital services access karne mein daily struggle karte hain.*  
+> *Kyun? Kyunki internet unke liye nahi bana tha — yahan complex English forms type karne padte hain, regional bhashao me typing mushkil hai, aur har choti cheez ke liye 25 alag-alag apps download karni padti hain.*  
+> *Isi typing barrier ko todne ke liye humne banaya hai **JanVoice** — **One Voice. Every Problem. One Bharat.**"*
+
+**🎙️ Voiceover (Option B - Fluent English):**
+> *"Namaste! In India today, over 900 million citizens own smartphones, yet hundreds of millions remain locked out of digital services.*  
+> *The barrier isn't the smartphone; it's the interface. Virtual keyboards demand complex typing, English literacy, and navigating fragmented bureaucratic apps.*  
+> *To eliminate this friction, we built **JanVoice** &mdash; **One Voice. Every Problem. One Bharat.**"*
+
+---
+
+### Scene 2: The Breakthrough & 22 Languages [0:25 - 0:55]
+**On Screen:**
+- On the landing page header, click the **Language Selector** and switch between 2-3 languages (e.g. Hindi &rarr; Marathi &rarr; Bengali) showing the badges, labels, and text translating in real time.
+- Resize browser or open mobile view (DevTools or phone) to briefly show the **Mobile Navigation Drawer** sliding out cleanly with zero horizontal overflow.
+- Highlight the **Dual Portal Architecture**:
+  1. *Jan Shikayat & Photo Portal* (Red button / link)
+  2. *JanVoice Studio & Vyapar Khata* (Blue button / link)
+
+**🎙️ Voiceover (Option A - Hinglish):**
+> *"JanVoice ek voice-first Bharat super assistant hai jise humne tactile **Bharat Build-Up design system** par banaya hai.*  
+> *Sabse pehle, JanVoice Bharat ke sabhi **22 Constitutional 8th Schedule languages** aur code-mixed Hinglish ko support karta hai. Aap jis bhi bhasha par tap karenge, pura interface aur voice recognition ussi samay dynamically adapt ho jata hai.*  
+> *Aur sabse zaroori cheez: Humne do alag portals ka strict architecture banaya hai — sarkari civic complaints ke liye alag **Jan Shikayat Portal**, aur personal dukandari ya daily routine ke liye alag **JanVoice Studio**!"*
+
+**🎙️ Voiceover (Option B - English):**
+> *"JanVoice is built on a high-contrast, tactile **Bharat Build-Up neobrutalism design system**.*  
+> *It supports all **22 Official Eighth Schedule Indian Languages** plus code-mixed Hinglish. A single click translates the entire interface and switches the speech recognition locale in real time.*  
+> *Crucially, we introduced a strict architectural separation: a dedicated public **Jan Shikayat Photo Portal** for municipal grievances, completely decoupled from private daily routines and business ledgers."*
+
+---
+
+### Scene 3: Live Demo 1 &mdash; Jan Shikayat & Photo Portal [0:55 - 1:35]
+**On Screen:**
+- Click **"Jan Shikayat & Photo Portal"** (opens `http://localhost:8080/complaint.html`).
+- Show the clean portal header with Government of India civic emblem styling.
+- Tap **"📸 Open Camera / Take Photo"** (or upload sample photo of a broken road / garbage). Show the live image preview.
+- Notice the **Auto GPS Location tag** (e.g., `28.6139° N, 77.2090° E`).
+- Select category: **"Pothole / Broken Road"** or speak: *"Sector 14 main road par bada pothole hai"*.
+- Click **"Generate Official Parchi & Dispatch"**.
+- Show the generated **Nagrik Shikayat Parchi** with Tracking Ticket **#JV-2026-XXXX**, CPGRAMS routing, and click **"Download Parchi PDF"**.
+
+**🎙️ Voiceover (Option A - Hinglish):**
+> *"Chaliye pehle dekhte hain hamara **Jan Shikayat Portal**.*  
+> *Maan lijiye road par koi bada pothole ya kachra hai. Citizen ko na koi mushkil portal dhoondhna hai, na typing karni hai.*  
+> *Bas camera open karke photo click kijiye. JanVoice automatically GPS location tag kar leta hai aur AI category detect kar leta hai.*  
+> *Jaise hi submit karte hain, ek verified **Nagrik Shikayat Parchi** generate hoti hai jisme official ticket number #JV-2026 milta hai, jo CPGRAMS aur local municipal board ko auto-route ho jata hai. Citizen chahe toh iska PDF slip bhi turant download kar sakta hai!"*
+
+**🎙️ Voiceover (Option B - English):**
+> *"Let's explore our standalone **Jan Shikayat Portal**.*  
+> *If a citizen spots an overflowing dumpster or broken road, they don't need to navigate bureaucratic websites.*  
+> *They simply snap a photo. JanVoice automatically extracts GPS coordinates, classifies the civic grievance, and prepares an official ticket.*  
+> *Upon dispatch, an official **Nagrik Shikayat Parchi** is generated with a verifiable tracking ID #JV-2026, routed directly to municipal channels and ready for 1-click PDF download."*
+
+---
+
+### Scene 4: Live Demo 2 &mdash; Vyapar Khata & Voice Studio [1:35 - 2:10]
+**On Screen:**
+- Navigate to `http://localhost:8080/app.html`.
+- Show the central pulsating **Voice Mic Orb**.
+- Tap the Mic Orb (or click the sample chip) and speak:  
+  **"Sharma ji ka 450 rupaye udhaar likh do"**
+- Show the signature **Digital Parchi Confirmation Slip** appear on screen reading:
+  - *You Said:* "Sharma ji ka 450 rupaye udhaar likh do"
+  - *Action:* Business Khata Credit Entry
+  - *Amount:* ₹450 (Sharma Ji)
+- Tap **"Haan, Confirm Karo"**.
+- Switch to the **Business Khata** tab: show Sharma ji's balance automatically calculated and updated in the ledger!
+- Point out the **"Export CSV"** and **"Undo"** buttons.
+- Briefly show the **Dainik Seva / Reminders** and **Emergency 112 SOS** dialer with 30-min safety timer.
+
+**🎙️ Voiceover (Option A - Hinglish):**
+> *"Ab aate hain hamare personal use portal — **JanVoice Studio** par.*  
+> *Ek chote kirana dukandar ki sochiye. Unhe register me likhne ya app kholne ki zaroorat nahi hai. Bas Mic par tap karein aur bolein:*  
+> *(Speak naturally): 'Sharma ji ka 450 rupaye udhaar likh do.'*  
+> *Dhyan dijiye hamare signature **Parchi Confirmation Pattern** par! System pehle bolkar sunata hai ki usne kya samjha, taaki paise me kabhi koi galti na ho.*  
+> *Confirm karte hi Vyapar Khata mein Sharma ji ka balance instantly recalculate ho jata hai, jise dukandar 1-click me CSV export bhi kar sakta hai.*  
+> *Iske sath daily medicine alarms aur 112 emergency suraksha feature bhi built-in hain."*
+
+**🎙️ Voiceover (Option B - English):**
+> *"Now let's switch to our personal utility portal &mdash; **JanVoice Studio**.*  
+> *Consider a small kirana store owner. No typing or manual bookkeeping needed. Simply tap the Mic and speak:*  
 > *(Demonstrate): 'Sharma ji ka 450 rupaye udhaar likh do.'*  
-> *Notice three critical things:*  
-> *1. Zero-latency offline speech recognition and NLU.*  
-> *2. The generated Parchi reads back exactly what was understood so no money is ever miscalculated.*  
-> *3. Upon confirmation, Sharma ji's ledger balance is immediately recalculated and stored in our local database."*
+> *Notice our core design principle: the **Parchi Confirmation Slip**. It visually and verbally reflects the parsed intent, amount, and recipient before committing.*  
+> *Upon confirmation, Sharma ji's ledger balance recalculates instantly in our local database with 1-click CSV export capability.*  
+> *The same voice engine seamlessly manages daily medicine reminders, mandi price checks, and 112 emergency alerts."*
 
 ---
 
-### [1:35 - 2:05] Live Demo: Civic Complaint & Multilingual Flexibility
-**What to show on screen:**  
-Switch back to Studio or click the Civic chip: *"Mere area mein road par bada pothole hai"*.  
-Show the Civic Parchi slip, confirm it, and show the **Civic Services** view with photo upload and PWD draft.
+### Scene 5: Tech Architecture & Honest Engineering [2:10 - 2:35]
+**On Screen:**
+- Open terminal showing Docker running (`docker compose up --build`).
+- Show the test command output: `11 passed in 1.49s` (`python -m pytest backend/tests`).
+- Briefly show the `pitch-deck.html` Slide 08 ("Tech Architecture").
 
-**Voiceover (Say this):**
-> *"Now for civic issues &mdash; a citizen reporting a broken road:*  
-> *(Demonstrate): 'Mere area mein road par bada pothole hai.'*  
-> *JanVoice instantly categorizes the issue under Road Maintenance, extracts location context, and prepares an official complaint draft ready for municipal submission."*
+**🎙️ Voiceover (Option A - Hinglish):**
+> *"Architecture aur engineering ki baat karein toh JanVoice 100% reliable aur production-ready hai:*  
+> *- Ye single command: `docker compose up --build` se start ho jata hai.*  
+> *- Zero mandatory paid API keys: browser Web Speech API aur rule-based NLU par offline-first chalta hai.*  
+> *- Python FastAPI async backend, typed Pydantic models, aur SQLite WAL persistence.*  
+> *- Hamare sabhi 11 automated unit aur integration tests 100% passing hain!"*
 
----
-
-### [2:05 - 2:25] Architecture & Honest Engineering
-**What to show on screen:**  
-Quickly click through **Government Schemes** (PM Kisan checklist), **Safety & Helplines** (112 one-tap dialer and 30-min safety timer), and open the terminal showing Docker running.
-
-**Voiceover (Say this):**
-> *"Under the hood, JanVoice is built for complete reliability:*  
-> *- Starts with a single command: `docker compose up --build`.*  
-> *- Operates offline-first with zero mandatory paid API keys.*  
-> *- Uses browser-native Web Speech API and robust rule-based NLU.*  
-> *- Follows strict honesty: we never fake submitted complaints or live mandi prices."*
+**🎙️ Voiceover (Option B - English):**
+> *"Under the hood, JanVoice is engineered for absolute reliability:*  
+> *- Starts with a single command: `docker compose up --build` on port 8080.*  
+> *- Zero paid cloud API dependencies: operates offline-first using browser Web Speech API and deterministic NLU.*  
+> *- Powered by Python FastAPI, typed Pydantic schemas, and persistent SQLite in WAL mode.*  
+> *- Backed by a full test suite with 11 out of 11 passing automated unit and API tests."*
 
 ---
 
-### [2:25 - 2:45] Conclusion & Future Vision
-**What to show on screen:**  
-Open `http://localhost:8080/pitch-deck.html` Slide 10 ("The Future is Voice") or the GitHub repo page.
+### Scene 6: Closing & Vision [2:35 - 2:50]
+**On Screen:**
+- Open `http://localhost:8080/pitch-deck.html` Slide 10 ("The Future is Voice") or the GitHub repo page `github.com/mohammadsahil74808/JanVoice`.
 
-**Voiceover (Say this):**
-> *"JanVoice bridges the digital divide for rural citizens, elderly elders, small traders, and students alike.*  
-> *The entire codebase, Docker setup, and 16:9 pitch deck are open-source on GitHub.*  
+**🎙️ Voiceover (Option A - Hinglish):**
+> *"JanVoice Bharat ke har buzurg, kisan, dukandar aur aam nagrik ko digital azaadi deta hai. Agar aap bol sakte hain ya photo le sakte hain, toh aap digital India ka hissa hain.*  
+> *Pura codebase, Docker setup aur interactive 16:9 pitch deck GitHub par open-source available hai.*  
+> *Dhanyawad! Jai Hind!"*
+
+**🎙️ Voiceover (Option B - English):**
+> *"JanVoice bridges India's digital divide so that anyone who can speak or take a picture can access civic rights and daily commerce with dignity.*  
+> *The entire application, Docker deployment, and widescreen pitch deck are fully open-source on GitHub.*  
 > *Thank you, and let's empower Bharat with the power of voice!"*
 
 ---
 
-## YouTube Upload Checklist
+## 🚀 YouTube Video Submission Template
 
-1. **Title:**  
-   `JanVoice - Voice-First Everyday Assistant for Bharat | Hackathon Round 2 Demo`
-2. **Video Visibility:**  
-   Select **Unlisted** (or **Public**) so evaluators with the link can view it immediately.
-3. **Description to Paste:**
-   ```text
-   JanVoice: One Voice. Every Problem. One Bharat.
-   Built for Hackathon Round 2 (Theme: Everyday Access for All).
+When uploading your recorded demo video to YouTube, copy and paste this:
 
-   JanVoice is an accessible voice-first assistant engineered for everyday life across India, enabling citizens to speak naturally in Hindi, English, or Hinglish to handle small business accounting, civic reports, reminders, government schemes, and emergency safety without typing.
+```text
+Title:
+JanVoice: Voice-First Super Assistant for Bharat | Scaler x Wispr Flow Hackathon Round 2
 
-   GitHub Repository: https://github.com/mohammadsahil74808/JanVoice
-   One-Command Docker Setup: docker compose up --build
-   ```
-4. **Copy Link:** Copy the YouTube URL (e.g. `https://youtu.be/...`) and paste it into the hackathon submission form!
+Description:
+JanVoice — One Voice. Every Problem. One Bharat.
+Built for Scaler x Wispr Flow Hackathon Round 2 (Theme: Everyday Access for All).
+
+JanVoice is a voice-first assistant engineered for 1.4 billion citizens across all 22 Constitutional Eighth Schedule Indian languages + Hinglish. It breaks digital typing and app-hopping barriers through an accessible tactile Bharat Build-Up neobrutalism interface.
+
+Key Features Demonstrated:
+1. Dual-Portal Architecture:
+   - Standalone Nagrik Shikayat & Photo Portal (complaint.html): Live camera photo capture, automatic GPS geotagging, CPGRAMS & Municipal complaint routing, and printable official tracking Parchi ticket (#JV-2026-XXXX).
+   - JanVoice Personal Studio & Vyapar Khata (app.html): Voice-first small business ledger with instant balance calculation, daily medicine alarms, and 112 emergency SOS dialer.
+2. 22 Official Indian Languages: Real-time UI localization & speech synthesis across Hindi, Bengali, Telugu, Marathi, Tamil, Urdu, Gujarati, Kannada, Odia, Malayalam, Punjabi, Assamese, etc.
+3. Mobile Responsive Design: Touch-friendly slide-in navigation drawer with zero horizontal clipping.
+4. Zero-Key Offline Reliability: Runs via browser Web Speech API and deterministic NLU without paid API keys.
+5. Production Architecture: Python FastAPI backend, SQLite WAL mode, Docker containerization, and 11/11 passing automated tests.
+
+GitHub Repository: https://github.com/mohammadsahil74808/JanVoice
+One-Command Start: docker compose up --build
+```
