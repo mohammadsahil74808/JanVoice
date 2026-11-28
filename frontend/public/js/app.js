@@ -1,0 +1,587 @@
+/**
+ * JanVoice Assistant Studio Main Application Logic
+ * Integrates VoiceEngine, ClientNLU, Local Persistence & All 8 Modules
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  // -------------------------------------------------------------
+  // 1. State & Storage Defaults
+  // -------------------------------------------------------------
+  const state = {
+    currentTab: 'studio',
+    pendingAction: null,
+    speechRate: parseFloat(localStorage.getItem('janvoice_speech_rate') || '1.0'),
+    reminders: JSON.parse(localStorage.getItem('janvoice_reminders') || 'null') || [
+      { id: 1, task: 'Bijli ka bill bharna', time: 'Kal subah 9:00 baje', done: false, timestamp: new Date(Date.now() + 86400000).toISOString() },
+      { id: 2, task: 'Doctor appointment files pack karna', time: 'Parso dopahar 1:00 baje', done: false, timestamp: new Date(Date.now() + 172800000).toISOString() }
+    ],
+    customers: JSON.parse(localStorage.getItem('janvoice_customers') || 'null') || [
+      { id: 1, name: 'Sharma ji', udhaar: 450, lastPayment: '₹200 (Yesterday)' },
+      { id: 2, name: 'Verma ji', udhaar: 0, lastPayment: '₹500 (2 days ago)' },
+      { id: 3, name: 'Gupta ji', udhaar: 1200, lastPayment: '₹0' }
+    ],
+    ledger: JSON.parse(localStorage.getItem('janvoice_ledger') || 'null') || [
+      { id: 1, customer: 'Sharma ji', amount: 450, type: 'udhaar', date: '28 Nov 2026' },
+      { id: 2, customer: 'General Sale', amount: 5200, type: 'sale', date: '28 Nov 2026' }
+    ],
+    civicDrafts: JSON.parse(localStorage.getItem('janvoice_civic') || 'null') || [
+      { id: 1, category: 'Road Pothole', location: 'Sector 14 Market Road', status: 'Draft only. Not submitted', date: '28 Nov 2026' },
+      { id: 2, category: 'Garbage Waste', location: 'Near Community Park Gate 2', status: 'Draft only. Not submitted', date: '27 Nov 2026' }
+    ],
+    history: JSON.parse(localStorage.getItem('janvoice_history') || 'null') || [
+      { id: 1, role: 'user', text: 'Kal subah mujhe electricity bill bharne ka reminder de dena', time: '21:15' },
+      { id: 2, role: 'assistant', text: 'Kal subah 9 baje, bijli ka bill bharna. Save kar diya gaya hai.', time: '21:15' }
+    ]
+  };
+
+  function saveStorage() {
+    localStorage.setItem('janvoice_reminders', JSON.stringify(state.reminders));
+    localStorage.setItem('janvoice_customers', JSON.stringify(state.customers));
+    localStorage.setItem('janvoice_ledger', JSON.stringify(state.ledger));
+    localStorage.setItem('janvoice_civic', JSON.stringify(state.civicDrafts));
+    localStorage.setItem('janvoice_history', JSON.stringify(state.history));
+  }
+
+  // -------------------------------------------------------------
+  // 2. DOM Elements
+  // -------------------------------------------------------------
+  const micOrb = document.getElementById('micOrb');
+  const transcriptInput = document.getElementById('transcriptInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const parchiContainer = document.getElementById('parchiContainer');
+  const feedStatus = document.getElementById('feedStatus');
+  const navItems = document.querySelectorAll('.app-nav-item');
+  const viewHeading = document.getElementById('viewHeading');
+  const languageSelect = document.getElementById('languageSelect');
+  const loadDemoBtn = document.getElementById('loadDemoBtn');
+
+  // -------------------------------------------------------------
+  // 3. Voice Engine & NLU Initialization
+  // -------------------------------------------------------------
+  const nlu = new JanVoiceNLU();
+  const voiceEngine = new JanVoiceEngine({
+    langMode: languageSelect.value,
+    speechRate: state.speechRate,
+    onStateChange: (st) => {
+      micOrb.className = `mic-orb ${st}`;
+      if (st === 'listening') {
+        feedStatus.textContent = 'Listening to your speech... (Bolna shuru karein)';
+        feedStatus.style.color = 'var(--sindoor)';
+      } else if (st === 'processing') {
+        feedStatus.textContent = 'Understanding what you said...';
+        feedStatus.style.color = 'var(--blue)';
+      } else if (st === 'speaking') {
+        feedStatus.textContent = 'Speaking reply aloud...';
+        feedStatus.style.color = 'var(--mint)';
+      } else if (st === 'idle') {
+        feedStatus.style.color = 'var(--mute)';
+      }
+    },
+    onInterimTranscript: (interim) => {
+      transcriptInput.value = interim;
+    },
+    onFinalTranscript: (finalText) => {
+      transcriptInput.value = finalText;
+      handleVoiceCommand(finalText);
+    },
+    onError: (err) => {
+      feedStatus.textContent = `Mic status: ${err}. You can type anytime below!`;
+      feedStatus.style.color = 'var(--sindoor)';
+      micOrb.className = 'mic-orb';
+    }
+  });
+
+  // Toggle Mic
+  micOrb.addEventListener('click', () => {
+    if (voiceEngine.state === 'listening') {
+      voiceEngine.stopListening();
+    } else {
+      voiceEngine.startListening();
+    }
+  });
+
+  // Send Button / Enter key for Typed Input
+  function submitText() {
+    const text = transcriptInput.value.trim();
+    if (!text) return;
+    handleVoiceCommand(text);
+    transcriptInput.value = '';
+  }
+
+  sendBtn.addEventListener('click', submitText);
+  transcriptInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') submitText();
+  });
+
+  // -------------------------------------------------------------
+  // 4. Command Handling & Parchi Slip Presentation
+  // -------------------------------------------------------------
+  function handleVoiceCommand(rawText) {
+    // Log to history
+    state.history.unshift({
+      id: Date.now(),
+      role: 'user',
+      text: rawText,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    });
+    saveStorage();
+    renderHistory();
+
+    // Process through NLU
+    const result = nlu.process(rawText);
+    state.pendingAction = result;
+
+    // Display Parchi Slip
+    renderParchi(result.parchi, result.intent);
+
+    // Speak Verbal Response
+    voiceEngine.speak(result.speechText);
+
+    // If health emergency, immediately switch to safety tab
+    if (result.intent === 'health_emergency') {
+      switchTab('safety');
+    }
+  }
+
+  function renderParchi(parchi, intent) {
+    if (!parchi) return;
+    parchiContainer.style.display = 'block';
+    parchiContainer.innerHTML = `
+      <div class="parchi" style="border: 2.5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);">
+        <div class="parchi-header">
+          <span class="parchi-title">${parchi.title}</span>
+          <span class="parchi-badge ${parchi.badgeClass || 'badge-saved'}">${parchi.badge}</span>
+        </div>
+        <div class="parchi-section">
+          <label>You Said (Aapne Kaha):</label>
+          <p style="font-family: var(--it); font-style: italic; font-size: 18px;">"${parchi.youSaid}"</p>
+        </div>
+        <div class="parchi-section">
+          <label>We Understood (JanVoice ne samjha):</label>
+          <p style="color: var(--blue); font-weight: 600;">${parchi.understood}</p>
+        </div>
+        <div class="parchi-section">
+          <label>Will Happen (Yeh karyawahi hogi):</label>
+          <p style="color: var(--ink2);">${parchi.willHappen}</p>
+        </div>
+        <div class="parchi-actions">
+          <button id="parchiConfirmBtn" class="btn btn-blue sm">Haan (Save &amp; Confirm)</button>
+          <button id="parchiCancelBtn" class="btn btn-line sm">Radd (Cancel)</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('parchiConfirmBtn').addEventListener('click', () => {
+      executePendingAction();
+    });
+
+    document.getElementById('parchiCancelBtn').addEventListener('click', () => {
+      parchiContainer.style.display = 'none';
+      state.pendingAction = null;
+      voiceEngine.speak('Karyawahi radd kar di gayi hai.');
+    });
+  }
+
+  function executePendingAction() {
+    if (!state.pendingAction) return;
+    const { intent, parchi } = state.pendingAction;
+
+    if (intent === 'create_reminder' && parchi.slots) {
+      state.reminders.unshift({
+        id: Date.now(),
+        task: parchi.slots.task,
+        time: parchi.slots.time,
+        done: false,
+        timestamp: parchi.slots.timestamp
+      });
+      saveStorage();
+      renderReminders();
+      switchTab('tasks');
+      voiceEngine.speak('Reminder kamyabi se save kar liya gaya hai.');
+    } else if (intent === 'business_udhaar' && parchi.slots) {
+      let cust = state.customers.find(c => c.name.toLowerCase() === parchi.slots.customer.toLowerCase());
+      if (cust) {
+        cust.udhaar += parchi.slots.amount;
+      } else {
+        state.customers.push({ id: Date.now(), name: parchi.slots.customer, udhaar: parchi.slots.amount, lastPayment: '₹0' });
+      }
+      state.ledger.unshift({ id: Date.now(), customer: parchi.slots.customer, amount: parchi.slots.amount, type: 'udhaar', date: 'Today' });
+      saveStorage();
+      renderBusiness();
+      switchTab('business');
+      voiceEngine.speak(`${parchi.slots.customer} ka udhaar khata update ho gaya hai.`);
+    } else if (intent === 'business_sale' && parchi.slots) {
+      state.ledger.unshift({ id: Date.now(), customer: 'Cash Sale', amount: parchi.slots.amount, type: 'sale', date: 'Today' });
+      saveStorage();
+      renderBusiness();
+      switchTab('business');
+      voiceEngine.speak('Aaj ki bikri ledger me darj ho gayi hai.');
+    } else if (intent === 'civic_complaint' && parchi.slots) {
+      state.civicDrafts.unshift({
+        id: Date.now(),
+        category: parchi.slots.category,
+        location: parchi.slots.location,
+        status: 'Draft only. Not submitted',
+        date: 'Today'
+      });
+      saveStorage();
+      renderCivic();
+      switchTab('civic');
+      voiceEngine.speak('Nagrik shikayat ka draft taiyaar ho gaya hai.');
+    }
+
+    parchiContainer.style.display = 'none';
+    state.pendingAction = null;
+  }
+
+  // -------------------------------------------------------------
+  // 5. Tab Switching
+  // -------------------------------------------------------------
+  function switchTab(tabId) {
+    state.currentTab = tabId;
+    navItems.forEach(item => {
+      item.classList.toggle('active', item.dataset.tab === tabId);
+    });
+
+    document.querySelectorAll('.view-panel').forEach(panel => {
+      panel.style.display = panel.id === `view-${tabId}` ? 'block' : 'none';
+    });
+
+    // Update Heading
+    const titles = {
+      studio: 'Voice Assistant Studio',
+      tasks: 'Everyday Tasks & Reminders',
+      business: 'Small Business Khata (Ledger)',
+      civic: 'Civic Grievance Drafts',
+      schemes: 'Verified Welfare Schemes',
+      education: 'Education & Quiz',
+      healthcare: 'Healthcare Information & Compass',
+      agri: 'Agriculture & Crop Calendars',
+      safety: 'Emergency Helplines & Safety',
+      history: 'Conversation Activity Log',
+      settings: 'Settings, Privacy & Data'
+    };
+    viewHeading.textContent = titles[tabId] || 'Voice Assistant Studio';
+  }
+
+  navItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchTab(item.dataset.tab);
+    });
+  });
+
+  // Example Suggestion Chips
+  document.querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const text = btn.dataset.say;
+      transcriptInput.value = text;
+      handleVoiceCommand(text);
+    });
+  });
+
+  // -------------------------------------------------------------
+  // 6. Module Views Rendering
+  // -------------------------------------------------------------
+
+  // Tasks & Reminders
+  function renderReminders() {
+    const list = document.getElementById('remindersList');
+    if (!list) return;
+    list.innerHTML = state.reminders.map(r => `
+      <div class="panel-card" style="border-left: 6px solid var(--blue);">
+        <div style="display: flex; justify-content: space-between; align-items: start;">
+          <h4 style="text-decoration: ${r.done ? 'line-through' : 'none'};">${r.task}</h4>
+          <span class="badge-pill" style="background: ${r.done ? 'var(--line)' : 'var(--mint)'};">${r.done ? 'DONE' : 'PENDING'}</span>
+        </div>
+        <p style="color: var(--ink2); font-size: 14.5px;">⏰ ${r.time}</p>
+        <div style="display: flex; gap: 8px; margin-top: auto;">
+          <button class="btn btn-line xs" onclick="toggleReminder(${r.id})">${r.done ? 'Undo' : 'Mark Done'}</button>
+          <button class="btn btn-lav xs" onclick="triggerAlarm('${r.task}')">Test Alarm</button>
+          <button class="btn btn-line xs" style="color: var(--sindoor);" onclick="deleteReminder(${r.id})">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  window.toggleReminder = (id) => {
+    const r = state.reminders.find(item => item.id === id);
+    if (r) {
+      r.done = !r.done;
+      saveStorage();
+      renderReminders();
+    }
+  };
+
+  window.deleteReminder = (id) => {
+    state.reminders = state.reminders.filter(item => item.id !== id);
+    saveStorage();
+    renderReminders();
+  };
+
+  window.triggerAlarm = (task) => {
+    voiceEngine.speak(`Yaad dilaana: ${task}`);
+    alert(`⏰ JANVOICE ALARM: ${task}`);
+  };
+
+  document.getElementById('speakScheduleBtn').addEventListener('click', () => {
+    const pending = state.reminders.filter(r => !r.done);
+    if (pending.length === 0) {
+      voiceEngine.speak('Aaj aapka koi pending task nahi hai.');
+    } else {
+      const text = `Aaj ke mukhya tasks hain: ` + pending.map(r => `${r.task}, ${r.time}`).join('; aur ');
+      voiceEngine.speak(text);
+    }
+  });
+
+  // Business Khata
+  function renderBusiness() {
+    let sales = 0;
+    let udhaar = 0;
+    state.ledger.forEach(entry => {
+      if (entry.type === 'sale') sales += entry.amount;
+    });
+    state.customers.forEach(cust => {
+      udhaar += cust.udhaar;
+    });
+
+    document.getElementById('totalSales').textContent = `₹${sales.toLocaleString()}`;
+    document.getElementById('totalUdhaar').textContent = `₹${udhaar.toLocaleString()}`;
+    document.getElementById('activeCustomers').textContent = state.customers.length;
+
+    const tbody = document.getElementById('customersTableBody');
+    if (!tbody) return;
+    tbody.innerHTML = state.customers.map(c => `
+      <tr>
+        <td style="font-weight: 700;">${c.name}</td>
+        <td style="color: var(--sindoor); font-weight: 700;">₹${c.udhaar.toLocaleString()}</td>
+        <td style="color: var(--mute);">${c.lastPayment}</td>
+        <td><span class="badge-pill" style="background: ${c.udhaar > 0 ? 'var(--lav)' : 'var(--mint)'};">${c.udhaar > 0 ? 'Pending' : 'Clear'}</span></td>
+        <td>
+          <button class="btn btn-line xs" onclick="payCustomer(${c.id})">Received ₹200</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  window.payCustomer = (id) => {
+    const cust = state.customers.find(c => c.id === id);
+    if (cust && cust.udhaar > 0) {
+      const amt = Math.min(200, cust.udhaar);
+      cust.udhaar -= amt;
+      cust.lastPayment = `₹${amt} (Just now)`;
+      state.ledger.unshift({ id: Date.now(), customer: cust.name, amount: amt, type: 'payment', date: 'Today' });
+      saveStorage();
+      renderBusiness();
+      voiceEngine.speak(`${cust.name} se ${amt} rupaye jama kar liye gaye hain. Baaki hisaab ab ${cust.udhaar} rupaye hai.`);
+    }
+  };
+
+  document.getElementById('undoLedgerBtn').addEventListener('click', () => {
+    if (state.ledger.length > 0) {
+      state.ledger.shift();
+      saveStorage();
+      renderBusiness();
+      voiceEngine.speak('Aakhiri ledger entry hata di gayi hai.');
+    }
+  });
+
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    let csv = 'Customer,Amount,Type,Date\n';
+    state.ledger.forEach(e => {
+      csv += `"${e.customer}",${e.amount},"${e.type}","${e.date}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `JanVoice_Vyapar_Khata_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  });
+
+  // Civic Complaints
+  function renderCivic() {
+    const list = document.getElementById('civicList');
+    if (!list) return;
+    list.innerHTML = state.civicDrafts.map(c => `
+      <div class="parchi" style="box-shadow: var(--shadow-sm);">
+        <div class="parchi-header">
+          <span class="parchi-title">${c.category}</span>
+          <span class="parchi-badge badge-draft">Draft only. Not submitted</span>
+        </div>
+        <p style="font-size: 15px; color: var(--ink2); margin-top: 8px;"><b>Location:</b> ${c.location}</p>
+        <p style="font-size: 13px; color: var(--mute);">Created on: ${c.date}</p>
+        <div class="parchi-actions" style="margin-top: 14px;">
+          <button class="btn btn-blue xs" onclick="copyDraft('${c.category} at ${c.location}')">Copy Official Draft</button>
+          <a href="https://pgportal.gov.in" target="_blank" rel="noopener" class="btn btn-line xs">Open CPGRAMS Portal &rarr;</a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  window.copyDraft = (text) => {
+    navigator.clipboard.writeText(`Respected Municipal Officer, I wish to register a formal grievance regarding: ${text}. Kindly take prompt action. - Via JanVoice Verified Draft`);
+    alert('Bilingual grievance draft copied to clipboard!');
+  };
+
+  // Government Schemes
+  function renderSchemes() {
+    const list = document.getElementById('schemesList');
+    if (!list) return;
+    const schemes = [
+      {
+        title: 'PM-Kisan Samman Nidhi',
+        tag: 'Agriculture & Welfare',
+        benefit: '₹6,000 per year directly into bank accounts for landholding farmers.',
+        docs: 'Aadhaar Card, Land Revenue Records (Khatauni), Bank Passbook.',
+        link: 'https://pmkisan.gov.in'
+      },
+      {
+        title: 'Ayushman Bharat (PM-JAY)',
+        tag: 'Healthcare Coverage',
+        benefit: 'Cashless hospital treatment up to ₹5 Lakhs per family per year.',
+        docs: 'Ration card, Aadhaar card, SECC eligibility verification.',
+        link: 'https://pmjay.gov.in'
+      },
+      {
+        title: 'PM Awas Yojana (PMAY)',
+        tag: 'Housing Assistance',
+        benefit: 'Financial assistance for construction of pucca house with basic amenities.',
+        docs: 'Income certificate, BPL certificate, Aadhaar number.',
+        link: 'https://pmaymis.gov.in'
+      },
+      {
+        title: 'Atal Pension Yojana',
+        tag: 'Elderly Social Security',
+        benefit: 'Guaranteed monthly pension of ₹1,000 to ₹5,000 after age 60.',
+        docs: 'Bank account number, mobile number, Aadhaar.',
+        link: 'https://npscra.nsdl.co.in'
+      }
+    ];
+
+    list.innerHTML = schemes.map(s => `
+      <div class="panel-card">
+        <span class="mono" style="color: var(--blue);">${s.tag}</span>
+        <h4>${s.title}</h4>
+        <p style="font-size: 14.5px; color: var(--ink2);"><b>Benefit:</b> ${s.benefit}</p>
+        <p style="font-size: 14px; color: var(--mute);"><b>Documents:</b> ${s.docs}</p>
+        <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
+          <span class="ph">Verified Official</span>
+          <a href="${s.link}" target="_blank" rel="noopener" class="btn btn-line xs">Official Portal &rarr;</a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Conversation History
+  function renderHistory() {
+    const list = document.getElementById('historyLogList');
+    if (!list) return;
+    list.innerHTML = state.history.map(h => `
+      <div style="border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 18px; background: #fff; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <span class="mono" style="color: ${h.role === 'user' ? 'var(--blue)' : 'var(--green)'};">${h.role === 'user' ? '👤 YOU SAID' : '🤖 JANVOICE'}</span>
+          <p style="margin-top: 4px; font-weight: 500; font-size: 15.5px;">${h.text}</p>
+        </div>
+        <span style="font-family: var(--mono); font-size: 11px; color: var(--mute);">${h.time}</span>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+    state.history = [];
+    saveStorage();
+    renderHistory();
+  });
+
+  // Settings
+  const slider = document.getElementById('speechRateSlider');
+  const rateLabel = document.getElementById('rateLabel');
+  slider.value = state.speechRate;
+  rateLabel.textContent = `Speed: ${state.speechRate}x`;
+  slider.addEventListener('input', () => {
+    state.speechRate = parseFloat(slider.value);
+    rateLabel.textContent = `Speed: ${state.speechRate}x`;
+    voiceEngine.speechRate = state.speechRate;
+    localStorage.setItem('janvoice_speech_rate', state.speechRate);
+  });
+
+  document.getElementById('exportAllDataBtn').addEventListener('click', () => {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+    const dlAnchorElem = document.createElement('a');
+    dlAnchorElem.setAttribute("href", dataStr);
+    dlAnchorElem.setAttribute("download", `JanVoice_Full_Data_${new Date().toISOString().slice(0,10)}.json`);
+    dlAnchorElem.click();
+  });
+
+  document.getElementById('deleteAllDataBtn').addEventListener('click', () => {
+    if (confirm('Are you sure you want to clear all local JanVoice data?')) {
+      localStorage.clear();
+      location.reload();
+    }
+  });
+
+  // Language Select
+  languageSelect.addEventListener('change', () => {
+    voiceEngine.setLangMode(languageSelect.value);
+  });
+
+  // Demo Data Reset
+  loadDemoBtn.addEventListener('click', () => {
+    localStorage.clear();
+    location.reload();
+  });
+
+  // Quiz Options Event
+  document.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const isCorrect = opt.dataset.correct === 'true';
+      const res = document.getElementById('quizResult');
+      if (isCorrect) {
+        res.textContent = '🎉 Sahi Jawab! Paudhe oxygen gas chhodte hain.';
+        res.style.color = 'var(--green)';
+        voiceEngine.speak('Sahi jawab! Paudhe oxygen gas chhodte hain.');
+      } else {
+        res.textContent = '❌ Galat jawab. Sahi uttar hai: B) Oxygen.';
+        res.style.color = 'var(--sindoor)';
+        voiceEngine.speak('Galat uttar. Sahi uttar hai Oxygen.');
+      }
+    });
+  });
+
+  // Safety Timer
+  let timerInterval = null;
+  let remainingSec = 1800; // 30 min
+  const timerBtn = document.getElementById('startTimerBtn');
+  const timerDisplay = document.getElementById('timerDisplay');
+  timerBtn.addEventListener('click', () => {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerBtn.textContent = 'Start 30-Min Timer';
+      return;
+    }
+    remainingSec = 1800;
+    timerBtn.textContent = 'Stop Timer';
+    timerInterval = setInterval(() => {
+      remainingSec--;
+      const m = Math.floor(remainingSec / 60);
+      const s = remainingSec % 60;
+      timerDisplay.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+      if (remainingSec <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        alert('🚨 JANVOICE SAFETY ALERT: Aap theek hain? Please confirm.');
+        voiceEngine.speak('Safety check-in: Aap theek hain? Kripya confirm karein.');
+      }
+    }, 1000);
+    voiceEngine.speak('30 minute ka safety check-in timer shuru kar diya hai.');
+  });
+
+  // Initial renders
+  renderReminders();
+  renderBusiness();
+  renderCivic();
+  renderSchemes();
+  renderHistory();
+});

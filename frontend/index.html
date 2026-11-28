@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JanVoice | One Voice. Every Problem. One Bharat.</title>
+  <meta name="description" content="JanVoice is a voice-first assistant for everyday life in India. Speak in Hindi, English or Hinglish to manage tasks, shop ledgers, civic issues, government schemes, and safety.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230041CA'/%3E%3Cpath d='M26 20h12v14H26zM22 34h20v4H22zM30 38h4v8h-4z' fill='%23FFFFEB'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: DM Sans, DM Serif Display, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="public/css/theme.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-in">
+      <a href="#top" class="lockup" aria-label="JanVoice Home">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" fill="#0041CA" stroke="#1A1A1A" stroke-width="2"/>
+          <path d="M14 6v12M10 10v4M18 10v4M6 14v0M22 14v0" stroke="#FFFFEB" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>JanVoice</span>
+        <span class="badge-tag">Bharat Build-Up</span>
+      </a>
+
+      <nav class="chap" aria-label="Page Sections">
+        <a href="#problem">The Problem</a>
+        <a href="#duel">Voice Duel</a>
+        <a href="#modules">8 Modules</a>
+        <a href="#honesty">The Parchi</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-act">
+        <button id="themeToggle" class="btn btn-line xs" title="Toggle theme">🌓 Theme</button>
+        <a href="app.html" class="btn btn-blue sm">Open Voice Studio <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="wrap h-copy">
+        <div class="wf-badge">
+          <span>✨ Hackathon Round 2 Build Baseline</span>
+          <span class="ph">Theme: Everyday Access for All</span>
+        </div>
+
+        <h1>One Voice. <em>Every Problem.</em><br>One Bharat.</h1>
+        <p class="lede">
+          Digital services in India are rich but hard to reach. JanVoice turns spoken Hindi, English, and Hinglish into immediate actions &mdash; shop bookkeeping, daily reminders, civic complaints, and verified government guidance without the typing barrier.
+        </p>
+
+        <div class="ctas">
+          <a href="app.html" class="btn btn-blue">Launch Voice Assistant Studio <span class="arr">&rarr;</span></a>
+          <button id="heroMicBtn" class="btn btn-lav">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+            <span>Try Instant Voice In-Browser</span>
+          </button>
+        </div>
+
+        <!-- Voice Pill Active Mockup -->
+        <div class="h-pill" id="heroPill">
+          <div class="wv">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="hp-meta">
+            <b>"Sharma ji ka 450 udhaar likh do"</b>
+            <small>Hinglish Voice &bull; Auto-Extracted</small>
+          </div>
+          <span class="go">Speaks Back &rarr;</span>
+        </div>
+
+        <div id="heroSpeechOutput" style="margin-top: 18px; min-height: 24px; font-weight: 600; color: var(--blue);"></div>
+      </div>
+    </section>
+
+    <!-- Marquee Ribbon -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-content">
+        <span class="marquee-chip"><i class="dot"></i> "Kal subah bijli ka bill bharne ka reminder de dena"</span>
+        <span class="marquee-chip"><i class="dot"></i> "Mere area mein road par bada pothole hai"</span>
+        <span class="marquee-chip"><i class="dot"></i> "Sharma ji ka 450 rupaye udhaar likh do"</span>
+        <span class="marquee-chip"><i class="dot"></i> "Kisan samman nidhi ke documents kya hain?"</span>
+        <span class="marquee-chip"><i class="dot"></i> "Emergency helpline 112 par call lagao"</span>
+        <span class="marquee-chip"><i class="dot"></i> "Photosynthesis ka aasan matlab samjhao"</span>
+        <span class="marquee-chip"><i class="dot"></i> "Gehu ki buwai kab karni chahiye?"</span>
+        <span class="marquee-chip"><i class="dot"></i> "Aaj ki bikri 5200 rupaye darj karo"</span>
+        <!-- Duplicated for smooth loop -->
+        <span class="marquee-chip"><i class="dot"></i> "Kal subah bijli ka bill bharne ka reminder de dena"</span>
+        <span class="marquee-chip"><i class="dot"></i> "Mere area mein road par bada pothole hai"</span>
+        <span class="marquee-chip"><i class="dot"></i> "Sharma ji ka 450 rupaye udhaar likh do"</span>
+      </div>
+    </div>
+
+    <!-- Facts Strip -->
+    <section class="facts">
+      <div class="wrap facts-in">
+        <div>
+          <span class="mono">Core Scope</span>
+          <b>8 Modules</b>
+          <p>Civic, Everyday, Business, Govt, Edu, Health, Agri, Safety.</p>
+        </div>
+        <div>
+          <span class="mono">Language In</span>
+          <b>Hindi &bull; Hinglish &bull; English</b>
+          <p>Natural mixed-code recognition with Devanagari & Latin script.</p>
+        </div>
+        <div>
+          <span class="mono">Trust & Honesty</span>
+          <b>100% Verifiable</b>
+          <p>Never claims a complaint was filed or prices live unless verified.</p>
+        </div>
+        <div>
+          <span class="mono">Zero Keys</span>
+          <b>1-Command Start</b>
+          <p>Works completely out-of-the-box via Docker Compose on port 8080.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Problem Section -->
+    <section class="sec" id="problem">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mono">01 / The Reality</span>
+          <h2>The barrier is not the service.<br><em>It is the typing interface.</em></h2>
+          <p>
+            India has over a billion mobile phone owners, yet millions are shut out of digital welfare, bookkeeping, and municipal grievance channels because interfaces demand precise keyboard typing in English.
+          </p>
+        </div>
+
+        <div class="facts-in" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+          <div style="border: 2px solid var(--ink); border-radius: 18px; padding: 24px; background: #fff; box-shadow: var(--shadow-sm);">
+            <span class="mono" style="color: var(--blue);">Barrier 01</span>
+            <b style="font-size: 20px; margin-top: 8px;">Complex Forms & Captchas</b>
+            <p style="margin-top: 6px;">Multi-page web portals with dropdowns and dense bureaucratic terminology exclude elders and first-generation digital citizens.</p>
+          </div>
+          <div style="border: 2px solid var(--ink); border-radius: 18px; padding: 24px; background: #fff; box-shadow: var(--shadow-sm);">
+            <span class="mono" style="color: var(--orange);">Barrier 02</span>
+            <b style="font-size: 20px; margin-top: 8px;">Typing Fatigue in Regional Scripts</b>
+            <p style="margin-top: 6px;">Typing in Devanagari or code-mixed Hinglish on small virtual keyboards is slow and frustrating. Speaking is effortless.</p>
+          </div>
+          <div style="border: 2px solid var(--ink); border-radius: 18px; padding: 24px; background: #fff; box-shadow: var(--shadow-sm);">
+            <span class="mono" style="color: var(--green);">Barrier 03</span>
+            <b style="font-size: 20px; margin-top: 8px;">Fragmented Silos</b>
+            <p style="margin-top: 6px;">Shop ledgers, civic issues, crop advisories, and school quizzes live across 25 different apps that users struggle to discover.</p>
+          </div>
+          <div style="border: 2px solid var(--ink); border-radius: 18px; padding: 24px; background: #fff; box-shadow: var(--shadow-sm);">
+            <span class="mono" style="color: var(--sindoor);">Barrier 04</span>
+            <b style="font-size: 20px; margin-top: 8px;">Unchecked Fake Information</b>
+            <p style="margin-top: 6px;">Citizens often rely on forwarded messages. JanVoice provides curated, official source links with 'last-reviewed' verification dates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Duel: Typing vs JanVoice -->
+    <section class="sec" id="duel" style="background: var(--cream2); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mono">02 / Voice Duel</span>
+          <h2>Typing a Form vs. <em>Speaking in JanVoice</em></h2>
+          <p>Watch how a 2-minute frustrating typing workflow collapses into a single 4-second natural voice utterance.</p>
+        </div>
+
+        <div class="dl-grid">
+          <!-- Standard Typing Window -->
+          <div class="dl-win">
+            <div class="dl-bar">
+              <div class="dl-dots"><i></i><i></i><i></i></div>
+              <span class="dl-title">Standard Typing (Mobile Form)</span>
+              <span class="dl-meta">45 WPM &bull; Slow</span>
+            </div>
+            <div class="dl-tx" id="typingMock">
+              <span class="dn">K... ka... kal subah bijli ka bill... [Typo: bjl] [Delete] ...</span>
+              <span class="cur"></span>
+            </div>
+            <div class="dl-flow">
+              <span class="dl-pill">⌨️ Frustrating Keyboard Entry</span>
+              <span class="dl-spd"><b>120s</b><small>Time Taken</small></span>
+            </div>
+          </div>
+
+          <!-- JanVoice Voice Flow -->
+          <div class="dl-win fl">
+            <div class="dl-bar">
+              <div class="dl-dots"><i></i><i></i><i></i></div>
+              <span class="dl-title">JanVoice Natural Hinglish Loop</span>
+              <span class="dl-meta" style="color: var(--mint);">155 WPM &bull; Instant</span>
+            </div>
+            <div class="dl-tx">
+              <span class="dn" style="color: #fff;">"Kal subah mujhe electricity bill bharne ka reminder de dena."</span>
+              <div style="margin-top: 14px; background: rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; font-size: 15px; color: var(--lav);">
+                ✨ <b>Instant Parchi Generated:</b><br>
+                Task: Bijli ka bill bharna &bull; Due: Kal 09:00 AM &bull; Status: Confirmed &amp; Saved
+              </div>
+            </div>
+            <div class="dl-flow">
+              <span class="dl-pill" style="background: var(--lav);">🎙️ Spoken in 3 seconds</span>
+              <span class="dl-spd" style="color: var(--orange);"><b>1.2s</b><small>Processing Time</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Modules Showcase -->
+    <section class="sec" id="modules">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mono">03 / Complete Architecture</span>
+          <h2>Eight Modules. <em>One Accessible Interface.</em></h2>
+          <p>Every single module is fully discoverable and operable by voice. Select any card below to preview the utterance and action outcome.</p>
+        </div>
+
+        <div class="trk">
+          <!-- Module List Tabs -->
+          <div class="trk-list" role="tablist">
+            <div class="trk-tab on" data-mod="0" role="tab" tabindex="0">
+              <span class="n">01</span>
+              <b>Civic Services</b>
+              <span class="badge" style="background: var(--orange);">Draft Ready</span>
+            </div>
+            <div class="trk-tab" data-mod="1" role="tab" tabindex="0">
+              <span class="n">02</span>
+              <b>Everyday Assistant</b>
+              <span class="badge" style="background: var(--mint); color: #02381f;">Full Engine</span>
+            </div>
+            <div class="trk-tab" data-mod="2" role="tab" tabindex="0">
+              <span class="n">03</span>
+              <b>Small Business Ledger</b>
+              <span class="badge" style="background: var(--mint); color: #02381f;">Full Engine</span>
+            </div>
+            <div class="trk-tab" data-mod="3" role="tab" tabindex="0">
+              <span class="n">04</span>
+              <b>Government Schemes</b>
+              <span class="badge" style="background: var(--pink);">Curated Cards</span>
+            </div>
+            <div class="trk-tab" data-mod="4" role="tab" tabindex="0">
+              <span class="n">05</span>
+              <b>Education & Learning</b>
+              <span class="badge" style="background: var(--lav);">Voice Quiz</span>
+            </div>
+            <div class="trk-tab" data-mod="5" role="tab" tabindex="0">
+              <span class="n">06</span>
+              <b>Healthcare Access</b>
+              <span class="badge" style="background: var(--pink);">Safety Gated</span>
+            </div>
+            <div class="trk-tab" data-mod="6" role="tab" tabindex="0">
+              <span class="n">07</span>
+              <b>Agriculture & Crops</b>
+              <span class="badge" style="background: var(--cream);">Crop Calendar</span>
+            </div>
+            <div class="trk-tab" data-mod="7" role="tab" tabindex="0">
+              <span class="n">08</span>
+              <b>Emergency & Safety</b>
+              <span class="badge" style="background: var(--sindoor); color: #fff;">1-Tap Dial</span>
+            </div>
+          </div>
+
+          <!-- Module Display Stage -->
+          <div class="trk-stage" id="moduleStage">
+            <div class="trk-top">
+              <span id="modCategory">Module 01 &bull; Civic Services</span>
+              <span class="ph" id="modStatus">Round 2 Prototype Ready</span>
+            </div>
+            <h3 class="trk-h" id="modTitle">Report Potholes & Garbage Issues with GPS and Photo</h3>
+            
+            <div class="trk-say">
+              <span class="lb">Sample Spoken Utterance:</span>
+              <div class="trk-q" id="modUtterance">"Mere area mein road par bada pothole hai."</div>
+            </div>
+
+            <div style="background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 18px 22px; box-shadow: var(--shadow-sm);">
+              <span class="lb" style="font-family: var(--mono); font-size: 11px; color: var(--mute); text-transform: uppercase;">What JanVoice Does:</span>
+              <p id="modOutcome" style="font-size: 16px; margin-top: 6px; font-weight: 500;">
+                Extracts issue category, asks for missing location, generates bilingual grievance letter, and points user to official municipal channels. Never claims submitted until an official API reference is provided.
+              </p>
+            </div>
+
+            <div class="trk-actions">
+              <a href="app.html" class="btn btn-blue sm" id="modCta">Try in Voice Studio &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Parchi Concept -->
+    <section class="sec" id="honesty" style="background: #fff; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mono">04 / The Signature Motif</span>
+          <h2>The Parchi: <em>Confirmation Before Consequence</em></h2>
+          <p>In every Indian marketplace, business happens on a small paper slip &mdash; the *parchi*. JanVoice turns every spoken interaction into an open slip with transparent capability tags.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px;">
+          <!-- Example Parchi 1 -->
+          <div class="parchi">
+            <div class="parchi-header">
+              <span class="parchi-title">VYAPAR PARCHI</span>
+              <span class="parchi-badge badge-saved">Saved in this app</span>
+            </div>
+            <div class="parchi-section">
+              <label>You Said:</label>
+              <p>"Sharma ji ka 450 rupaye udhaar likh do"</p>
+            </div>
+            <div class="parchi-section">
+              <label>We Understood:</label>
+              <p>Customer: Sharma ji &bull; Amount: ₹450 &bull; Type: Credit (Udhaar)</p>
+            </div>
+            <div class="parchi-section">
+              <label>Will Happen:</label>
+              <p>Adds ₹450 to Sharma ji's balance in local SQLite database. Balance read aloud.</p>
+            </div>
+            <div class="parchi-actions">
+              <button class="btn btn-blue xs">Haan (Confirm)</button>
+              <button class="btn btn-line xs">Badlo (Edit)</button>
+            </div>
+          </div>
+
+          <!-- Example Parchi 2 -->
+          <div class="parchi">
+            <div class="parchi-header">
+              <span class="parchi-title">NAGRIK SHIKAYAT</span>
+              <span class="parchi-badge badge-draft">Draft only. Not submitted</span>
+            </div>
+            <div class="parchi-section">
+              <label>You Said:</label>
+              <p>"Sadak par bada gaddha hai, accident ho sakta hai"</p>
+            </div>
+            <div class="parchi-section">
+              <label>We Understood:</label>
+              <p>Category: Road Pothole &bull; Location: Sector 14 Main Market</p>
+            </div>
+            <div class="parchi-section">
+              <label>Will Happen:</label>
+              <p>Formats bilingual formal complaint draft with export &amp; official grievance routing.</p>
+            </div>
+            <div class="parchi-actions">
+              <button class="btn btn-blue xs">Copy Draft</button>
+              <button class="btn btn-line xs">Official Portals</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="sec" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mono">05 / Common Questions</span>
+          <h2>Frequently Asked <em>Questions</em></h2>
+          <p>Everything you need to know about JanVoice, its technology, and hackathon judging criteria.</p>
+        </div>
+
+        <div class="faqs">
+          <div class="qa">
+            <h4><span>01</span> Does this require paid API keys?</h4>
+            <p>No. JanVoice starts with zero environment keys using our built-in rule-based Hindi/English/Hinglish NLU engine and browser speech synthesis. Optional free-tier Gemini or local Ollama LLMs can be plugged in seamlessly.</p>
+          </div>
+          <div class="qa">
+            <h4><span>02</span> How does it handle Hinglish speech?</h4>
+            <p>Our speech pipeline uses Indian English (en-IN) recognition paired with a dedicated transliteration normaliser and lexicon that maps both Roman-Hindi and Devanagari numerals, amounts, and dates.</p>
+          </div>
+          <div class="qa">
+            <h4><span>03</span> What is the 'Honesty by Design' rule?</h4>
+            <p>JanVoice never claims a complaint was filed, an ambulance was dispatched, or mandi prices are live unless verified through an official API. All unintegrated services are clearly tagged as 'Draft only' or 'Not connected'.</p>
+          </div>
+          <div class="qa">
+            <h4><span>04</span> Can I test this offline?</h4>
+            <p>Yes. The entire app shell, curated cards, safety directory, and SQLite persistence are cached offline. Browser speech recognition requires a standard browser connection in Chrome/Edge, with full text fallback offline.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>JanVoice</h3>
+          <p>One Voice. Every Problem. One Bharat.<br>Built for the Scaler &times; Wispr Flow Hackathon Round 2.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="app.html">Voice Studio</a>
+            <a href="#modules">8 Modules</a>
+            <a href="#duel">Voice Duel</a>
+          </div>
+          <div class="footer-col">
+            <h4>Code &amp; Docker</h4>
+            <a href="https://github.com/sahil/janvoice" target="_blank" rel="noopener">GitHub Repository</a>
+            <a href="#faq">One-Command Run</a>
+            <a href="app.html#settings">Demo Mode</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 JanVoice &bull; Open Source MIT Licence</span>
+        <span>Built with Bharat Build-Up Design Tokens</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="public/js/voice-engine.js"></script>
+  <script src="public/js/client-nlu.js"></script>
+  <script>
+    // Module Data for Interactive Tab Selector
+    const modules = [
+      {
+        cat: 'Module 01 • Civic Services',
+        status: 'Draft Ready',
+        title: 'Report Potholes & Garbage Issues with GPS and Photo',
+        utterance: '"Mere area mein road par bada pothole hai."',
+        outcome: 'Extracts issue category, asks for missing location, generates bilingual grievance letter, and points user to official municipal channels. Never claims submitted until an official API reference is provided.'
+      },
+      {
+        cat: 'Module 02 • Everyday Assistant',
+        status: 'Full Engine',
+        title: 'Voice-Created Reminders, Notes, and Daily Schedule Readout',
+        utterance: '"Kal subah mujhe electricity bill bharne ka reminder de dena."',
+        outcome: 'Parses task and relative dates (kal subah 09:00), saves to persistent SQLite store, and provides audio/visual alert when due.'
+      },
+      {
+        cat: 'Module 03 • Small Business Ledger',
+        status: 'Full Engine',
+        title: 'Daily Khata Bookkeeping for Kirana Stores & Traders',
+        utterance: '"Sharma ji ka 450 rupaye udhaar likh do."',
+        outcome: 'Extracts customer name and amount in paise, updates customer balance, reads back total balance, supports undo and one-click CSV export.'
+      },
+      {
+        cat: 'Module 04 • Government Services',
+        status: 'Curated Cards',
+        title: 'Plain-Language Welfare Scheme Eligibility & Document Checklists',
+        utterance: '"Kisan samman nidhi yojana ke liye kaun se documents lagte hain?"',
+        outcome: 'Provides clear checklist (Aadhaar, Khatauni, Bank Passbook) with direct official portal link (pmkisan.gov.in) and last-verified date.'
+      },
+      {
+        cat: 'Module 05 • Education & Learning',
+        status: 'Voice Quiz',
+        title: 'Spoken Concept Cards & Interactive Oral Science Quizzes',
+        utterance: '"Photosynthesis aasan bhasha mein samjhao aur quiz do."',
+        outcome: 'Speaks plain Hindi/Hinglish explanation, asks 3-question multiple-choice quiz, and scores answers by voice.'
+      },
+      {
+        cat: 'Module 06 • Healthcare Access',
+        status: 'Safety Gated',
+        title: 'Medical Term Explainer, Doctor Prep & Emergency Red-Flag Detection',
+        utterance: '"Hypertension ka matlab kya hota hai?"',
+        outcome: 'Explains condition in everyday words and creates doctor visit preparation checklist. Zero dosing or diagnosis. Chest pain immediately redirects to 112.'
+      },
+      {
+        cat: 'Module 07 • Agriculture Portal',
+        status: 'Crop Calendar',
+        title: 'Seasonal Crop Sowing Calendar & Transparent Live Mandi Router',
+        utterance: '"Gehu ki buwai kab karni chahiye?"',
+        outcome: 'Provides sowing window for Rabi crops and explicitly states live mandi prices require live Agmarknet portal link.'
+      },
+      {
+        cat: 'Module 08 • Emergency & Safety',
+        status: '1-Tap Dial',
+        title: 'National Helpline Directory, 30-min Check-in & Message Drafts',
+        utterance: '"Emergency number batao aur 30 minute baad check-in lagao."',
+        outcome: 'Shows 112, 100, 108, 1091 with tap-to-call. Runs local timer and prepares consent-based emergency WhatsApp/SMS message draft.'
+      }
+    ];
+
+    // Interactive Tab Switching
+    const tabs = document.querySelectorAll('.trk-tab');
+    const modCat = document.getElementById('modCategory');
+    const modStatus = document.getElementById('modStatus');
+    const modTitle = document.getElementById('modTitle');
+    const modUtterance = document.getElementById('modUtterance');
+    const modOutcome = document.getElementById('modOutcome');
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('on'));
+        tab.classList.add('on');
+        const m = modules[idx];
+        modCat.textContent = m.cat;
+        modStatus.textContent = m.status;
+        modTitle.textContent = m.title;
+        modUtterance.textContent = m.utterance;
+        modOutcome.textContent = m.outcome;
+      });
+    });
+
+    // Theme Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const target = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', target);
+      localStorage.setItem('janvoice_theme', target);
+    });
+
+    if (localStorage.getItem('janvoice_theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+
+    // Instant Voice Test in Hero
+    const heroMic = document.getElementById('heroMicBtn');
+    const heroPill = document.getElementById('heroPill');
+    const heroOutput = document.getElementById('heroSpeechOutput');
+    const nlu = new JanVoiceNLU();
+    const voiceEngine = new JanVoiceEngine({
+      langMode: 'hinglish',
+      onStateChange: (st) => {
+        if (st === 'listening') {
+          heroOutput.textContent = 'Listening to your microphone... Bolna shuru karein!';
+          heroOutput.style.color = 'var(--sindoor)';
+        } else if (st === 'processing') {
+          heroOutput.textContent = 'Understanding intent...';
+          heroOutput.style.color = 'var(--blue)';
+        } else if (st === 'idle') {
+          // done
+        }
+      },
+      onInterimTranscript: (t) => {
+        heroOutput.textContent = `Heard: "${t}"`;
+      },
+      onFinalTranscript: (finalText) => {
+        heroOutput.textContent = `Final: "${finalText}"`;
+        const res = nlu.process(finalText);
+        heroOutput.textContent = `JanVoice: ${res.speechText}`;
+        voiceEngine.speak(res.speechText);
+      },
+      onError: (err) => {
+        heroOutput.textContent = `Voice status: ${err}. Try typing in the Voice Studio!`;
+        heroOutput.style.color = 'var(--sindoor)';
+      }
+    });
+
+    heroMic.addEventListener('click', () => {
+      voiceEngine.startListening();
+    });
+
+    heroPill.addEventListener('click', () => {
+      const sample = "Sharma ji ka 450 rupaye udhaar likh do";
+      const res = nlu.process(sample);
+      heroOutput.textContent = `Simulated: "${sample}" -> ${res.speechText}`;
+      voiceEngine.speak(res.speechText);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Environment variables
+.env
+*.env
+!.env.example
+
+# SQLite Databases & logs
+*.db
+*.db-journal
+*.sqlite3
+janvoice.db
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+venv/
+.venv/
+env/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.tmp
+*.log

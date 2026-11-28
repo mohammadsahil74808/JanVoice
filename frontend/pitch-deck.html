@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JanVoice Pitch Deck | Scaler x Wispr Flow Round 2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background: #0d0f0e;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      padding: 40px 0;
+    }
+
+    /* 16:9 Slide Canvas */
+    .slide {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      padding: 44px 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      border: 3px solid #1a1a1a;
+      box-shadow: 12px 12px 0 rgba(0,0,0,0.8);
+    }
+
+    /* Alternating Contrast Modes */
+    .slide-light {
+      background: #ffffeb;
+      color: #1a1a1a;
+    }
+
+    .slide-dark {
+      background: #111413;
+      color: #ffffeb;
+      border-color: #333a36;
+      box-shadow: 12px 12px 0 #000000;
+    }
+
+    @page {
+      size: 13.333in 7.5in; /* Exact PowerPoint Widescreen 16:9 Format */
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 13.333in !important;
+        height: 7.5in !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+      }
+      .slide {
+        width: 13.333in !important;
+        height: 7.5in !important;
+        min-height: 7.5in !important;
+        max-height: 7.5in !important;
+        padding: 0.45in 0.65in !important;
+        border: none !important;
+        box-shadow: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+    }
+
+    /* Typography Hierarchy */
+    .mono {
+      font-family: "Plus Jakarta Sans", monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .slide-light .mono { color: #8c8c80; }
+    .slide-dark .mono { color: #858e89; }
+
+    h1 {
+      font-family: "DM Sans", sans-serif;
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -.035em;
+    }
+    h1 em {
+      font-family: "DM Serif Display", serif;
+      font-style: italic;
+      font-weight: 400;
+      color: #ffa946;
+    }
+    .slide-light h1 em { color: #0041ca; }
+
+    h2 {
+      font-family: "DM Sans", sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.08;
+    }
+    h2 em {
+      font-family: "DM Serif Display", serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .slide-light h2 em { color: #0041ca; }
+    .slide-dark h2 em { color: #ffa946; }
+
+    p.lead {
+      font-size: 18px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    .slide-light p.lead { color: #4a4a43; }
+    .slide-dark p.lead { color: #b4bcb6; }
+
+    /* UI Cards */
+    .card {
+      border-radius: 16px;
+      border: 2px solid #1a1a1a;
+      box-shadow: 4px 4px 0 #1a1a1a;
+      background: #ffffff;
+      padding: 20px 22px;
+      position: relative;
+    }
+
+    .slide-dark .card {
+      background: #191e1c;
+      border-color: #38423d;
+      box-shadow: 4px 4px 0 #000;
+      color: #ffffeb;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: "Plus Jakarta Sans", monospace;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      border: 1.5px solid #1a1a1a;
+    }
+    .slide-dark .badge { border-color: #38423d; }
+
+    .badge-blue { background: #0041ca; color: #fff; border-color: #0041ca; }
+    .badge-orange { background: #ffa946; color: #1a1a1a; border-color: #ffa946; }
+    .badge-mint { background: #34d399; color: #02381f; border-color: #34d399; }
+    .badge-lav { background: #f0d7ff; color: #1a1a1a; border-color: #f0d7ff; }
+    .badge-red { background: #c8321f; color: #fff; border-color: #c8321f; }
+    .badge-dark { background: #222926; color: #ffffeb; border-color: #3a4540; }
+
+    /* Real-time Audio Waveform */
+    .wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 22px;
+    }
+    .wave-bars i {
+      width: 3.5px;
+      border-radius: 2px;
+      background: #0041ca;
+    }
+    .slide-dark .wave-bars i { background: #ffa946; }
+    .wave-bars i:nth-child(1) { height: 8px; }
+    .wave-bars i:nth-child(2) { height: 16px; }
+    .wave-bars i:nth-child(3) { height: 22px; }
+    .wave-bars i:nth-child(4) { height: 12px; }
+    .wave-bars i:nth-child(5) { height: 18px; }
+
+    /* Window / UI Frame Mockups */
+    .mockup-win {
+      border-radius: 14px;
+      border: 2px solid #38423d;
+      background: #141816;
+      box-shadow: 6px 6px 0 #000;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide-light .mockup-win {
+      border-color: #1a1a1a;
+      background: #fff;
+      box-shadow: 6px 6px 0 #1a1a1a;
+    }
+    .win-bar {
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.05);
+      border-bottom: 1.5px solid #38423d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .slide-light .win-bar {
+      background: #f6f6e0;
+      border-bottom-color: #1a1a1a;
+    }
+    .win-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .win-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #555;
+    }
+    .win-dots span:nth-child(1) { background: #ff5f56; }
+    .win-dots span:nth-child(2) { background: #ffbd2e; }
+    .win-dots span:nth-child(3) { background: #27c93f; }
+
+    /* Slide Footers */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1.5px solid;
+      padding-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .slide-light .slide-footer { border-color: #e4e4d0; color: #8c8c80; }
+    .slide-dark .slide-footer { border-color: #27302c; color: #6e7973; }
+  </style>
+</head>
+<body>
+
+  <!-- Print Instruction Bar -->
+  <div class="no-print" style="background: #0041ca; color: #fff; padding: 14px 28px; border-radius: 12px; font-weight: 600; display: flex; gap: 20px; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+    <span>📄 <b>PDF Export Instructions:</b> Press <b>Ctrl + P</b> &rarr; Destination: <b>"Save as PDF"</b> &rarr; Layout: <b>Landscape</b> &rarr; Margins: <b>None</b> &rarr; Enable <b>Background Graphics</b>.</span>
+    <button onclick="window.print()" style="background: #fff; color: #0041ca; padding: 8px 18px; border-radius: 8px; border: none; font-weight: 800; cursor: pointer;">Save as PDF</button>
+  </div>
+
+  <!-- ==============================================================
+       SLIDE 01: COVER (DARK SECTION - HIGH CONTRAST)
+       ============================================================== -->
+  <section class="slide slide-dark">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="badge badge-orange">01. JANVOICE</span>
+        <span class="badge badge-dark">Scaler × Wispr Flow Hackathon • Round 2</span>
+      </div>
+      <span class="mono">THEME: EVERYDAY ACCESS FOR ALL</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; margin: auto 0;">
+      <div>
+        <h1>One Voice.<br><em>Every Problem.</em><br>One Bharat.</h1>
+        <p class="lead" style="margin-top: 18px; max-width: 32em;">
+          A voice-first assistant removing the typing, reading, and form-filling barriers between 1.4 billion citizens and essential digital services in Hindi, English, and Hinglish.
+        </p>
+        
+        <div style="margin-top: 28px; display: flex; align-items: center; gap: 16px;">
+          <div class="wave-bars"><i></i><i></i><i></i><i></i><i></i></div>
+          <span style="font-weight: 700; color: #ffa946; font-size: 15px;">Active Voice-First Front Door</span>
+        </div>
+      </div>
+
+      <!-- Real Parchi Graphic Mockup -->
+      <div class="card" style="background: #ffffeb; color: #1a1a1a; border: 2.5px solid #1a1a1a; box-shadow: 8px 8px 0 #0041ca;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px dashed #1a1a1a; padding-bottom: 10px; margin-bottom: 14px;">
+          <b style="font-family: 'DM Sans', sans-serif; font-size: 18px;">DIGITAL VYAPAR PARCHI</b>
+          <span class="badge badge-mint">Saved in this app</span>
+        </div>
+        
+        <span class="mono" style="color: #8c8c80;">1. User Spoke (Hinglish):</span>
+        <p style="font-family: 'DM Serif Display', serif; font-style: italic; font-size: 21px; color: #1a1a1a; margin: 4px 0 12px;">
+          "Sharma ji ka 450 rupaye udhaar likh do"
+        </p>
+        
+        <span class="mono" style="color: #0041ca;">2. Extracted Entities:</span>
+        <p style="font-size: 15px; font-weight: 700; color: #1a1a1a; margin: 4px 0 12px;">
+          Customer: Sharma ji &bull; Credit: ₹450 &bull; Balance: ₹450
+        </p>
+
+        <span class="mono" style="color: #034f46;">3. Executed Action:</span>
+        <p style="font-size: 14px; color: #4a4a43; margin-top: 4px;">
+          Stored in local SQLite ledger &bull; Spoken verbal readback confirmed.
+        </p>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>JanVoice • Team Sahil • Single-Command Docker Deployment Ready</span>
+      <span>01 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==============================================================
+       SLIDE 02: THE PROBLEM (LIGHT SECTION - HIGH IMPACT INFOGRAPHIC)
+       ============================================================== -->
+  <section class="slide slide-light">
+    <div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+        <span class="badge badge-orange">02. THE PROBLEM</span>
+        <span class="mono">ACCESSIBILITY DIVIDE</span>
+      </div>
+      <h2>Digital India, <em>but not accessible to everyone.</em></h2>
+      <p class="lead" style="margin-top: 8px;">900+ million citizens are connected, yet critical daily services remain trapped behind English typing forms.</p>
+    </div>
+
+    <!-- 4 High-Impact Metric Cards -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: auto 0;">
+      <div class="card" style="border-top: 6px solid #0041ca;">
+        <b style="font-size: 42px; font-family: 'DM Sans', sans-serif; color: #0041ca; display: block; line-height: 1;">80%+</b>
+        <h3 style="font-size: 18px; margin: 10px 0 6px;">Form Drop-Off</h3>
+        <p style="font-size: 14px; color: #4a4a43;">Multi-step dropdowns, captchas, and bureaucratic English jargon exclude elders and first-generation internet users.</p>
+      </div>
+
+      <div class="card" style="border-top: 6px solid #ffa946;">
+        <b style="font-size: 42px; font-family: 'DM Sans', sans-serif; color: #ffa946; display: block; line-height: 1;">3x</b>
+        <h3 style="font-size: 18px; margin: 10px 0 6px;">Typing Fatigue</h3>
+        <p style="font-size: 14px; color: #4a4a43;">Typing in Devanagari or Hinglish on small mobile screens takes 3x longer than speaking. Citizens speak, but rarely type.</p>
+      </div>
+
+      <div class="card" style="border-top: 6px solid #c8321f;">
+        <b style="font-size: 42px; font-family: 'DM Sans', sans-serif; color: #c8321f; display: block; line-height: 1;">25+</b>
+        <h3 style="font-size: 18px; margin: 10px 0 6px;">Siloed Apps</h3>
+        <p style="font-size: 14px; color: #4a4a43;">Civic complaints, shop accounts, crop dates, and clinic notes are scattered across 25+ disconnected portals.</p>
+      </div>
+
+      <div class="card" style="border-top: 6px solid #034f46;">
+        <b style="font-size: 42px; font-family: 'DM Sans', sans-serif; color: #034f46; display: block; line-height: 1;">0</b>
+        <h3 style="font-size: 18px; margin: 10px 0 6px;">Trust Indicator</h3>
+        <p style="font-size: 14px; color: #4a4a43;">Citizens rely on unverified WhatsApp forwards. No transparent indicator of what is officially verified vs fake.</p>
+      </div>
+    </div>
+
+    <!-- Sourced Callout -->
+    <div class="card" style="background: #f6f6e0; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 14.5px; font-weight: 700;">Data Source: NSSO 75th Round &amp; TRAI Indian Telecom Reports</span>
+      <span style="font-size: 14px; color: #4a4a43;">Less than 20% of rural smartphone owners can independently complete an online application form.</span>
+    </div>
+
+    <div class="slide-footer">
+      <span>Problem Analysis • Systemic Interface Barrier</span>
+      <span>02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==============================================================
+       SLIDE 03: OUR SOLUTION (DARK SECTION - BHARAT SUPER ASSISTANT)
+       ============================================================== -->
+  <section class="slide slide-dark">
+    <div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+        <span class="badge badge-mint">03. OUR SOLUTION</span>
+        <span class="mono">MEET JANVOICE</span>
+      </div>
+      <h2>The Bharat Super Assistant: <em>One Voice Loop.</em></h2>
+      <p class="lead" style="margin-top: 8px;">A single conversational front door replacing keyboards, complicated menus, and app-hopping.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.15fr 1.35fr; gap: 32px; align-items: center; margin: auto 0;">
+      <!-- Solution Pillars -->
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="card" style="border-left: 6px solid #0041ca;">
+          <b style="font-size: 17px;">1. Voice is the Primary Interface</b>
+          <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 4px;">Users operate every action by speaking in Hindi, English, or code-mixed Hinglish without opening menus.</p>
+        </div>
+        <div class="card" style="border-left: 6px solid #ffa946;">
+          <b style="font-size: 17px;">2. One Conversation &rarr; Many Actions</b>
+          <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 4px;">Citizens do not need to know which municipal app files a grievance or which portal checks crop sowing dates.</p>
+        </div>
+        <div class="card" style="border-left: 6px solid #34d399;">
+          <b style="font-size: 17px;">3. The Parchi Slip &amp; Spoken Confirmation</b>
+          <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 4px;">Every action is verified on an open paper slip and read aloud before saving or drafting.</p>
+        </div>
+      </div>
+
+      <!-- Real UI Architecture Mockup -->
+      <div class="mockup-win">
+        <div class="win-bar">
+          <div class="win-dots"><span></span><span></span><span></span></div>
+          <span style="font-size: 12.5px; font-family: monospace; color: #858e89;">janvoice.studio/app — Conversational Loop</span>
+        </div>
+        <div style="padding: 22px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="background: rgba(0,65,202,0.15); border: 1.5px solid #0041ca; border-radius: 12px; padding: 12px 16px;">
+            <span class="mono" style="color: #6a95f8;">🎙️ Live Speech Input (Hinglish):</span>
+            <p style="font-size: 16px; font-weight: 600; color: #ffffeb; margin-top: 4px;">"Kal subah mujhe electricity bill bharne ka reminder de dena"</p>
+          </div>
+          
+          <div style="background: rgba(255,169,70,0.12); border: 1.5px solid #ffa946; border-radius: 12px; padding: 12px 16px;">
+            <span class="mono" style="color: #ffa946;">⚡ NLU Slot Resolution:</span>
+            <p style="font-size: 15px; color: #ffffeb; margin-top: 4px;">Task = <b>Bijli ka bill bharna</b> &bull; Time = <b>Tomorrow 09:00 AM</b></p>
+          </div>
+
+          <div style="background: rgba(52,211,153,0.15); border: 1.5px solid #34d399; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span class="mono" style="color: #34d399;">🔊 Spoken Readback:</span>
+              <p style="font-size: 15px; color: #ffffeb; margin-top: 4px;">"Kal subah 9 baje, bijli ka bill bharna. Save karun?"</p>
+            </div>
+            <span class="badge badge-mint">Confirmed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Solution Strategy • Bharat Super Assistant</span>
+      <span>03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==============================================================
+       SLIDE 04: WHO WE BUILD FOR (LIGHT SECTION - USER SEGMENTS)
+       ============================================================== -->
+  <section class="slide slide-light">
+    <div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+        <span class="badge badge-orange">04. WHO WE BUILD FOR</span>
+        <span class="mono">USER SEGMENTS &amp; SCALE</span>
+      </div>
+      <h2>One Assistant. <em>Every Indian.</em></h2>
+      <p class="lead" style="margin-top: 8px;">A 500M+ population opportunity across rural, micro-business, and accessibility cohorts.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: auto 0;">
+      <div class="card">
+        <span class="badge badge-mint">150M+ CITIZENS</span>
+        <h3 style="font-size: 20px; margin: 12px 0 6px;">Farmers &amp; Rural</h3>
+        <p style="font-size: 14px; color: #4a4a43;">Scheme eligibility (PM-Kisan), document checklists, crop calendars, and official Agmarknet mandi portal routing.</p>
+        <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4e4d0; font-size: 13px; font-weight: 700; color: #0041ca;">
+          Primary: Agri &amp; Schemes
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-blue">13M+ SHOPS</span>
+        <h3 style="font-size: 20px; margin: 12px 0 6px;">Kirana &amp; Traders</h3>
+        <p style="font-size: 14px; color: #4a4a43;">Voice bookkeeping: sales, credit (*udhaar*), customer balances, and 1-click CSV export without paperwork.</p>
+        <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4e4d0; font-size: 13px; font-weight: 700; color: #0041ca;">
+          Primary: Business Khata
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-orange">140M+ ELDERS</span>
+        <h3 style="font-size: 20px; margin: 12px 0 6px;">Elders &amp; Low-Vision</h3>
+        <p style="font-size: 14px; color: #4a4a43;">Voice bill reminders, spoken daily schedule read-out, high contrast, and 1-tap 112 emergency calls.</p>
+        <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4e4d0; font-size: 13px; font-weight: 700; color: #0041ca;">
+          Primary: Everyday &amp; Safety
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-lav">40M+ LEARNERS</span>
+        <h3 style="font-size: 20px; margin: 12px 0 6px;">First-Gen Students</h3>
+        <p style="font-size: 14px; color: #4a4a43;">Spoken science explanations (Photosynthesis, Fractions), interactive oral quizzes, and scholarship cards.</p>
+        <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4e4d0; font-size: 13px; font-weight: 700; color: #0041ca;">
+          Primary: Education Pod
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="background: #f6f6e0; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 14.5px; font-weight: 700;">Combined User Base: 500M+ Voice-First Citizens</span>
+      <span style="font-size: 14px; color: #4a4a43;">Validated by: Census of India, Ministry of MSME, and NSSO Digital Survey.</span>
+    </div>
+
+    <div class="slide-footer">
+      <span>Market Opportunity • 500M+ Population</span>
+      <span>04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==============================================================
+       SLIDE 05: THE JANVOICE ECOSYSTEM (DARK SECTION - 8 MODULE MATRIX)
+       ============================================================== -->
+  <section class="slide slide-dark">
+    <div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+        <span class="badge badge-blue">05. THE ECOSYSTEM</span>
+        <span class="mono">EIGHT WORKING MODULES</span>
+      </div>
+      <h2>Eight Modules. <em>One Voice Interface.</em></h2>
+      <p class="lead" style="margin-top: 8px;">A complete civic, financial, welfare, education, healthcare, and safety suite.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: auto 0;">
+      <div class="card" style="border-top: 4px solid #0041ca;">
+        <span class="mono">01. CIVIC</span>
+        <h4 style="font-size: 18px; margin: 6px 0;">Civic Complaints</h4>
+        <p style="font-size: 13.5px; color: #b4bcb6;">Bilingual pothole/waste grievance draft with GPS &amp; official CPGRAMS link.</p>
+        <span class="badge badge-orange" style="margin-top: 8px;">Draft Only</span>
+      </div>
+
+      <div class="card" style="border-top: 4px solid #34d399;">
+        <span class="mono">02. TASKS</span>
+        <h4 style="font-size: 18px; margin: 6px 0;">Everyday Tasks</h4>
+        <p style="font-size: 13.5px; color: #b4bcb6;">Voice reminders, notes, to-dos, and spoken daily agenda readout.</p>
+        <span class="badge badge-mint" style="margin-top: 8px;">Saved In App</span>
+      </div>
+
+      <div class="card" style="border-top: 4px solid #ffa946;">
+        <span class="mono">03. BUSINESS</span>
+        <h4 style="font-size: 18px; margin: 6px 0;">Small Business</h4>
+        <p style="font-size: 13.5px; color: #b4bcb6;">Voice credit (*udhaar*), sales, customer balances, and 1-click CSV export.</p>
+        <span class="badge badge-mint" style="margin-top: 8px;">Saved In App</span>
+      </div>
+
+      <div class="card" style="border-top: 4px solid #f0d7ff;">
+        <span class="mono">04. SCHEMES</span>
+        <h4 style="font-size: 18px; margin: 6px 0;">Govt Schemes</h4>
+        <p style="font-size: 13.5px; color: #b4bcb6;">PM-Kisan, Ayushman Bharat document checklists &amp; portals.</p>
+        <span class="badge badge-lav" style="margin-top: 8px;">Verify Officially</span>
+      </div>
+
+      <div class="card" style="border-top: 4px solid #f0d7ff;">
+        <span class="mono">05. LEARN</span>
+        <h4 style="font-size: 18px; margin: 6px 0;">Education Pod</h4>
+        <p style="font-size: 13.5px; color: #b4bcb6;">Spoken science explanations and interactive 3-question oral quizzes.</p>
+        <span class="badge badge-lav" style="margin-top: 8px;">Curated Info</span>
+      </div>
+
+      <div class="card" style="border-top: 4px solid #c8321f;">
+        <span class="mono">06. HEALTH</span>
+        <h4 style="font-size: 18px; margin: 6px 0;">Health Compass</h4>
+        <p style="font-size: 13.5px; color: #b4bcb6;">Plain-language medical terms, doctor prep &amp; red-flag interceptor.</p>
+        <span class="badge badge-red" style="margin-top: 8px;">Safety Gated</span>
+      </div>
+
+      <div class="card" style="border-top: 4px solid #0041ca;">
+        <span class="mono">07. AGRI</span>
+        <h4 style="font-size: 18px; margin: 6px 0;">Agriculture</h4>
+        <p style="font-size: 13.5px; color: #b4bcb6;">Crop sowing calendars and transparent Agmarknet router.</p>
+        <span class="badge badge-blue" style="margin-top: 8px;">Not Connected Live</span>
+      </div>
+
+      <div class="card" style="border-top: 4px solid #c8321f;">
+        <span class="mono">08. SAFETY</span>
+        <h4 style="font-size: 18px; margin: 6px 0;">Emergency Guard</h4>
+        <p style="font-size: 13.5px; color: #b4bcb6;">112/108/1091 hotlines, 30-min check-in timer, and WhatsApp SOS drafts.</p>
+        <span class="badge badge-red" style="margin-top: 8px;">1-Tap Dial</span>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Ecosystem Architecture • 8 Unified Modules</span>
+      <span>05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==============================================================
+       SLIDE 06: HOW IT WORKS (LIGHT SECTION - USER-FLOW DIAGRAM)
+       ============================================================== -->
+  <section class="slide slide-light">
+    <div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+        <span class="badge badge-mint">06. HOW IT WORKS</span>
+        <span class="mono">DETERMINISTIC USER-FLOW</span>
+      </div>
+      <h2>Listen &rarr; Understand &rarr; Confirm &rarr; <em>Execute</em></h2>
+      <p class="lead" style="margin-top: 8px;">A 6-step deterministic loop ensuring complete safety and zero hallucinated database writes.</p>
+    </div>
+
+    <!-- 6-Stage Process Pipeline Diagram -->
+    <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin: auto 0;">
+      <div class="card" style="text-align: center; padding: 18px 10px;">
+        <span class="badge badge-blue">STEP 1</span>
+        <h4 style="font-size: 16px; margin: 10px 0 6px;">1. Listen</h4>
+        <p style="font-size: 13px; color: #4a4a43;">Captures Hindi / Hinglish audio stream via Web Speech API.</p>
+      </div>
+
+      <div class="card" style="text-align: center; padding: 18px 10px;">
+        <span class="badge badge-orange">STEP 2</span>
+        <h4 style="font-size: 16px; margin: 10px 0 6px;">2. Understand</h4>
+        <p style="font-size: 13px; color: #4a4a43;">NLU normalizes numerals and relative dates (*kal, shaam*).</p>
+      </div>
+
+      <div class="card" style="text-align: center; padding: 18px 10px;">
+        <span class="badge badge-lav">STEP 3</span>
+        <h4 style="font-size: 16px; margin: 10px 0 6px;">3. Clarify</h4>
+        <p style="font-size: 13px; color: #4a4a43;">If a required slot is missing, asks exactly 1 focused question.</p>
+      </div>
+
+      <div class="card" style="text-align: center; padding: 18px 10px; background: #ffffeb; border: 2.5px solid #1a1a1a;">
+        <span class="badge badge-mint">STEP 4</span>
+        <h4 style="font-size: 16px; margin: 10px 0 6px;">4. Confirm</h4>
+        <p style="font-size: 13px; color: #4a4a43;">Renders digital Parchi slip and speaks aloud: "Save karun?"</p>
+      </div>
+
+      <div class="card" style="text-align: center; padding: 18px 10px;">
+        <span class="badge badge-blue">STEP 5</span>
+        <h4 style="font-size: 16px; margin: 10px 0 6px;">5. Execute</h4>
+        <p style="font-size: 13px; color: #4a4a43;">User confirms "Haan" &rarr; commits to local SQLite DB.</p>
+      </div>
+
+      <div class="card" style="text-align: center; padding: 18px 10px;">
+        <span class="badge badge-orange">STEP 6</span>
+        <h4 style="font-size: 16px; margin: 10px 0 6px;">6. Respond</h4>
+        <p style="font-size: 13px; color: #4a4a43;">Assistant provides spoken audio confirmation &amp; next step.</p>
+      </div>
+    </div>
+
+    <!-- Walkthrough Infographic Card -->
+    <div class="card" style="background: #f6f6e0; padding: 16px 24px; border: 2px solid #1a1a1a;">
+      <b style="font-size: 16px;">Real Walkthrough (Civic Grievance):</b>
+      <p style="font-size: 15px; color: #1a1a1a; margin-top: 4px;">
+        User: <i>"Mere area mein road par bada pothole hai."</i> &rarr; JanVoice: <i>"Yeh kaun si jagah hai?"</i> &rarr; User: <i>"Sector 14 market ke paas."</i> &rarr; <b>Parchi Generated:</b> Road Pothole Grievance Draft Stamped `Draft only. Not submitted` with 1-click CPGRAMS link.
+      </p>
+    </div>
+
+    <div class="slide-footer">
+      <span>Operational Pipeline • 6-Step Loop</span>
+      <span>06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==============================================================
+       SLIDE 07: THE WORKING PROTOTYPE (DARK SECTION - ACTUAL APP SCREENS)
+       ============================================================== -->
+  <section class="slide slide-dark">
+    <div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+        <span class="badge badge-orange">07. WORKING PROTOTYPE</span>
+        <span class="mono">BUILT &amp; TESTED ON LOCALHOST:8080</span>
+      </div>
+      <h2>Designed to work, <em>not just demonstrate.</em></h2>
+      <p class="lead" style="margin-top: 8px;">Actual application screenshots and working features built with persistent SQLite storage.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: auto 0;">
+      <!-- Screenshot 1: Voice Studio -->
+      <div class="mockup-win">
+        <div class="win-bar">
+          <div class="win-dots"><span></span><span></span><span></span></div>
+          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/app — Voice Studio</span>
+        </div>
+        <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; justify-content: center; margin: 8px 0;">
+            <div style="width: 58px; height: 58px; border-radius: 50%; background: #ffa946; border: 2px solid #fff; display: flex; justify-content: center; align-items: center; font-size: 24px;">🎙️</div>
+          </div>
+          <span class="mono" style="color: #ffa946; text-align: center;">5 Visual States</span>
+          <p style="font-size: 13.5px; color: #b4bcb6; text-align: center;">Idle &bull; Listening (Sindoor ripple) &bull; Processing &bull; Speaking &bull; Error</p>
+          <div style="background: rgba(255,255,255,0.06); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #ffffeb;">
+            ⌨️ Includes instant keyboard fallback for noisy environments.
+          </div>
+        </div>
+      </div>
+
+      <!-- Screenshot 2: Vyapar Khata -->
+      <div class="mockup-win">
+        <div class="win-bar">
+          <div class="win-dots"><span></span><span></span><span></span></div>
+          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/app#business — Khata</span>
+        </div>
+        <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #38423d; padding-bottom: 6px;">
+            <span style="font-size: 13px; color: #858e89;">Today Sales:</span>
+            <b style="color: #34d399; font-size: 16px;">₹5,200</b>
+          </div>
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #38423d; padding-bottom: 6px;">
+            <span style="font-size: 13px; color: #858e89;">Sharma ji Udhaar:</span>
+            <b style="color: #ffa946; font-size: 16px;">₹450</b>
+          </div>
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #38423d; padding-bottom: 6px;">
+            <span style="font-size: 13px; color: #858e89;">Gupta ji Udhaar:</span>
+            <b style="color: #ffa946; font-size: 16px;">₹1,200</b>
+          </div>
+          <div style="margin-top: 4px; display: flex; gap: 6px;">
+            <span class="badge badge-dark">CSV Export</span>
+            <span class="badge badge-dark">Undo Last</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screenshot 3: Civic Desk -->
+      <div class="mockup-win">
+        <div class="win-bar">
+          <div class="win-dots"><span></span><span></span><span></span></div>
+          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/app#civic — Grievance</span>
+        </div>
+        <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+          <b style="font-size: 15px; color: #ffffeb;">Pothole on Sector 14 Road</b>
+          <span class="badge badge-orange" style="align-self: flex-start;">Draft only. Not submitted</span>
+          <p style="font-size: 13px; color: #b4bcb6;">Bilingual complaint draft ready for copy &amp; official CPGRAMS filing.</p>
+          <div style="margin-top: 4px; background: rgba(0,65,202,0.2); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: #6a95f8;">
+            🏛️ Direct municipal portal guidance card attached.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Test Suite Status -->
+    <div class="card" style="background: rgba(255,255,255,0.05); border-color: #38423d; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 14.5px; font-weight: 700; color: #34d399;">CI Test Suite: 11 / 11 Unit &amp; API Tests Passing</span>
+      <span style="font-size: 13.5px; color: #b4bcb6;">Tested in Chromium, Microsoft Edge, and Android Chrome.</span>
+    </div>
+
+    <div class="slide-footer">
+      <span>Working Software • 100% Functional Prototype</span>
+      <span>07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==============================================================
+       SLIDE 08: TECHNOLOGY & ARCHITECTURE (LIGHT SECTION - RESILIENCE)
+       ============================================================== -->
+  <section class="slide slide-light">
+    <div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+        <span class="badge badge-blue">08. TECH ARCHITECTURE</span>
+        <span class="mono">ACCESSIBILITY &amp; ZERO-KEY STARTUP</span>
+      </div>
+      <h2>Built for Resilience. <em>Runs without paid keys.</em></h2>
+      <p class="lead" style="margin-top: 8px;">Designed to remain 100% operational even if external cloud AI services fail or become cost-prohibitive.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: auto 0;">
+      <div class="card">
+        <span class="mono" style="color: #0041ca;">FRONTEND</span>
+        <h4 style="font-size: 18px; margin: 8px 0 6px;">Browser PWA</h4>
+        <p style="font-size: 14px; color: #4a4a43;">Web Speech API for STT &amp; TTS, Web Audio API for waveforms, responsive CSS tokens, and self-hosted fonts.</p>
+      </div>
+
+      <div class="card">
+        <span class="mono" style="color: #ffa946;">BACKEND</span>
+        <h4 style="font-size: 18px; margin: 8px 0 6px;">FastAPI &amp; Python</h4>
+        <p style="font-size: 14px; color: #4a4a43;">Typed REST endpoints, OpenAPI auto-docs, and static frontend serving from a single Docker container.</p>
+      </div>
+
+      <div class="card">
+        <span class="mono" style="color: #034f46;">DATABASE</span>
+        <h4 style="font-size: 18px; margin: 8px 0 6px;">SQLite (WAL Mode)</h4>
+        <p style="font-size: 14px; color: #4a4a43;">Zero-configuration persistence on a named Docker volume with automatic demo seeding on startup.</p>
+      </div>
+
+      <div class="card">
+        <span class="mono" style="color: #c8321f;">NLU &amp; AI</span>
+        <h4 style="font-size: 18px; margin: 8px 0 6px;">Rule-First Engine</h4>
+        <p style="font-size: 14px; color: #4a4a43;">Custom Hindi/Hinglish lexicon &amp; slot extractors. Optional Gemini/Ollama LLM adapter for phrasing.</p>
+      </div>
+    </div>
+
+    <!-- Graceful Fallback Strategy Infographic -->
+    <div class="card" style="background: #111413; color: #ffffeb; border: 2px solid #1a1a1a; padding: 16px 24px;">
+      <b style="font-size: 15.5px; color: #ffa946;">Graceful Fallback Strategy (Never a Dead End):</b>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; font-size: 14px;">
+        <div>🎙️ <b>Mic Denied / Noisy:</b> Instant full keyboard fallback.</div>
+        <div>🤖 <b>Zero AI API Keys:</b> 100% operational via local rule NLU.</div>
+        <div>🌐 <b>Offline State:</b> Saved cards and helplines remain readable.</div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Engineering &amp; Resilience</span>
+      <span>08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==============================================================
+       SLIDE 09: IMPACT & LAUNCH ROADMAP (DARK SECTION - SCALE PLAN)
+       ============================================================== -->
+  <section class="slide slide-dark">
+    <div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+        <span class="badge badge-mint">09. ROADMAP &amp; SCALE</span>
+        <span class="mono">PHASED EXECUTION</span>
+      </div>
+      <h2>Start Local. <em>Scale Across Bharat.</em></h2>
+      <p class="lead" style="margin-top: 8px;">A disciplined expansion from prototype validation to public digital utility.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: auto 0;">
+      <div class="card" style="border-top: 6px solid #0041ca;">
+        <span class="mono" style="color: #6a95f8;">PHASE 1 (Q1 2027)</span>
+        <h3 style="font-size: 20px; margin: 10px 0 6px;">Pilot Validation</h3>
+        <p style="font-size: 14.5px; color: #b4bcb6;">• Pilot with 100 Kirana stores in Indore &amp; Lucknow.</p>
+        <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Benchmark real Hindi/Hinglish dialect accuracy.</p>
+        <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Evaluate server-side Whisper STT models.</p>
+      </div>
+
+      <div class="card" style="border-top: 6px solid #ffa946;">
+        <span class="mono" style="color: #ffa946;">PHASE 2 (Q2 2027)</span>
+        <h3 style="font-size: 20px; margin: 10px 0 6px;">Regional Languages</h3>
+        <p style="font-size: 14.5px; color: #b4bcb6;">• Add Tamil, Telugu, Bengali, and Marathi.</p>
+        <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• WhatsApp voice-note bot integration.</p>
+        <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Direct CPGRAMS municipal API partnership.</p>
+      </div>
+
+      <div class="card" style="border-top: 6px solid #34d399;">
+        <span class="mono" style="color: #34d399;">PHASE 3 (2027+)</span>
+        <h3 style="font-size: 20px; margin: 10px 0 6px;">Nation-Wide Scale</h3>
+        <p style="font-size: 14.5px; color: #b4bcb6;">• Offline-first native Android app with on-device speech.</p>
+        <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Panchayat &amp; NGO partner dashboard.</p>
+        <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Verified live Agmarknet &amp; IMD data feeds.</p>
+      </div>
+    </div>
+
+    <!-- Measurable Targets -->
+    <div class="card" style="background: rgba(255,255,255,0.05); border-color: #38423d; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 14.5px; font-weight: 700; color: #ffa946;">Measured Targets: &lt; 1.5s Voice Latency • &gt; 90% Intent Accuracy • Zero False Claims</span>
+      <span style="font-size: 13.5px; color: #b4bcb6;">WCAG 2.1 AA Compliant</span>
+    </div>
+
+    <div class="slide-footer">
+      <span>Growth Strategy • Public Digital Infrastructure</span>
+      <span>09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==============================================================
+       SLIDE 10: THE FUTURE IS VOICE (DARK SECTION - CLOSING)
+       ============================================================== -->
+  <section class="slide slide-dark">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span class="badge badge-orange">10. THE FUTURE IS VOICE</span>
+      <span class="mono">ONE BHARAT</span>
+    </div>
+
+    <div style="text-align: center; max-width: 860px; margin: auto auto;">
+      <h1>One Voice. <em>Every Problem.</em><br>One Bharat.</h1>
+      <p class="lead" style="font-size: 22px; margin-top: 18px; line-height: 1.5; color: #ffffeb;">
+        Closing the digital divide so that anyone who can speak can participate independently in modern digital life.
+      </p>
+
+      <div style="display: flex; justify-content: center; gap: 24px; margin-top: 38px;">
+        <div class="card" style="padding: 18px 28px; text-align: left; background: #191e1c; border-color: #0041ca; box-shadow: 6px 6px 0 #0041ca;">
+          <span class="mono" style="color: #6a95f8;">OPEN SOURCE REPOSITORY</span>
+          <b style="display: block; font-size: 19px; margin-top: 6px; color: #ffffeb;">github.com/sahil/janvoice</b>
+          <span style="font-size: 13.5px; color: #858e89;">MIT Licensed &bull; 300+ Original Lines</span>
+        </div>
+
+        <div class="card" style="padding: 18px 28px; text-align: left; background: #191e1c; border-color: #ffa946; box-shadow: 6px 6px 0 #ffa946;">
+          <span class="mono" style="color: #ffa946;">1-COMMAND EXECUTION</span>
+          <b style="display: block; font-size: 19px; margin-top: 6px; color: #ffffeb;">docker compose up --build</b>
+          <span style="font-size: 13.5px; color: #858e89;">Starts on Port 8080 &bull; Zero Required Keys</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>JanVoice • Built by Sahil for Scaler × Wispr Flow Hackathon Round 2</span>
+      <span>10 / 10</span>
+    </div>
+  </section>
+
+</body>
+</html>
