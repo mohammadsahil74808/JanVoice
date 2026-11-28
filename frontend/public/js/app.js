@@ -47,59 +47,46 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. DOM Elements
   // -------------------------------------------------------------
   const micOrb = document.getElementById('micOrb');
+  const micStatusDot = document.getElementById('micStatusDot');
+  const micStatusText = document.getElementById('micStatusText');
   const transcriptInput = document.getElementById('transcriptInput');
   const sendBtn = document.getElementById('sendBtn');
+  const parchiContainer = document.getElementById('parchiContainer');
   const feedStatus = document.getElementById('feedStatus');
-  const chatStream = document.getElementById('chatStream');
-  const chatFeed = document.getElementById('chatFeed');
   const ribbonBtns = document.querySelectorAll('.ribbon-btn');
   const languageSelect = document.getElementById('languageSelect');
   const loadDemoBtn = document.getElementById('loadDemoBtn');
-  const openDrawerBtn = document.getElementById('openDrawerBtn');
-  const navDrawerBtn = document.getElementById('navDrawerBtn');
-  const closeDrawerBtn = document.getElementById('closeDrawerBtn');
-  const drawerOverlay = document.getElementById('drawerOverlay');
-  const servicesDrawer = document.getElementById('servicesDrawer');
-
-  // Drawer Open / Close Handlers
-  function openDrawer(targetTab) {
-    if (servicesDrawer && drawerOverlay) {
-      servicesDrawer.classList.add('open');
-      drawerOverlay.classList.add('open');
-      if (targetTab) switchTab(targetTab);
-    }
-  }
-  function closeDrawer() {
-    if (servicesDrawer && drawerOverlay) {
-      servicesDrawer.classList.remove('open');
-      drawerOverlay.classList.remove('open');
-    }
-  }
-  if (openDrawerBtn) openDrawerBtn.addEventListener('click', () => openDrawer());
-  if (navDrawerBtn) navDrawerBtn.addEventListener('click', () => openDrawer());
-  if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
-  if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+  const videoTourBtn = document.getElementById('videoTourBtn');
 
   // -------------------------------------------------------------
   // 3. Voice Engine & NLU Initialization
   // -------------------------------------------------------------
   const nlu = new JanVoiceNLU();
+  const initialLang = localStorage.getItem('janvoice_ui_lang') || (languageSelect ? languageSelect.value : 'hinglish');
   const voiceEngine = new JanVoiceEngine({
-    langMode: languageSelect.value,
+    langMode: initialLang,
     speechRate: state.speechRate,
     onStateChange: (st) => {
-      if (micOrb) micOrb.className = `chat-mic-btn ${st}`;
+      micOrb.className = `main-mic-orb ${st}`;
       if (st === 'listening') {
-        feedStatus.textContent = '🎙️ Listening to your voice... Speak naturally in Hindi, English or Hinglish.';
+        if (micStatusDot) micStatusDot.className = 'status-dot active';
+        if (micStatusText) micStatusText.textContent = JanVoiceI18N.t('console_status_listening', 'LISTENING... (BOLNA SHURU KAREIN)');
+        feedStatus.textContent = JanVoiceI18N.t('console_feed_listening', '🎙️ Listening to your voice... Speak naturally in Hindi, English or Hinglish.');
         feedStatus.style.color = 'var(--sindoor)';
       } else if (st === 'processing') {
-        feedStatus.textContent = '⚡ Understanding what you said...';
+        if (micStatusDot) micStatusDot.className = 'status-dot active';
+        if (micStatusText) micStatusText.textContent = JanVoiceI18N.t('console_status_processing', 'PROCESSING INTENT...');
+        feedStatus.textContent = JanVoiceI18N.t('console_feed_processing', '⚡ Understanding what you said...');
         feedStatus.style.color = 'var(--blue)';
       } else if (st === 'speaking') {
-        feedStatus.textContent = '🔊 Speaking response aloud...';
+        if (micStatusDot) micStatusDot.className = 'status-dot';
+        if (micStatusText) micStatusText.textContent = JanVoiceI18N.t('console_status_speaking', 'SPEAKING RESPONSE...');
+        feedStatus.textContent = JanVoiceI18N.t('console_feed_speaking', '🔊 Speaking response aloud...');
         feedStatus.style.color = 'var(--green)';
       } else if (st === 'idle') {
-        feedStatus.textContent = 'Mic ready • Tap microphone or type in Hindi/Hinglish';
+        if (micStatusDot) micStatusDot.className = 'status-dot';
+        if (micStatusText) micStatusText.textContent = JanVoiceI18N.t('console_status_ready', 'READY TO LISTEN • MIC ACTIVE');
+        feedStatus.textContent = JanVoiceI18N.t('console_feed_idle', 'Tap the orange microphone or type below');
         feedStatus.style.color = 'var(--mute)';
       }
     },
@@ -111,9 +98,11 @@ document.addEventListener('DOMContentLoaded', () => {
       handleVoiceCommand(finalText);
     },
     onError: (err) => {
-      feedStatus.textContent = `Mic status: ${err}. You can type anytime!`;
+      feedStatus.textContent = `Mic status: ${err}. You can type anytime below!`;
       feedStatus.style.color = 'var(--sindoor)';
-      if (micOrb) micOrb.className = 'chat-mic-btn';
+      micOrb.className = 'main-mic-orb';
+      if (micStatusDot) micStatusDot.className = 'status-dot';
+      if (micStatusText) micStatusText.textContent = 'TEXT INPUT ACTIVE';
     }
   });
 
@@ -143,131 +132,80 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Quick Chips Click Event Delegation
-  document.querySelectorAll('.chip-btn').forEach(chip => {
-    chip.addEventListener('click', () => {
-      const text = chip.dataset.say;
-      if (text) {
-        handleVoiceCommand(text);
-      }
-    });
-  });
-
   // -------------------------------------------------------------
-  // 4. WhatsApp-Style Conversational Command & Parchi Presentation
+  // 4. Command Handling & Parchi Slip Presentation
   // -------------------------------------------------------------
   function handleVoiceCommand(rawText) {
-    const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    const msgId = Date.now();
-
-    // 1. Append User Message Bubble (Right aligned, WhatsApp green tint)
-    const userRow = document.createElement('div');
-    userRow.className = 'chat-row user';
-    userRow.innerHTML = `
-      <div class="chat-bubble">
-        <div class="chat-voice-badge">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
-          Spoken Voice
-        </div>
-        <p style="font-weight: 600; font-size: 15px;">"${rawText}"</p>
-        <span class="chat-timestamp">${timeStr}</span>
-      </div>
-    `;
-    if (chatStream) chatStream.appendChild(userRow);
-
     // Log to history
     state.history.unshift({
-      id: msgId,
+      id: Date.now(),
       role: 'user',
       text: rawText,
-      time: timeStr
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     });
     saveStorage();
     renderHistory();
 
-    // 2. Process through NLU
+    // Process through NLU
     const result = nlu.process(rawText);
     state.pendingAction = result;
 
-    // 3. Append Bot Message Bubble (Left aligned with speech & embedded Parchi)
-    const botRow = document.createElement('div');
-    botRow.className = 'chat-row bot';
-    botRow.id = `bot-msg-${msgId}`;
-    
-    let parchiHtml = '';
-    if (result.parchi) {
-      parchiHtml = `
-        <div class="chat-parchi-card" id="chat-parchi-${msgId}">
-          <div class="chat-parchi-head">
-            <span class="chat-parchi-title">${result.parchi.title}</span>
-            <span class="chat-parchi-badge ${result.parchi.badgeClass || 'badge-saved'}">${result.parchi.badge}</span>
-          </div>
-          <div style="font-size: 13.5px; margin-bottom: 5px;">
-            <b style="color: var(--mute); font-size: 10.5px; text-transform: uppercase; font-family: var(--mono); display: block;">Understood:</b>
-            <span style="color: var(--blue); font-weight: 700;">${result.parchi.understood}</span>
-          </div>
-          <div style="font-size: 13px; color: var(--ink2); margin-bottom: 8px;">
-            <b style="color: var(--mute); font-size: 10.5px; text-transform: uppercase; font-family: var(--mono); display: block;">Will Happen:</b>
-            ${result.parchi.willHappen}
-          </div>
-          <div class="chat-parchi-actions" id="parchi-actions-${msgId}">
-            <button class="btn btn-blue xs parchi-confirm-btn" data-msg-id="${msgId}" style="font-weight: 700; height: 34px; padding: 0 12px;">✓ Haan (Save)</button>
-            <button class="btn btn-line xs parchi-cancel-btn" data-msg-id="${msgId}" style="height: 34px; padding: 0 10px;">✕ Radd</button>
-          </div>
-        </div>
-      `;
-    }
-
-    botRow.innerHTML = `
-      <div class="chat-bubble">
-        <div class="chat-voice-badge">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
-          JanVoice Assistant
-        </div>
-        <p style="font-size: 14.5px; margin-bottom: 6px;">${result.speechText}</p>
-        ${parchiHtml}
-        <span class="chat-timestamp">${timeStr}</span>
-      </div>
-    `;
-    if (chatStream) chatStream.appendChild(botRow);
-
-    // Attach event listeners to the inline parchi buttons
-    const confirmBtn = botRow.querySelector('.parchi-confirm-btn');
-    const cancelBtn = botRow.querySelector('.parchi-cancel-btn');
-    if (confirmBtn) {
-      confirmBtn.addEventListener('click', () => {
-        executePendingAction(msgId);
-      });
-    }
-    if (cancelBtn) {
-      cancelBtn.addEventListener('click', () => {
-        const actionArea = document.getElementById(`parchi-actions-${msgId}`);
-        if (actionArea) {
-          actionArea.innerHTML = `<span style="color: var(--mute); font-size: 12.5px; font-weight: 600;">✕ Parchi radd kar di gayi (Cancelled)</span>`;
-        }
-        state.pendingAction = null;
-        feedStatus.textContent = 'Command cancelled. Speak or type another!';
-        feedStatus.style.color = 'var(--mute)';
-      });
-    }
-
-    // Auto-scroll chat feed to bottom
-    if (chatFeed) {
-      setTimeout(() => {
-        chatFeed.scrollTop = chatFeed.scrollHeight;
-      }, 50);
-    }
+    // Display Parchi Slip
+    renderParchi(result.parchi, result.intent);
 
     // Speak Verbal Response
     voiceEngine.speak(result.speechText);
 
-    // If health emergency, immediately open drawer to safety tab
+    // If health emergency, immediately switch to safety tab
     if (result.intent === 'health_emergency') {
-      openDrawer('safety');
+      switchTab('safety');
     }
   }
 
-  function executePendingAction(msgId) {
+  function renderParchi(parchi, intent) {
+    if (!parchi || !parchiContainer) return;
+    parchiContainer.style.display = 'block';
+    parchiContainer.innerHTML = `
+      <div class="mobile-parchi">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1.5px dashed var(--line); padding-bottom: 8px;">
+          <span style="font-family: var(--serif); font-size: 17px; font-weight: 800;">${parchi.title}</span>
+          <span class="parchi-badge ${parchi.badgeClass || 'badge-saved'}">${parchi.badge}</span>
+        </div>
+        <div class="parchi-row">
+          <label>${JanVoiceI18N.t('parchi_you_said', 'You Said (Aapne Kaha):')}</label>
+          <p style="font-family: var(--it); font-style: italic; font-size: 16px; color: var(--ink);">"${parchi.youSaid}"</p>
+        </div>
+        <div class="parchi-row">
+          <label>${JanVoiceI18N.t('parchi_understood', 'We Understood (JanVoice ne samjha):')}</label>
+          <p style="color: var(--blue); font-weight: 700; font-size: 14.5px;">${parchi.understood}</p>
+        </div>
+        <div class="parchi-row">
+          <label>${JanVoiceI18N.t('parchi_will_happen', 'Will Happen (Yeh hoga):')}</label>
+          <p style="color: var(--ink2); font-size: 13.5px;">${parchi.willHappen}</p>
+        </div>
+        <div class="parchi-btn-group">
+          <button id="parchiConfirmBtn" class="btn btn-blue sm" style="height: 44px; font-weight: 800;">${JanVoiceI18N.t('parchi_confirm', '✓ Haan (Save)')}</button>
+          <button id="parchiCancelBtn" class="btn btn-line sm" style="height: 44px;">${JanVoiceI18N.t('parchi_cancel', '✕ Radd')}</button>
+        </div>
+      </div>
+    `;
+
+    // Smooth scroll to Parchi
+    parchiContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    document.getElementById('parchiConfirmBtn').addEventListener('click', () => {
+      executePendingAction();
+    });
+
+    document.getElementById('parchiCancelBtn').addEventListener('click', () => {
+      parchiContainer.style.display = 'none';
+      state.pendingAction = null;
+      feedStatus.textContent = JanVoiceI18N.t('parchi_cancelled_feed', 'Parchi cancelled. Try another voice command anytime!');
+      feedStatus.style.color = 'var(--mute)';
+    });
+  }
+
+  function executePendingAction() {
     if (!state.pendingAction) return;
     const { intent, parchi } = state.pendingAction;
 
@@ -281,6 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       saveStorage();
       renderReminders();
+      switchTab('tasks');
       voiceEngine.speak('Reminder kamyabi se save kar liya gaya hai.');
     } else if (intent === 'business_udhaar' && parchi.slots) {
       let cust = state.customers.find(c => c.name.toLowerCase() === parchi.slots.customer.toLowerCase());
@@ -292,11 +231,13 @@ document.addEventListener('DOMContentLoaded', () => {
       state.ledger.unshift({ id: Date.now(), customer: parchi.slots.customer, amount: parchi.slots.amount, type: 'udhaar', date: 'Today' });
       saveStorage();
       renderBusiness();
+      switchTab('business');
       voiceEngine.speak(`${parchi.slots.customer} ka udhaar khata update ho gaya hai.`);
     } else if (intent === 'business_sale' && parchi.slots) {
       state.ledger.unshift({ id: Date.now(), customer: 'Cash Sale', amount: parchi.slots.amount, type: 'sale', date: 'Today' });
       saveStorage();
       renderBusiness();
+      switchTab('business');
       voiceEngine.speak('Aaj ki bikri ledger me darj ho gayi hai.');
     } else if (intent === 'civic_complaint' && parchi.slots) {
       state.civicDrafts.unshift({
@@ -308,18 +249,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       saveStorage();
       renderCivic();
+      switchTab('civic');
       voiceEngine.speak('Nagrik shikayat ka draft taiyaar ho gaya hai.');
     }
 
-    if (msgId) {
-      const actionArea = document.getElementById(`parchi-actions-${msgId}`);
-      if (actionArea) {
-        actionArea.innerHTML = `<span style="color: var(--green); font-weight: 800; font-size: 13px;">✓ Saved &amp; Recorded in Khata</span>`;
-      }
-    }
+    if (parchiContainer) parchiContainer.style.display = 'none';
     state.pendingAction = null;
-    feedStatus.textContent = 'Action confirmed & saved! Speak or type another command.';
-    feedStatus.style.color = 'var(--green)';
   }
 
   // -------------------------------------------------------------
@@ -347,8 +282,8 @@ document.addEventListener('DOMContentLoaded', () => {
       panel.style.display = panel.id === `view-${tabId}` ? 'block' : 'none';
     });
 
-    const drawerBody = document.querySelector('.services-drawer div[style*="overflow-y"]');
-    if (drawerBody) drawerBody.scrollTop = 0;
+    // Scroll to top of panel smoothly
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   ribbonBtns.forEach(btn => {
@@ -374,14 +309,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Click-to-Try Example Chips
-  document.querySelectorAll('.chip-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const text = btn.dataset.say;
-      transcriptInput.value = text;
-      handleVoiceCommand(text);
+  // Click-to-Try Example Chips (Dynamic event delegation & re-binding)
+  function bindChipListeners() {
+    document.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.onclick = () => {
+        const text = btn.dataset.say;
+        transcriptInput.value = text;
+        handleVoiceCommand(text);
+      };
     });
-  });
+  }
+  bindChipListeners();
 
   // -------------------------------------------------------------
   // 6. Module Views Rendering & Interactions
@@ -822,12 +760,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Language Select
+  // Language Select & Full Interface Localization
   if (languageSelect) {
+    const savedLang = localStorage.getItem('janvoice_ui_lang') || 'hinglish';
+    languageSelect.value = savedLang;
+    JanVoiceI18N.applyLanguage(savedLang);
+    bindChipListeners();
+
     languageSelect.addEventListener('change', () => {
-      voiceEngine.setLangMode(languageSelect.value);
+      const selected = languageSelect.value;
+      JanVoiceI18N.applyLanguage(selected);
+      voiceEngine.setLangMode(selected);
+      bindChipListeners();
     });
   }
+
+  window.addEventListener('janvoice:languagechange', () => {
+    bindChipListeners();
+  });
 
   // Demo Data Reset
   if (loadDemoBtn) {

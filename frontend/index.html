@@ -39,6 +39,11 @@
       </nav>
 
       <div class="nav-act">
+        <select id="homeLangSelect" class="lang-pill-select" style="height: 32px; padding: 0 8px; font-size: 12px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; font-weight: 700;" aria-label="Select Language">
+          <option value="hinglish">Hinglish</option>
+          <option value="hindi">हिन्दी</option>
+          <option value="english">English</option>
+        </select>
         <button id="themeToggle" class="btn btn-line xs" title="Toggle theme">🌓 <span class="hide-mobile">Theme</span></button>
         <a href="app.html" class="btn btn-blue sm"><span class="hide-mobile">Open Voice </span>Studio <span class="arr">&rarr;</span></a>
       </div>
@@ -59,16 +64,16 @@
           <span class="ph">Theme: Everyday Access for All</span>
         </div>
 
-        <h1>One Voice. <em>Every Problem.</em><br>One Bharat.</h1>
-        <p class="lede">
+        <h1 data-i18n="hero_title">One Voice. <em>Every Problem.</em><br>One Bharat.</h1>
+        <p class="lede" data-i18n="hero_lede">
           Digital services in India are rich but hard to reach. JanVoice turns spoken Hindi, English, and Hinglish into immediate actions &mdash; shop bookkeeping, daily reminders, civic complaints, and verified government guidance without the typing barrier.
         </p>
 
         <div class="ctas">
-          <a href="app.html" class="btn btn-blue hover-lift">Launch Voice Assistant Studio <span class="arr">&rarr;</span></a>
+          <a href="app.html" class="btn btn-blue hover-lift" data-i18n="hero_launch_btn">Launch Voice Assistant Studio <span class="arr">&rarr;</span></a>
           <button id="heroMicBtn" class="btn btn-lav hover-lift">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
-            <span>Try Instant Voice In-Browser</span>
+            <span data-i18n="hero_try_btn">Try Instant Voice In-Browser</span>
           </button>
         </div>
 
@@ -426,6 +431,7 @@
     </div>
   </footer>
 
+  <script src="public/js/i18n.js"></script>
   <script src="public/js/voice-engine.js"></script>
   <script src="public/js/client-nlu.js"></script>
   <script>
@@ -521,6 +527,16 @@
 
     if (localStorage.getItem('janvoice_theme') === 'dark') {
       document.documentElement.setAttribute('data-theme', 'dark');
+    }
+
+    // Language Selector on Landing Page
+    const homeLangSelect = document.getElementById('homeLangSelect');
+    if (homeLangSelect) {
+      const savedLang = localStorage.getItem('janvoice_ui_lang') || 'hinglish';
+      homeLangSelect.value = savedLang;
+      homeLangSelect.addEventListener('change', () => {
+        JanVoiceI18N.applyLanguage(homeLangSelect.value);
+      });
     }
 
     // Hero Voice Query Cycler & Interactive Simulation
