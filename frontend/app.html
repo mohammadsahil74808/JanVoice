@@ -227,7 +227,7 @@
     }
 
     /* Live Parchi Slip */
-    .parchi-station-card {
+    .parchi-station-card, .mobile-parchi {
       background: #fff;
       border: 2.5px solid var(--ink);
       border-radius: 16px;
@@ -235,21 +235,27 @@
       padding: 20px 18px;
       animation: fadeIn 0.25s ease-in-out;
     }
-    .parchi-station-card h3 {
+    .parchi-station-card h3, .mobile-parchi h3 {
       font-family: var(--serif);
       font-size: 18px;
       font-weight: 800;
     }
-    .parchi-data-row {
-      margin-top: 12px;
+    .parchi-data-row, .parchi-row {
+      margin-top: 10px;
     }
-    .parchi-data-row label {
+    .parchi-data-row label, .parchi-row label {
       font-family: var(--mono);
       font-size: 11px;
       text-transform: uppercase;
       color: var(--mute);
       display: block;
       margin-bottom: 2px;
+    }
+    .parchi-btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
     }
 
     /* Right Service Center: Tabs & Content */
@@ -352,6 +358,99 @@
     }
     .form-input:focus {
       border-color: var(--blue);
+    }
+
+    /* Grid classes for responsive forms */
+    .khata-form-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 110px;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .tasks-form-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 120px;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .civic-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* Mobile Responsive Optimizations (< 768px) */
+    @media (max-width: 768px) {
+      .workspace-wrap {
+        padding: 12px 14px 60px 14px;
+      }
+      .studio-nav {
+        padding: 8px 12px;
+      }
+      .studio-nav-in {
+        gap: 8px;
+      }
+      .studio-logo span {
+        font-size: 18px;
+      }
+      .badge-tag {
+        display: none;
+      }
+      .lang-pill-select {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+      .btn.xs {
+        height: 30px;
+        padding: 0 8px;
+        font-size: 11px;
+      }
+      .mic-console-card {
+        padding: 18px 14px;
+        border-radius: 16px;
+      }
+      .hero-mic-orb {
+        width: 80px;
+        height: 80px;
+        margin: 10px auto;
+      }
+      .hero-mic-orb svg {
+        width: 36px;
+        height: 36px;
+      }
+      .station-input-bar input {
+        font-size: 13.5px;
+        padding: 10px 12px;
+      }
+      .station-input-bar button {
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+      .prompt-chip {
+        font-size: 11px;
+        padding: 5px 10px;
+      }
+      .service-card {
+        padding: 16px 14px;
+        border-radius: 16px;
+      }
+      .service-card-header {
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+      }
+      .service-card-header h2 {
+        font-size: 18px;
+      }
+      .tab-pill-btn {
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+      .khata-form-grid,
+      .tasks-form-grid,
+      .civic-form-grid {
+        grid-template-columns: 1fr !important;
+      }
     }
 
     @keyframes fadeIn {
@@ -537,7 +636,7 @@
             <!-- Add Entry Bar -->
             <div class="item-card" style="background: var(--cream2); margin-bottom: 20px;">
               <h4 style="font-family: var(--serif); font-size: 16px;">+ Record Transaction (Manual or Voice)</h4>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) 120px; gap: 10px; margin-top: 8px;">
+              <div class="khata-form-grid">
                 <input type="text" id="manualCustName" placeholder="Customer Name (e.g. Verma ji)" class="form-input">
                 <input type="number" id="manualAmount" placeholder="Amount ₹" class="form-input">
                 <select id="manualEntryType" class="form-input" style="font-weight: 700;">
@@ -572,7 +671,7 @@
             <!-- Add Task Form -->
             <div class="item-card" style="background: var(--cream2); margin-bottom: 20px;">
               <h4 style="font-family: var(--serif); font-size: 16px;">+ Set New Reminder</h4>
-              <div style="display: grid; grid-template-columns: 1fr 1fr 140px; gap: 10px; margin-top: 8px;">
+              <div class="tasks-form-grid">
                 <input type="text" id="manualTaskName" placeholder="Task (e.g. Bijli ka bill bharna)" class="form-input">
                 <input type="text" id="manualTaskTime" placeholder="When? (e.g. Kal subah 9 baje)" class="form-input">
                 <button id="addManualTaskBtn" class="btn btn-blue sm" style="height: 42px;">+ Set</button>
@@ -603,7 +702,7 @@
             <!-- Draft Form -->
             <div class="item-card" style="background: var(--cream2); margin-bottom: 20px;">
               <h4 style="font-family: var(--serif); font-size: 16px;">+ Create Municipal Grievance</h4>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 8px;">
+              <div class="civic-form-grid">
                 <select id="civicCategorySelect" class="form-input" style="font-weight: 700;">
                   <option value="Road Pothole">Road Pothole / Khadda</option>
                   <option value="Garbage Waste">Garbage / Kachra Dumping</option>
@@ -612,7 +711,7 @@
                 </select>
                 <input type="text" id="civicLocationInput" placeholder="Location (e.g. Ward 12 Main Road)" class="form-input">
               </div>
-              <div style="display: flex; gap: 10px; margin-top: 10px;">
+              <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
                 <button id="addCivicDraftBtn" class="btn btn-blue sm">+ Save Grievance Draft</button>
                 <button id="autoGpsBtn" class="btn btn-line sm">📍 Detect Current GPS</button>
               </div>
