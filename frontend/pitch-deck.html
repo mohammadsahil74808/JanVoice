@@ -1,16 +1,23 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <title>JanVoice Pitch Deck | Scaler x Wispr Flow Round 2</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       background: #0d0f0e;
       font-family: "Plus Jakarta Sans", sans-serif;
@@ -37,7 +44,7 @@
       justify-content: space-between;
       page-break-after: always;
       border: 3px solid #1a1a1a;
-      box-shadow: 12px 12px 0 rgba(0,0,0,0.8);
+      box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.8);
     }
 
     /* Alternating Contrast Modes */
@@ -54,18 +61,22 @@
     }
 
     @page {
-      size: 13.333in 7.5in; /* Exact PowerPoint Widescreen 16:9 Format */
+      size: 13.333in 7.5in;
+      /* Exact PowerPoint Widescreen 16:9 Format */
       margin: 0;
     }
 
     @media print {
-      html, body {
+
+      html,
+      body {
         width: 13.333in !important;
         height: 7.5in !important;
         margin: 0 !important;
         padding: 0 !important;
         background: transparent !important;
       }
+
       .slide {
         width: 13.333in !important;
         height: 7.5in !important;
@@ -81,7 +92,10 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .no-print { display: none !important; }
+
+      .no-print {
+        display: none !important;
+      }
     }
 
     /* Typography Hierarchy */
@@ -92,8 +106,14 @@
       letter-spacing: .14em;
       text-transform: uppercase;
     }
-    .slide-light .mono { color: #8c8c80; }
-    .slide-dark .mono { color: #858e89; }
+
+    .slide-light .mono {
+      color: #8c8c80;
+    }
+
+    .slide-dark .mono {
+      color: #858e89;
+    }
 
     h1 {
       font-family: "DM Sans", sans-serif;
@@ -102,13 +122,17 @@
       line-height: 1.02;
       letter-spacing: -.035em;
     }
+
     h1 em {
       font-family: "DM Serif Display", serif;
       font-style: italic;
       font-weight: 400;
       color: #ffa946;
     }
-    .slide-light h1 em { color: #0041ca; }
+
+    .slide-light h1 em {
+      color: #0041ca;
+    }
 
     h2 {
       font-family: "DM Sans", sans-serif;
@@ -117,21 +141,34 @@
       letter-spacing: -.03em;
       line-height: 1.08;
     }
+
     h2 em {
       font-family: "DM Serif Display", serif;
       font-style: italic;
       font-weight: 400;
     }
-    .slide-light h2 em { color: #0041ca; }
-    .slide-dark h2 em { color: #ffa946; }
+
+    .slide-light h2 em {
+      color: #0041ca;
+    }
+
+    .slide-dark h2 em {
+      color: #ffa946;
+    }
 
     p.lead {
       font-size: 18px;
       line-height: 1.45;
       font-weight: 500;
     }
-    .slide-light p.lead { color: #4a4a43; }
-    .slide-dark p.lead { color: #b4bcb6; }
+
+    .slide-light p.lead {
+      color: #4a4a43;
+    }
+
+    .slide-dark p.lead {
+      color: #b4bcb6;
+    }
 
     /* UI Cards */
     .card {
@@ -164,14 +201,46 @@
       text-transform: uppercase;
       border: 1.5px solid #1a1a1a;
     }
-    .slide-dark .badge { border-color: #38423d; }
 
-    .badge-blue { background: #0041ca; color: #fff; border-color: #0041ca; }
-    .badge-orange { background: #ffa946; color: #1a1a1a; border-color: #ffa946; }
-    .badge-mint { background: #34d399; color: #02381f; border-color: #34d399; }
-    .badge-lav { background: #f0d7ff; color: #1a1a1a; border-color: #f0d7ff; }
-    .badge-red { background: #c8321f; color: #fff; border-color: #c8321f; }
-    .badge-dark { background: #222926; color: #ffffeb; border-color: #3a4540; }
+    .slide-dark .badge {
+      border-color: #38423d;
+    }
+
+    .badge-blue {
+      background: #0041ca;
+      color: #fff;
+      border-color: #0041ca;
+    }
+
+    .badge-orange {
+      background: #ffa946;
+      color: #1a1a1a;
+      border-color: #ffa946;
+    }
+
+    .badge-mint {
+      background: #34d399;
+      color: #02381f;
+      border-color: #34d399;
+    }
+
+    .badge-lav {
+      background: #f0d7ff;
+      color: #1a1a1a;
+      border-color: #f0d7ff;
+    }
+
+    .badge-red {
+      background: #c8321f;
+      color: #fff;
+      border-color: #c8321f;
+    }
+
+    .badge-dark {
+      background: #222926;
+      color: #ffffeb;
+      border-color: #3a4540;
+    }
 
     /* Real-time Audio Waveform */
     .wave-bars {
@@ -180,17 +249,36 @@
       gap: 3px;
       height: 22px;
     }
+
     .wave-bars i {
       width: 3.5px;
       border-radius: 2px;
       background: #0041ca;
     }
-    .slide-dark .wave-bars i { background: #ffa946; }
-    .wave-bars i:nth-child(1) { height: 8px; }
-    .wave-bars i:nth-child(2) { height: 16px; }
-    .wave-bars i:nth-child(3) { height: 22px; }
-    .wave-bars i:nth-child(4) { height: 12px; }
-    .wave-bars i:nth-child(5) { height: 18px; }
+
+    .slide-dark .wave-bars i {
+      background: #ffa946;
+    }
+
+    .wave-bars i:nth-child(1) {
+      height: 8px;
+    }
+
+    .wave-bars i:nth-child(2) {
+      height: 16px;
+    }
+
+    .wave-bars i:nth-child(3) {
+      height: 22px;
+    }
+
+    .wave-bars i:nth-child(4) {
+      height: 12px;
+    }
+
+    .wave-bars i:nth-child(5) {
+      height: 18px;
+    }
 
     /* Window / UI Frame Mockups */
     .mockup-win {
@@ -202,36 +290,50 @@
       display: flex;
       flex-direction: column;
     }
+
     .slide-light .mockup-win {
       border-color: #1a1a1a;
       background: #fff;
       box-shadow: 6px 6px 0 #1a1a1a;
     }
+
     .win-bar {
       padding: 10px 14px;
-      background: rgba(255,255,255,0.05);
+      background: rgba(255, 255, 255, 0.05);
       border-bottom: 1.5px solid #38423d;
       display: flex;
       align-items: center;
       gap: 8px;
     }
+
     .slide-light .win-bar {
       background: #f6f6e0;
       border-bottom-color: #1a1a1a;
     }
+
     .win-dots {
       display: flex;
       gap: 5px;
     }
+
     .win-dots span {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: #555;
     }
-    .win-dots span:nth-child(1) { background: #ff5f56; }
-    .win-dots span:nth-child(2) { background: #ffbd2e; }
-    .win-dots span:nth-child(3) { background: #27c93f; }
+
+    .win-dots span:nth-child(1) {
+      background: #ff5f56;
+    }
+
+    .win-dots span:nth-child(2) {
+      background: #ffbd2e;
+    }
+
+    .win-dots span:nth-child(3) {
+      background: #27c93f;
+    }
 
     /* Slide Footers */
     .slide-footer {
@@ -243,10 +345,19 @@
       font-size: 12px;
       font-weight: 700;
     }
-    .slide-light .slide-footer { border-color: #e4e4d0; color: #8c8c80; }
-    .slide-dark .slide-footer { border-color: #27302c; color: #6e7973; }
+
+    .slide-light .slide-footer {
+      border-color: #e4e4d0;
+      color: #8c8c80;
+    }
+
+    .slide-dark .slide-footer {
+      border-color: #27302c;
+      color: #6e7973;
+    }
   </style>
 </head>
+
 <body>
 
   <!-- Print & Navigation Instruction Bar -->
@@ -278,27 +389,32 @@
       <div>
         <h1>One Voice.<br><em>Every Problem.</em><br>One Bharat.</h1>
         <p class="lead" style="margin-top: 18px; max-width: 32em;">
-          A voice-first assistant removing typing, reading, and form barriers for 1.4 billion citizens across all 22 Official Indian Languages, Hindi, English, and Hinglish.
+          A voice-first assistant removing typing, reading, and form barriers for 1.4 billion citizens across all 22
+          Official Indian Languages, Hindi, English, and Hinglish.
         </p>
-        
+
         <div style="margin-top: 28px; display: flex; align-items: center; gap: 16px;">
           <div class="wave-bars"><i></i><i></i><i></i><i></i><i></i></div>
-          <span style="font-weight: 700; color: #ffa946; font-size: 15px;">22 Official Indian Languages + Hinglish Supported</span>
+          <span style="font-weight: 700; color: #ffa946; font-size: 15px;">22 Official Indian Languages + Hinglish
+            Supported</span>
         </div>
       </div>
 
       <!-- Real Parchi Graphic Mockup -->
-      <div class="card" style="background: #ffffeb; color: #1a1a1a; border: 2.5px solid #1a1a1a; box-shadow: 8px 8px 0 #0041ca;">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px dashed #1a1a1a; padding-bottom: 10px; margin-bottom: 14px;">
+      <div class="card"
+        style="background: #ffffeb; color: #1a1a1a; border: 2.5px solid #1a1a1a; box-shadow: 8px 8px 0 #0041ca;">
+        <div
+          style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px dashed #1a1a1a; padding-bottom: 10px; margin-bottom: 14px;">
           <b style="font-family: 'DM Sans', sans-serif; font-size: 18px;">NAGRIK SHIKAYAT PARCHI</b>
           <span class="badge badge-mint">Verified Civic Dispatch</span>
         </div>
-        
+
         <span class="mono" style="color: #8c8c80;">1. Citizen Action:</span>
-        <p style="font-family: 'DM Serif Display', serif; font-style: italic; font-size: 20px; color: #1a1a1a; margin: 4px 0 10px;">
+        <p
+          style="font-family: 'DM Serif Display', serif; font-style: italic; font-size: 20px; color: #1a1a1a; margin: 4px 0 10px;">
           Photo snapped &bull; GPS: 28.6139° N, 77.2090° E
         </p>
-        
+
         <span class="mono" style="color: #0041ca;">2. Classified Category:</span>
         <p style="font-size: 15px; font-weight: 700; color: #1a1a1a; margin: 4px 0 10px;">
           Potholes / Broken Road &bull; Municipal Zone: Central
@@ -306,7 +422,8 @@
 
         <span class="mono" style="color: #034f46;">3. Generated Ticket:</span>
         <p style="font-size: 14px; color: #4a4a43; margin-top: 4px;">
-          Ticket: <b>#JV-2026-8491</b> &bull; Destination: CPGRAMS &bull; Spoken verbal readback in user's mother tongue.
+          Ticket: <b>#JV-2026-8491</b> &bull; Destination: CPGRAMS &bull; Spoken verbal readback in user's mother
+          tongue.
         </p>
       </div>
     </div>
@@ -327,40 +444,52 @@
         <span class="mono">ACCESSIBILITY DIVIDE</span>
       </div>
       <h2>Digital India is thriving, <em>but inaccessible to hundreds of millions.</em></h2>
-      <p class="lead" style="margin-top: 8px;">The digital divide is no longer about smartphones or data; it is an interface literacy and language barrier.</p>
+      <p class="lead" style="margin-top: 8px;">The digital divide is no longer about smartphones or data; it is an
+        interface literacy and language barrier.</p>
     </div>
 
     <!-- 4 High-Impact Metric Cards -->
     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: auto 0;">
       <div class="card" style="border-top: 6px solid #0041ca;">
-        <b style="font-size: 42px; font-family: 'DM Sans', sans-serif; color: #0041ca; display: block; line-height: 1;">80%+</b>
+        <b
+          style="font-size: 42px; font-family: 'DM Sans', sans-serif; color: #0041ca; display: block; line-height: 1;">80%+</b>
         <h3 style="font-size: 18px; margin: 10px 0 6px;">Form Drop-Off</h3>
-        <p style="font-size: 14px; color: #4a4a43;">Multi-step dropdowns, captchas, and bureaucratic English exclude elders and rural citizens.</p>
+        <p style="font-size: 14px; color: #4a4a43;">Multi-step dropdowns, captchas, and bureaucratic English exclude
+          elders and rural citizens.</p>
       </div>
 
       <div class="card" style="border-top: 6px solid #ffa946;">
-        <b style="font-size: 42px; font-family: 'DM Sans', sans-serif; color: #ffa946; display: block; line-height: 1;">3x</b>
+        <b
+          style="font-size: 42px; font-family: 'DM Sans', sans-serif; color: #ffa946; display: block; line-height: 1;">3x</b>
         <h3 style="font-size: 18px; margin: 10px 0 6px;">Typing Fatigue</h3>
-        <p style="font-size: 14px; color: #4a4a43;">Typing in Indian scripts or Hinglish on mobile takes 3x longer than speaking. Spoken voice is natural.</p>
+        <p style="font-size: 14px; color: #4a4a43;">Typing in Indian scripts or Hinglish on mobile takes 3x longer than
+          speaking. Spoken voice is natural.</p>
       </div>
 
       <div class="card" style="border-top: 6px solid #c8321f;">
-        <b style="font-size: 42px; font-family: 'DM Sans', sans-serif; color: #c8321f; display: block; line-height: 1;">22+</b>
+        <b
+          style="font-size: 42px; font-family: 'DM Sans', sans-serif; color: #c8321f; display: block; line-height: 1;">22+</b>
         <h3 style="font-size: 18px; margin: 10px 0 6px;">Language Exclusion</h3>
-        <p style="font-size: 14px; color: #4a4a43;">Mainstream voice bots cater to English/Hindi, ignoring 22 constitutional Indian languages.</p>
+        <p style="font-size: 14px; color: #4a4a43;">Mainstream voice bots cater to English/Hindi, ignoring 22
+          constitutional Indian languages.</p>
       </div>
 
       <div class="card" style="border-top: 6px solid #034f46;">
-        <b style="font-size: 42px; font-family: 'DM Sans', sans-serif; color: #034f46; display: block; line-height: 1;">Siloed</b>
+        <b
+          style="font-size: 42px; font-family: 'DM Sans', sans-serif; color: #034f46; display: block; line-height: 1;">Siloed</b>
         <h3 style="font-size: 18px; margin: 10px 0 6px;">Scattered Apps</h3>
-        <p style="font-size: 14px; color: #4a4a43;">Civic complaints, daily reminders, and shop ledgers require dozens of separate confusing portals.</p>
+        <p style="font-size: 14px; color: #4a4a43;">Civic complaints, daily reminders, and shop ledgers require dozens
+          of separate confusing portals.</p>
       </div>
     </div>
 
     <!-- Sourced Callout -->
-    <div class="card" style="background: #f6f6e0; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
-      <span style="font-size: 14.5px; font-weight: 700;">Data Source: NSSO 75th Round &amp; TRAI Indian Telecom Reports</span>
-      <span style="font-size: 14px; color: #4a4a43;">Over 70% of non-English smartphone owners prefer voice in their mother tongue over typing.</span>
+    <div class="card"
+      style="background: #f6f6e0; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 14.5px; font-weight: 700;">Data Source: NSSO 75th Round &amp; TRAI Indian Telecom
+        Reports</span>
+      <span style="font-size: 14px; color: #4a4a43;">Over 70% of non-English smartphone owners prefer voice in their
+        mother tongue over typing.</span>
     </div>
 
     <div class="slide-footer">
@@ -379,7 +508,8 @@
         <span class="mono">MEET JANVOICE</span>
       </div>
       <h2>The Bharat Super Assistant: <em>Voice-First, Modular &amp; Transparent.</em></h2>
-      <p class="lead" style="margin-top: 8px;">A single conversational front door replacing keyboards, complicated menus, and app-hopping.</p>
+      <p class="lead" style="margin-top: 8px;">A single conversational front door replacing keyboards, complicated
+        menus, and app-hopping.</p>
     </div>
 
     <div style="display: grid; grid-template-columns: 1.15fr 1.35fr; gap: 32px; align-items: center; margin: auto 0;">
@@ -387,15 +517,18 @@
       <div style="display: flex; flex-direction: column; gap: 14px;">
         <div class="card" style="border-left: 6px solid #0041ca;">
           <b style="font-size: 17px;">1. Universal 22 Official Indian Languages</b>
-          <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 4px;">Full speech-to-text, synthesis, and UI translation for Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, etc.</p>
+          <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 4px;">Full speech-to-text, synthesis, and UI
+            translation for Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, etc.</p>
         </div>
         <div class="card" style="border-left: 6px solid #ffa946;">
           <b style="font-size: 17px;">2. Dedicated Civic Photo Complaint Portal</b>
-          <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 4px;">Capture photo, auto-detect GPS, choose category &amp; dispatch directly to CPGRAMS with tracking ticket #JV-2026-XXXX.</p>
+          <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 4px;">Capture photo, auto-detect GPS, choose category
+            &amp; dispatch directly to CPGRAMS with tracking ticket #JV-2026-XXXX.</p>
         </div>
         <div class="card" style="border-left: 6px solid #34d399;">
           <b style="font-size: 17px;">3. Separate Dainik Seva &amp; Vyapar Khata</b>
-          <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 4px;">Private utility bill alarms, medication schedule, and offline kirana ledger kept strictly separate from civic issues.</p>
+          <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 4px;">Private utility bill alarms, medication
+            schedule, and offline kirana ledger kept strictly separate from civic issues.</p>
         </div>
       </div>
 
@@ -403,23 +536,31 @@
       <div class="mockup-win">
         <div class="win-bar">
           <div class="win-dots"><span></span><span></span><span></span></div>
-          <span style="font-size: 12.5px; font-family: monospace; color: #858e89;">janvoice.studio/app — Architecture &amp; Execution Loop</span>
+          <span style="font-size: 12.5px; font-family: monospace; color: #858e89;">janvoice.studio/app — Architecture
+            &amp; Execution Loop</span>
         </div>
         <div style="padding: 22px; display: flex; flex-direction: column; gap: 14px;">
-          <div style="background: rgba(0,65,202,0.15); border: 1.5px solid #0041ca; border-radius: 12px; padding: 12px 16px;">
+          <div
+            style="background: rgba(0,65,202,0.15); border: 1.5px solid #0041ca; border-radius: 12px; padding: 12px 16px;">
             <span class="mono" style="color: #6a95f8;">🎙️ Live Speech In (22 BCP-47 Locales):</span>
-            <p style="font-size: 16px; font-weight: 600; color: #ffffeb; margin-top: 4px;">"Mere gali me kachra pada hai aur smell aa rahi hai"</p>
-          </div>
-          
-          <div style="background: rgba(255,169,70,0.12); border: 1.5px solid #ffa946; border-radius: 12px; padding: 12px 16px;">
-            <span class="mono" style="color: #ffa946;">📸 Civic Photo &amp; GPS Geotag:</span>
-            <p style="font-size: 15px; color: #ffffeb; margin-top: 4px;">Category = <b>Garbage Overflow</b> &bull; GPS = <b>28.5355° N, 77.3910° E</b></p>
+            <p style="font-size: 16px; font-weight: 600; color: #ffffeb; margin-top: 4px;">"Mere gali me kachra pada hai
+              aur smell aa rahi hai"</p>
           </div>
 
-          <div style="background: rgba(52,211,153,0.15); border: 1.5px solid #34d399; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+          <div
+            style="background: rgba(255,169,70,0.12); border: 1.5px solid #ffa946; border-radius: 12px; padding: 12px 16px;">
+            <span class="mono" style="color: #ffa946;">📸 Civic Photo &amp; GPS Geotag:</span>
+            <p style="font-size: 15px; color: #ffffeb; margin-top: 4px;">Category = <b>Garbage Overflow</b> &bull; GPS =
+              <b>28.5355° N, 77.3910° E</b>
+            </p>
+          </div>
+
+          <div
+            style="background: rgba(52,211,153,0.15); border: 1.5px solid #34d399; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
             <div>
               <span class="mono" style="color: #34d399;">📜 Digital Parchi &amp; Spoken Confirmation:</span>
-              <p style="font-size: 15px; color: #ffffeb; margin-top: 4px;">"Ticket #JV-2026-9214 generate ho gaya. CPGRAMS bhejun?"</p>
+              <p style="font-size: 15px; color: #ffffeb; margin-top: 4px;">"Ticket #JV-2026-9214 generate ho gaya.
+                CPGRAMS bhejun?"</p>
             </div>
             <span class="badge badge-mint">Dispatched</span>
           </div>
@@ -443,15 +584,18 @@
         <span class="mono">USER SEGMENTS &amp; SCALE</span>
       </div>
       <h2>Designed for <em>Every Corner and Community of Bharat.</em></h2>
-      <p class="lead" style="margin-top: 8px;">A 500M+ population opportunity across rural, micro-business, and accessibility cohorts.</p>
+      <p class="lead" style="margin-top: 8px;">A 500M+ population opportunity across rural, micro-business, and
+        accessibility cohorts.</p>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: auto 0;">
       <div class="card">
         <span class="badge badge-red">NAGRIKS &amp; CITIZENS</span>
         <h3 style="font-size: 20px; margin: 12px 0 6px;">Civic Grievances</h3>
-        <p style="font-size: 14px; color: #4a4a43;">Report potholes, broken lights, and water leaks via photo + GPS with official tracking tickets.</p>
-        <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4e4d0; font-size: 13px; font-weight: 700; color: #c8321f;">
+        <p style="font-size: 14px; color: #4a4a43;">Report potholes, broken lights, and water leaks via photo + GPS with
+          official tracking tickets.</p>
+        <div
+          style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4e4d0; font-size: 13px; font-weight: 700; color: #c8321f;">
           Primary: Civic Photo Portal
         </div>
       </div>
@@ -459,8 +603,10 @@
       <div class="card">
         <span class="badge badge-blue">13M+ SHOPS</span>
         <h3 style="font-size: 20px; margin: 12px 0 6px;">Kirana &amp; Traders</h3>
-        <p style="font-size: 14px; color: #4a4a43;">Voice bookkeeping: sales, credit (*udhaar*), customer balances, and 1-click CSV export without paperwork.</p>
-        <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4e4d0; font-size: 13px; font-weight: 700; color: #0041ca;">
+        <p style="font-size: 14px; color: #4a4a43;">Voice bookkeeping: sales, credit (*udhaar*), customer balances, and
+          1-click CSV export without paperwork.</p>
+        <div
+          style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4e4d0; font-size: 13px; font-weight: 700; color: #0041ca;">
           Primary: Business Khata
         </div>
       </div>
@@ -468,8 +614,10 @@
       <div class="card">
         <span class="badge badge-orange">140M+ ELDERS</span>
         <h3 style="font-size: 20px; margin: 12px 0 6px;">Elders &amp; Low-Vision</h3>
-        <p style="font-size: 14px; color: #4a4a43;">Spoken electricity bill reminders, medication alerts, daily schedule read-out, and 112 SOS.</p>
-        <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4e4d0; font-size: 13px; font-weight: 700; color: #ffa946;">
+        <p style="font-size: 14px; color: #4a4a43;">Spoken electricity bill reminders, medication alerts, daily schedule
+          read-out, and 112 SOS.</p>
+        <div
+          style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4e4d0; font-size: 13px; font-weight: 700; color: #ffa946;">
           Primary: Dainik Seva &amp; Routine
         </div>
       </div>
@@ -477,16 +625,20 @@
       <div class="card">
         <span class="badge badge-mint">22 REGIONS</span>
         <h3 style="font-size: 20px; margin: 12px 0 6px;">Multilingual Bharat</h3>
-        <p style="font-size: 14px; color: #4a4a43;">Speak in your native tongue (Bengali, Tamil, Gujarati, etc.) without having to type English or fill complex forms.</p>
-        <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4e4d0; font-size: 13px; font-weight: 700; color: #034f46;">
+        <p style="font-size: 14px; color: #4a4a43;">Speak in your native tongue (Bengali, Tamil, Gujarati, etc.) without
+          having to type English or fill complex forms.</p>
+        <div
+          style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4e4d0; font-size: 13px; font-weight: 700; color: #034f46;">
           Primary: 22 Official Languages
         </div>
       </div>
     </div>
 
-    <div class="card" style="background: #f6f6e0; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
+    <div class="card"
+      style="background: #f6f6e0; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
       <span style="font-size: 14.5px; font-weight: 700;">Combined User Base: 500M+ Everyday Smartphone Citizens</span>
-      <span style="font-size: 14px; color: #4a4a43;">Validated by: Census of India, Ministry of MSME, and NSSO Digital Survey.</span>
+      <span style="font-size: 14px; color: #4a4a43;">Validated by: Census of India, Ministry of MSME, and NSSO Digital
+        Survey.</span>
     </div>
 
     <div class="slide-footer">
@@ -505,49 +657,56 @@
         <span class="mono">EIGHT WORKING MODULES</span>
       </div>
       <h2>Eight Modules. <em>Clear Separation. One Voice Interface.</em></h2>
-      <p class="lead" style="margin-top: 8px;">Strict separation between public civic grievances and private everyday personal tasks.</p>
+      <p class="lead" style="margin-top: 8px;">Strict separation between public civic grievances and private everyday
+        personal tasks.</p>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: auto 0;">
       <div class="card" style="border-top: 4px solid #c8321f;">
         <span class="mono">01. CIVIC PHOTO PORTAL</span>
         <h4 style="font-size: 18px; margin: 6px 0;">Nagrik Shikayat</h4>
-        <p style="font-size: 13.5px; color: #b4bcb6;">Photo capture, GPS tagging, 6 categories &amp; official CPGRAMS dispatch.</p>
+        <p style="font-size: 13.5px; color: #b4bcb6;">Photo capture, GPS tagging, 6 categories &amp; official CPGRAMS
+          dispatch.</p>
         <span class="badge badge-orange" style="margin-top: 8px;">Govt Router</span>
       </div>
 
       <div class="card" style="border-top: 4px solid #34d399;">
         <span class="mono">02. DAINIK SEVA &amp; TASKS</span>
         <h4 style="font-size: 18px; margin: 6px 0;">Everyday Routine</h4>
-        <p style="font-size: 13.5px; color: #b4bcb6;">Private utility bill reminders, medication alerts, and spoken agenda readout.</p>
+        <p style="font-size: 13.5px; color: #b4bcb6;">Private utility bill reminders, medication alerts, and spoken
+          agenda readout.</p>
         <span class="badge badge-mint" style="margin-top: 8px;">Saved In App</span>
       </div>
 
       <div class="card" style="border-top: 4px solid #ffa946;">
         <span class="mono">03. BUSINESS</span>
         <h4 style="font-size: 18px; margin: 6px 0;">Vyapar Khata</h4>
-        <p style="font-size: 13.5px; color: #b4bcb6;">Voice credit (*udhaar*), sales, customer balances, and 1-click CSV export.</p>
+        <p style="font-size: 13.5px; color: #b4bcb6;">Voice credit (*udhaar*), sales, customer balances, and 1-click CSV
+          export.</p>
         <span class="badge badge-mint" style="margin-top: 8px;">Saved In App</span>
       </div>
 
       <div class="card" style="border-top: 4px solid #f0d7ff;">
         <span class="mono">04. SCHEMES</span>
         <h4 style="font-size: 18px; margin: 6px 0;">Sarkari Schemes</h4>
-        <p style="font-size: 13.5px; color: #b4bcb6;">PM-Kisan, Ayushman Bharat document checklists &amp; eligibility.</p>
+        <p style="font-size: 13.5px; color: #b4bcb6;">PM-Kisan, Ayushman Bharat document checklists &amp; eligibility.
+        </p>
         <span class="badge badge-lav" style="margin-top: 8px;">Verify Officially</span>
       </div>
 
       <div class="card" style="border-top: 4px solid #f0d7ff;">
         <span class="mono">05. LEARN</span>
         <h4 style="font-size: 18px; margin: 6px 0;">Spoken Learning</h4>
-        <p style="font-size: 13.5px; color: #b4bcb6;">Spoken science explanations and interactive 3-question oral quizzes.</p>
+        <p style="font-size: 13.5px; color: #b4bcb6;">Spoken science explanations and interactive 3-question oral
+          quizzes.</p>
         <span class="badge badge-lav" style="margin-top: 8px;">Curated Info</span>
       </div>
 
       <div class="card" style="border-top: 4px solid #c8321f;">
         <span class="mono">06. HEALTH</span>
         <h4 style="font-size: 18px; margin: 6px 0;">Swasthya Guide</h4>
-        <p style="font-size: 13.5px; color: #b4bcb6;">Plain-language medical terms, doctor prep &amp; red-flag interceptor.</p>
+        <p style="font-size: 13.5px; color: #b4bcb6;">Plain-language medical terms, doctor prep &amp; red-flag
+          interceptor.</p>
         <span class="badge badge-red" style="margin-top: 8px;">Safety Gated</span>
       </div>
 
@@ -561,7 +720,8 @@
       <div class="card" style="border-top: 4px solid #c8321f;">
         <span class="mono">08. SAFETY</span>
         <h4 style="font-size: 18px; margin: 6px 0;">Suraksha &amp; 112</h4>
-        <p style="font-size: 13.5px; color: #b4bcb6;">112/108 hotlines, 30-min check-in timer, and WhatsApp SOS drafts.</p>
+        <p style="font-size: 13.5px; color: #b4bcb6;">112/108 hotlines, 30-min check-in timer, and WhatsApp SOS drafts.
+        </p>
         <span class="badge badge-red" style="margin-top: 8px;">1-Tap Dial</span>
       </div>
     </div>
@@ -582,7 +742,8 @@
         <span class="mono">DETERMINISTIC USER-FLOW</span>
       </div>
       <h2>Speak / Snap &rarr; Understand &rarr; Confirm &rarr; <em>Execute</em></h2>
-      <p class="lead" style="margin-top: 8px;">A 6-step deterministic loop ensuring complete safety and zero hallucinated database writes.</p>
+      <p class="lead" style="margin-top: 8px;">A 6-step deterministic loop ensuring complete safety and zero
+        hallucinated database writes.</p>
     </div>
 
     <!-- 6-Stage Process Pipeline Diagram -->
@@ -605,7 +766,8 @@
         <p style="font-size: 13px; color: #4a4a43;">Auto-detects GPS coordinates or asks slot query.</p>
       </div>
 
-      <div class="card" style="text-align: center; padding: 18px 10px; background: #ffffeb; border: 2.5px solid #1a1a1a;">
+      <div class="card"
+        style="text-align: center; padding: 18px 10px; background: #ffffeb; border: 2.5px solid #1a1a1a;">
         <span class="badge badge-mint">STEP 4</span>
         <h4 style="font-size: 16px; margin: 10px 0 6px;">4. Digital Parchi</h4>
         <p style="font-size: 13px; color: #4a4a43;">Renders verified Parchi slip &amp; speaks confirmation.</p>
@@ -628,8 +790,10 @@
     <div class="card" style="background: #f6f6e0; padding: 16px 24px; border: 2px solid #1a1a1a;">
       <b style="font-size: 16px;">Two Distinct Real Flows:</b>
       <p style="font-size: 14.5px; color: #1a1a1a; margin-top: 4px;">
-        • <b>Civic:</b> Citizen uploads photo of overflowing garbage &rarr; GPS tags Sector 14 &rarr; Ticket <b>#JV-2026-9214</b> dispatched to Municipal Corp.<br>
-        • <b>Personal:</b> Citizen speaks <i>"Kal sham 4 baje bijli bill bharna yaad dilana"</i> &rarr; Dainik Seva stores offline alarm with voice readback.
+        • <b>Civic:</b> Citizen uploads photo of overflowing garbage &rarr; GPS tags Sector 14 &rarr; Ticket
+        <b>#JV-2026-9214</b> dispatched to Municipal Corp.<br>
+        • <b>Personal:</b> Citizen speaks <i>"Kal sham 4 baje bijli bill bharna yaad dilana"</i> &rarr; Dainik Seva
+        stores offline alarm with voice readback.
       </p>
     </div>
 
@@ -649,7 +813,8 @@
         <span class="mono">BUILT &amp; TESTED ON LOCALHOST:8080</span>
       </div>
       <h2>100% Tested &amp; Functional Prototype.</h2>
-      <p class="lead" style="margin-top: 8px;">Actual application screenshots and working features built with persistent SQLite storage.</p>
+      <p class="lead" style="margin-top: 8px;">Actual application screenshots and working features built with persistent
+        SQLite storage.</p>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: auto 0;">
@@ -661,11 +826,15 @@
         </div>
         <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px;">
           <div style="display: flex; justify-content: center; margin: 8px 0;">
-            <div style="width: 58px; height: 58px; border-radius: 50%; background: #ffa946; border: 2px solid #fff; display: flex; justify-content: center; align-items: center; font-size: 24px;">🎙️</div>
+            <div
+              style="width: 58px; height: 58px; border-radius: 50%; background: #ffa946; border: 2px solid #fff; display: flex; justify-content: center; align-items: center; font-size: 24px;">
+              🎙️</div>
           </div>
           <span class="mono" style="color: #ffa946; text-align: center;">22 Official Indian Languages</span>
-          <p style="font-size: 13.5px; color: #b4bcb6; text-align: center;">Full Web Speech recognition &amp; dynamic UI translation for Hindi, Marathi, Bengali, Tamil, etc.</p>
-          <div style="background: rgba(255,255,255,0.06); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #ffffeb;">
+          <p style="font-size: 13.5px; color: #b4bcb6; text-align: center;">Full Web Speech recognition &amp; dynamic UI
+            translation for Hindi, Marathi, Bengali, Tamil, etc.</p>
+          <div
+            style="background: rgba(255,255,255,0.06); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #ffffeb;">
             ⌨️ Includes instant keyboard fallback for noisy environments.
           </div>
         </div>
@@ -675,13 +844,16 @@
       <div class="mockup-win">
         <div class="win-bar">
           <div class="win-dots"><span></span><span></span><span></span></div>
-          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/complaint.html — Standalone Portal</span>
+          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/complaint.html — Standalone
+            Portal</span>
         </div>
         <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px;">
           <b style="font-size: 15px; color: #ffffeb;">📸 Nagrik Shikayat &amp; Photo Portal</b>
           <span class="badge badge-orange" style="align-self: flex-start;">Dedicated Govt Portal</span>
-          <p style="font-size: 13px; color: #b4bcb6;">Standalone page &bull; Real camera capture &bull; 6 civic categories &bull; Generates official tracking Ticket #JV-2026-XXXX for CPGRAMS dispatch.</p>
-          <div style="margin-top: 4px; background: rgba(0,65,202,0.2); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: #6a95f8;">
+          <p style="font-size: 13px; color: #b4bcb6;">Standalone page &bull; Real camera capture &bull; 6 civic
+            categories &bull; Generates official tracking Ticket #JV-2026-XXXX for CPGRAMS dispatch.</p>
+          <div
+            style="margin-top: 4px; background: rgba(0,65,202,0.2); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: #6a95f8;">
             🏛️ Completely separate from personal reminders.
           </div>
         </div>
@@ -691,18 +863,22 @@
       <div class="mockup-win">
         <div class="win-bar">
           <div class="win-dots"><span></span><span></span><span></span></div>
-          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/app#business — Khata &amp; Routine</span>
+          <span style="font-size: 12px; font-family: monospace; color: #858e89;">/app#business — Khata &amp;
+            Routine</span>
         </div>
         <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px;">
-          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #38423d; padding-bottom: 6px;">
+          <div
+            style="display: flex; justify-content: space-between; border-bottom: 1px solid #38423d; padding-bottom: 6px;">
             <span style="font-size: 13px; color: #858e89;">Today Sales:</span>
             <b style="color: #34d399; font-size: 16px;">₹5,200</b>
           </div>
-          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #38423d; padding-bottom: 6px;">
+          <div
+            style="display: flex; justify-content: space-between; border-bottom: 1px solid #38423d; padding-bottom: 6px;">
             <span style="font-size: 13px; color: #858e89;">Sharma ji Udhaar:</span>
             <b style="color: #ffa946; font-size: 16px;">₹450</b>
           </div>
-          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #38423d; padding-bottom: 6px;">
+          <div
+            style="display: flex; justify-content: space-between; border-bottom: 1px solid #38423d; padding-bottom: 6px;">
             <span style="font-size: 13px; color: #858e89;">Dainik Seva Reminders:</span>
             <b style="color: #6a95f8; font-size: 14px;">Bijli Bill (Tomorrow)</b>
           </div>
@@ -715,8 +891,10 @@
     </div>
 
     <!-- Test Suite Status -->
-    <div class="card" style="background: rgba(255,255,255,0.05); border-color: #38423d; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
-      <span style="font-size: 14.5px; font-weight: 700; color: #34d399;">CI Test Suite: 11 / 11 Unit &amp; API Tests Passing</span>
+    <div class="card"
+      style="background: rgba(255,255,255,0.05); border-color: #38423d; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 14.5px; font-weight: 700; color: #34d399;">CI Test Suite: 11 / 11 Unit &amp; API Tests
+        Passing</span>
       <span style="font-size: 13.5px; color: #b4bcb6;">Tested in Chromium, Microsoft Edge, and Android Chrome.</span>
     </div>
 
@@ -736,32 +914,37 @@
         <span class="mono">ACCESSIBILITY &amp; ZERO-KEY STARTUP</span>
       </div>
       <h2>Built for Zero-Key Reliability &amp; High Performance.</h2>
-      <p class="lead" style="margin-top: 8px;">Designed to remain 100% operational even without paid external cloud AI APIs.</p>
+      <p class="lead" style="margin-top: 8px;">Designed to remain 100% operational even without paid external cloud AI
+        APIs.</p>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: auto 0;">
       <div class="card">
         <span class="mono" style="color: #0041ca;">SPEECH &amp; FRONTEND</span>
         <h4 style="font-size: 18px; margin: 8px 0 6px;">Browser PWA</h4>
-        <p style="font-size: 14px; color: #4a4a43;">Web Speech API (22 BCP-47 Indian locales), Geolocation API, HTML5 FileReader camera compression.</p>
+        <p style="font-size: 14px; color: #4a4a43;">Web Speech API (22 BCP-47 Indian locales), Geolocation API, HTML5
+          FileReader camera compression.</p>
       </div>
 
       <div class="card">
         <span class="mono" style="color: #ffa946;">BACKEND SERVICES</span>
         <h4 style="font-size: 18px; margin: 8px 0 6px;">FastAPI &amp; Python</h4>
-        <p style="font-size: 14px; color: #4a4a43;">Python 3.12, FastAPI async REST API, typed Pydantic schemas, OpenAPI auto-docs on port 8080.</p>
+        <p style="font-size: 14px; color: #4a4a43;">Python 3.12, FastAPI async REST API, typed Pydantic schemas, OpenAPI
+          auto-docs on port 8080.</p>
       </div>
 
       <div class="card">
         <span class="mono" style="color: #034f46;">DATA PERSISTENCE</span>
         <h4 style="font-size: 18px; margin: 8px 0 6px;">SQLite (WAL Mode)</h4>
-        <p style="font-size: 14px; color: #4a4a43;">Zero-configuration persistence on Docker volume with automated migration and CSV ledger export.</p>
+        <p style="font-size: 14px; color: #4a4a43;">Zero-configuration persistence on Docker volume with automated
+          migration and CSV ledger export.</p>
       </div>
 
       <div class="card">
         <span class="mono" style="color: #c8321f;">MULTILINGUAL NLU</span>
         <h4 style="font-size: 18px; margin: 8px 0 6px;">Rule-First Engine</h4>
-        <p style="font-size: 14px; color: #4a4a43;">Zero-dependency deterministic rule engine for Hindi/Hinglish/English numerals, dates &amp; intents.</p>
+        <p style="font-size: 14px; color: #4a4a43;">Zero-dependency deterministic rule engine for Hindi/Hinglish/English
+          numerals, dates &amp; intents.</p>
       </div>
     </div>
 
@@ -791,7 +974,8 @@
         <span class="mono">PHASED EXECUTION</span>
       </div>
       <h2>From Hackathon Prototype <em>to National Scale.</em></h2>
-      <p class="lead" style="margin-top: 8px;">A disciplined expansion from prototype validation to public digital utility.</p>
+      <p class="lead" style="margin-top: 8px;">A disciplined expansion from prototype validation to public digital
+        utility.</p>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: auto 0;">
@@ -799,7 +983,8 @@
         <span class="mono" style="color: #6a95f8;">PHASE 1 (ACHIEVED NOW)</span>
         <h3 style="font-size: 20px; margin: 10px 0 6px;">Hackathon Foundation</h3>
         <p style="font-size: 14.5px; color: #b4bcb6;">• All 22 Constitutional Indian Languages.</p>
-        <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Dedicated Civic Photo &amp; GPS Complaint Portal.</p>
+        <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Dedicated Civic Photo &amp; GPS Complaint
+          Portal.</p>
         <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Separate Dainik Seva &amp; Kirana Khata.</p>
         <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• 11/11 Passing Automated Tests.</p>
       </div>
@@ -810,7 +995,8 @@
         <p style="font-size: 14.5px; color: #b4bcb6;">• WhatsApp voice-note bot integration.</p>
         <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• CPGRAMS &amp; Municipal API live webhooks.</p>
         <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Server-side Whisper STT for noisy markets.</p>
-        <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• 100 Kirana store pilot in Indore &amp; Lucknow.</p>
+        <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• 100 Kirana store pilot in Indore &amp; Lucknow.
+        </p>
       </div>
 
       <div class="card" style="border-top: 6px solid #34d399;">
@@ -818,14 +1004,17 @@
         <h3 style="font-size: 20px; margin: 10px 0 6px;">National Public Good</h3>
         <p style="font-size: 14.5px; color: #b4bcb6;">• Offline Android APK for low-connectivity villages.</p>
         <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Gram Panchayat &amp; NGO field dashboards.</p>
-        <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Real-time Agmarknet mandi &amp; IMD weather feeds.</p>
+        <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Real-time Agmarknet mandi &amp; IMD weather
+          feeds.</p>
         <p style="font-size: 14.5px; color: #b4bcb6; margin-top: 6px;">• Open developer API for regional civic apps.</p>
       </div>
     </div>
 
     <!-- Measurable Targets -->
-    <div class="card" style="background: rgba(255,255,255,0.05); border-color: #38423d; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
-      <span style="font-size: 14.5px; font-weight: 700; color: #ffa946;">Target Metrics: &lt; 1.5s Voice Latency • 22 Constitutional Languages • Zero Barriers</span>
+    <div class="card"
+      style="background: rgba(255,255,255,0.05); border-color: #38423d; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 14.5px; font-weight: 700; color: #ffa946;">Target Metrics: &lt; 1.5s Voice Latency • 22
+        Constitutional Languages • Zero Barriers</span>
       <span style="font-size: 13.5px; color: #b4bcb6;">WCAG 2.1 AA Compliant</span>
     </div>
 
@@ -847,17 +1036,21 @@
     <div style="text-align: center; max-width: 860px; margin: auto auto;">
       <h1>One Voice. <em>Every Problem.</em><br>One Bharat.</h1>
       <p class="lead" style="font-size: 22px; margin-top: 18px; line-height: 1.5; color: #ffffeb;">
-        Bridging India's digital divide so that anyone who can speak or take a picture can exercise civic rights and manage daily life with dignity.
+        Bridging India's digital divide so that anyone who can speak or take a picture can exercise civic rights and
+        manage daily life with dignity.
       </p>
 
       <div style="display: flex; justify-content: center; gap: 24px; margin-top: 38px;">
-        <div class="card" style="padding: 18px 28px; text-align: left; background: #191e1c; border-color: #0041ca; box-shadow: 6px 6px 0 #0041ca;">
+        <div class="card"
+          style="padding: 18px 28px; text-align: left; background: #191e1c; border-color: #0041ca; box-shadow: 6px 6px 0 #0041ca;">
           <span class="mono" style="color: #6a95f8;">OPEN SOURCE REPOSITORY</span>
-          <b style="display: block; font-size: 19px; margin-top: 6px; color: #ffffeb;">github.com/mohammadsahil74808/JanVoice</b>
+          <b
+            style="display: block; font-size: 19px; margin-top: 6px; color: #ffffeb;">github.com/mohammadsahil74808/JanVoice</b>
           <span style="font-size: 13.5px; color: #858e89;">MIT Licensed &bull; 22 Official Indian Languages</span>
         </div>
 
-        <div class="card" style="padding: 18px 28px; text-align: left; background: #191e1c; border-color: #ffa946; box-shadow: 6px 6px 0 #ffa946;">
+        <div class="card"
+          style="padding: 18px 28px; text-align: left; background: #191e1c; border-color: #ffa946; box-shadow: 6px 6px 0 #ffa946;">
           <span class="mono" style="color: #ffa946;">1-COMMAND EXECUTION</span>
           <b style="display: block; font-size: 19px; margin-top: 6px; color: #ffffeb;">docker compose up --build</b>
           <span style="font-size: 13.5px; color: #858e89;">Starts on Port 8080 &bull; Zero Required Keys</span>
@@ -872,4 +1065,5 @@
   </section>
 
 </body>
+
 </html>
